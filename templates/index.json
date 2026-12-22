@@ -1,75 +1,61 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero": {
+      "type": "patouche-hero",
+      "settings": {
+        "btn1_link": "shopify://collections/all"
+      }
+    },
+    "gammes": {
+      "type": "patouche-gammes",
+      "settings": {}
+    },
+    "promesse": {
+      "type": "patouche-promesse",
+      "settings": {},
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "p1": {
+          "type": "point",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "title": "Invisible sur ta peau",
+            "text": "Teinté et mat, il se fond dans ta peau, du clair au très foncé."
           }
         },
-        "button": {
-          "type": "buttons",
+        "p2": {
+          "type": "point",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "title": "Ta main ne touche plus",
+            "text": "Le patch couvre le bouton : impossible d'y retourner sans y penser."
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "title": "Né en Martinique",
+            "text": "Pensé pour les peaux noires et métissées, avec la douceur de chez nous."
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
-      ],
-      "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
-      }
+        "p1",
+        "p2",
+        "p3"
+      ]
     },
-    "featured_collection": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
-      }
+    "histoire": {
+      "type": "patouche-histoire",
+      "settings": {}
+    },
+    "doudous": {
+      "type": "patouche-doudous",
+      "settings": {}
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "hero",
+    "gammes",
+    "promesse",
+    "histoire",
+    "doudous"
   ]
 }

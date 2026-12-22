@@ -1,0 +1,26 @@
+<section class="ptc ptc-histoire">
+  <div class="ptc__wrap ptc-center">
+    <img class="ptc-histoire__tb" src="{{ 'ti-bouton-queen.png' | asset_url }}" alt="" width="268" height="276" loading="lazy">
+    <p class="ptc__kicker">{{ section.settings.kicker }}</p>
+    <h2 class="ptc__title ptc__title--m">{{ section.settings.title }}</h2>
+    <p class="ptc-histoire__quote">{{ section.settings.quote }}</p>
+    <p class="ptc__text">{{ section.settings.text }}</p>
+    {%- if section.settings.btn != blank -%}
+      <div class="ptc__btns"><a class="ptc__btn ptc__btn--rose" href="{{ section.settings.link | default: '#' }}">{{ section.settings.btn }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Patouché : l'histoire",
+  "settings": [
+    {"type":"text","id":"kicker","label":"Petit titre","default":"Notre histoire"},
+    {"type":"text","id":"title","label":"Grand titre","default":"Kouté Manman : pa touché."},
+    {"type":"text","id":"quote","label":"Citation","default":"« Pa touché, pa pété bouton ! »"},
+    {"type":"textarea","id":"text","label":"Texte","default":"Petites, on nous le répétait. On touchait quand même, et les marques restaient. Patouché est né en Martinique pour que ta main n'y retourne plus, et que ta peau reste belle comme elle est."},
+    {"type":"text","id":"btn","label":"Bouton","default":"Lire notre histoire"},
+    {"type":"url","id":"link","label":"Lien"}
+  ],
+  "presets": [{"name":"Patouché : l'histoire"}]
+}
+{% endschema %}

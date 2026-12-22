@@ -1,0 +1,69 @@
+/* Patouché : styles communs des sections patouche-* */
+.ptc { --ptc-navy:#1B1F4B; --ptc-creme:#FFF6E8; --ptc-rose:#FFB4C2; --ptc-rose-txt:#D9577A; --ptc-or:#FFD166; color: var(--ptc-navy); }
+.ptc__wrap { max-width: 120rem; margin: 0 auto; padding: 5.6rem 2rem; }
+.ptc__kicker { display:inline-block; font-size:1.3rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color: var(--ptc-rose-txt); margin:0 0 1.2rem; }
+.ptc__title { font-size: clamp(3rem, 7vw, 5.6rem); line-height:1.08; font-weight:700; margin:0 0 1.6rem; letter-spacing:-.01em; }
+.ptc__title--m { font-size: clamp(2.6rem, 5vw, 4rem); }
+.ptc__text { font-size:1.7rem; line-height:1.6; margin:0 0 2.4rem; max-width:52rem; }
+.ptc__btns { display:flex; flex-wrap:wrap; gap:1.2rem; }
+.ptc__btn { display:inline-flex; align-items:center; justify-content:center; min-height:5rem; padding:0 2.8rem; border-radius:5rem; font-size:1.5rem; font-weight:700; text-decoration:none; transition: transform .2s ease, box-shadow .2s ease; }
+.ptc__btn:active { transform: scale(.97); }
+.ptc__btn--navy { background: var(--ptc-navy); color:#fff; }
+.ptc__btn--line { border:2px solid var(--ptc-navy); color: var(--ptc-navy); }
+.ptc__btn--rose { background: var(--ptc-rose); color: var(--ptc-navy); }
+@media (hover:hover) { .ptc__btn:hover { transform: translateY(-2px); box-shadow: 0 .6rem 1.6rem rgba(27,31,75,.15); } }
+.ptc-center { text-align:center; } .ptc-center .ptc__text { margin-left:auto; margin-right:auto; } .ptc-center .ptc__btns { justify-content:center; }
+
+/* Hero */
+.ptc-hero { background: var(--ptc-creme); overflow:hidden; }
+.ptc-hero__grid { display:grid; gap:3.2rem; align-items:center; }
+.ptc-hero__fan { position:relative; height:34rem; max-width:44rem; margin:0 auto; width:100%; }
+.ptc-hero__fan img { position:absolute; bottom:0; left:50%; width:44%; height:auto; border-radius:1.4rem; box-shadow: 0 1.2rem 2.4rem rgba(27,31,75,.14); transform-origin: 50% 110%; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.ptc-hero__fan img:nth-child(1){ transform: translateX(-50%) rotate(-21deg); }
+.ptc-hero__fan img:nth-child(2){ transform: translateX(-50%) rotate(-7deg); }
+.ptc-hero__fan img:nth-child(3){ transform: translateX(-50%) rotate(7deg); }
+.ptc-hero__fan img:nth-child(4){ transform: translateX(-50%) rotate(21deg); }
+.ptc-hero__tb { position:absolute; right:2%; top:0; width:22% !important; left:auto !important; box-shadow:none !important; transform: none !important; animation: ptc-float 3.2s ease-in-out infinite; }
+@keyframes ptc-float { 50% { translate: 0 -.8rem; } }
+.ptc-hero__chips { display:flex; gap:.8rem; margin: 0 0 2.4rem; }
+.ptc-hero__chip { width:2.8rem; height:2.8rem; border-radius:50%; border:2px solid #fff; box-shadow: 0 0 0 1px rgba(27,31,75,.15); }
+@media (min-width: 750px) {
+  .ptc-hero__grid { grid-template-columns: 1.05fr 1fr; }
+  .ptc-hero__fan { height:44rem; }
+  .ptc__wrap { padding: 8rem 4rem; }
+}
+
+/* Gammes */
+.ptc-gammes { background:#fff; }
+.ptc-gammes__grid { display:grid; gap:2rem; margin-top:3.2rem; }
+.ptc-card { border-radius:2.4rem; padding:3.2rem 2.4rem; display:grid; gap:2rem; align-items:center; }
+.ptc-card--jour { background: var(--ptc-creme); }
+.ptc-card--nuit { background: var(--ptc-navy); color:#fff; }
+.ptc-card--nuit .ptc__btn--navy { background: var(--ptc-rose); color: var(--ptc-navy); }
+.ptc-card__img { width: 60%; max-width:22rem; height:auto; margin:0 auto; border-radius:1.2rem; box-shadow: 0 1rem 2rem rgba(0,0,0,.15); transform: rotate(-3deg); }
+.ptc-card__title { font-size:2.8rem; font-weight:700; margin:0 0 .8rem; }
+.ptc-card__price { font-weight:700; color: var(--ptc-rose-txt); margin:0 0 1.2rem; font-size:1.5rem; }
+.ptc-card--nuit .ptc-card__price { color: var(--ptc-or); }
+.ptc-card .ptc__text { font-size:1.5rem; margin-bottom:2rem; }
+@media (min-width: 750px) { .ptc-gammes__grid { grid-template-columns: 1fr 1fr; } }
+
+/* Promesse */
+.ptc-promesse { background: var(--ptc-creme); }
+.ptc-promesse__grid { display:grid; gap:1.6rem; margin-top:3.2rem; }
+.ptc-promesse__item { background:#fff; border-radius:2rem; padding:2.4rem; display:flex; gap:1.6rem; align-items:flex-start; }
+.ptc-promesse__num { flex:0 0 4.4rem; height:4.4rem; border-radius:50%; background: var(--ptc-rose); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.8rem; }
+.ptc-promesse__item h3 { margin:.2rem 0 .6rem; font-size:1.8rem; }
+.ptc-promesse__item p { margin:0; font-size:1.5rem; line-height:1.55; }
+@media (min-width: 750px) { .ptc-promesse__grid { grid-template-columns: repeat(3,1fr); } .ptc-promesse__item { flex-direction:column; } }
+
+/* Histoire */
+.ptc-histoire { background: var(--ptc-navy); color: var(--ptc-creme); }
+.ptc-histoire .ptc__kicker { color: var(--ptc-or); }
+.ptc-histoire__quote { font-size:2rem; font-style:italic; color: var(--ptc-rose); margin:0 0 1.6rem; }
+.ptc-histoire__tb { width:12rem; height:auto; margin: 0 auto 2.4rem; display:block; }
+
+/* Doudous */
+.ptc-doudous { background: var(--ptc-rose); }
+.ptc-doudous__tb { width:9rem; height:auto; display:block; margin:0 auto 1.6rem; }
+
+@media (prefers-reduced-motion: reduce) { .ptc-hero__tb { animation:none; } .ptc__btn, .ptc-hero__fan img { transition:none; } }

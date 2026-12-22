@@ -1,0 +1,43 @@
+<section class="ptc ptc-hero">
+  <div class="ptc__wrap ptc-hero__grid">
+    <div>
+      <p class="ptc__kicker">{{ section.settings.kicker }}</p>
+      <h1 class="ptc__title">{{ section.settings.title }}</h1>
+      <div class="ptc-hero__chips" aria-hidden="true">
+        <span class="ptc-hero__chip" style="background:#E9DFD3"></span>
+        <span class="ptc-hero__chip" style="background:#C68B59"></span>
+        <span class="ptc-hero__chip" style="background:#8D5524"></span>
+        <span class="ptc-hero__chip" style="background:#4A2C1D"></span>
+      </div>
+      <p class="ptc__text">{{ section.settings.text }}</p>
+      <div class="ptc__btns">
+        <a class="ptc__btn ptc__btn--navy" href="{{ section.settings.btn1_link | default: routes.all_products_collection_url }}">{{ section.settings.btn1 }}</a>
+        {%- if section.settings.btn2 != blank -%}
+          <a class="ptc__btn ptc__btn--line" href="{{ section.settings.btn2_link | default: '#' }}">{{ section.settings.btn2 }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="ptc-hero__fan">
+      <img src="{{ 'pochette-jour-transparent.png' | asset_url }}" alt="Patchs JOUR teinte Transparent" width="406" height="637" loading="eager">
+      <img src="{{ 'pochette-jour-caramel.png' | asset_url }}" alt="Patchs JOUR teinte Caramel" width="406" height="637" loading="eager">
+      <img src="{{ 'pochette-jour-cacao.png' | asset_url }}" alt="Patchs JOUR teinte Cacao" width="406" height="637" loading="eager">
+      <img src="{{ 'pochette-jour-ebene.png' | asset_url }}" alt="Patchs JOUR teinte Ébène" width="406" height="637" loading="eager">
+      <img class="ptc-hero__tb" src="{{ 'ti-bouton-love.png' | asset_url }}" alt="Ti Bouton" width="268" height="213">
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Patouché : accueil",
+  "settings": [
+    {"type":"text","id":"kicker","label":"Petit titre","default":"Patchs pour peaux noires et métissées"},
+    {"type":"text","id":"title","label":"Grand titre","default":"Enfin un patch à ta couleur."},
+    {"type":"textarea","id":"text","label":"Texte","default":"JOUR se fond dans ta peau. NUIT te glisse des mots doux en créole. Et ta main, elle, ne touche plus."},
+    {"type":"text","id":"btn1","label":"Bouton 1","default":"Découvrir les patchs"},
+    {"type":"url","id":"btn1_link","label":"Lien du bouton 1"},
+    {"type":"text","id":"btn2","label":"Bouton 2","default":"Trouve ta teinte"},
+    {"type":"url","id":"btn2_link","label":"Lien du bouton 2"}
+  ],
+  "presets": [{"name":"Patouché : accueil"}]
+}
+{% endschema %}

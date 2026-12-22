@@ -1,0 +1,34 @@
+<section class="ptc ptc-promesse">
+  <div class="ptc__wrap ptc-center">
+    <p class="ptc__kicker">{{ section.settings.kicker }}</p>
+    <h2 class="ptc__title ptc__title--m">{{ section.settings.title }}</h2>
+    <div class="ptc-promesse__grid" style="text-align:left">
+      {%- for block in section.blocks -%}
+        <div class="ptc-promesse__item" {{ block.shopify_attributes }}>
+          <span class="ptc-promesse__num">{{ forloop.index }}</span>
+          <div><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Patouché : la promesse",
+  "settings": [
+    {"type":"text","id":"kicker","label":"Petit titre","default":"Pourquoi Patouché"},
+    {"type":"text","id":"title","label":"Grand titre","default":"Pensé pour nos peaux."}
+  ],
+  "blocks": [
+    {"type":"point","name":"Point","settings":[
+      {"type":"text","id":"title","label":"Titre","default":"Invisible sur ta peau"},
+      {"type":"textarea","id":"text","label":"Texte","default":"Teinté et mat, il se fond du clair au très foncé."}
+    ]}
+  ],
+  "presets": [{"name":"Patouché : la promesse","blocks":[
+    {"type":"point","settings":{"title":"Invisible sur ta peau","text":"Teinté et mat, il se fond dans ta peau, du clair au très foncé."}},
+    {"type":"point","settings":{"title":"Ta main ne touche plus","text":"Le patch couvre le bouton : impossible d'y retourner sans y penser."}},
+    {"type":"point","settings":{"title":"Né en Martinique","text":"Pensé pour les peaux noires et métissées, avec la douceur de chez nous."}}
+  ]}]
+}
+{% endschema %}

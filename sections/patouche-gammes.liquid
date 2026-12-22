@@ -1,0 +1,48 @@
+<section class="ptc ptc-gammes">
+  <div class="ptc__wrap ptc-center">
+    <p class="ptc__kicker">{{ section.settings.kicker }}</p>
+    <h2 class="ptc__title ptc__title--m">{{ section.settings.title }}</h2>
+    <div class="ptc-gammes__grid">
+      <div class="ptc-card ptc-card--jour">
+        <img class="ptc-card__img" src="{{ 'pochette-jour-cacao.png' | asset_url }}" alt="Pochette de patchs JOUR" width="406" height="637" loading="lazy">
+        <div>
+          <h3 class="ptc-card__title">{{ section.settings.jour_title }}</h3>
+          <p class="ptc-card__price">{{ section.settings.jour_price }}</p>
+          <p class="ptc__text">{{ section.settings.jour_text }}</p>
+          <div class="ptc__btns"><a class="ptc__btn ptc__btn--navy" href="{{ section.settings.jour_link | default: routes.all_products_collection_url }}">{{ section.settings.jour_btn }}</a></div>
+        </div>
+      </div>
+      <div class="ptc-card ptc-card--nuit">
+        <img class="ptc-card__img" src="{{ 'pochette-nuit.png' | asset_url }}" alt="Pochette de patchs NUIT Mots doux" width="406" height="637" loading="lazy">
+        <div>
+          <h3 class="ptc-card__title">{{ section.settings.nuit_title }}</h3>
+          <p class="ptc-card__price">{{ section.settings.nuit_price }}</p>
+          <p class="ptc__text">{{ section.settings.nuit_text }}</p>
+          <div class="ptc__btns"><a class="ptc__btn ptc__btn--navy" href="{{ section.settings.nuit_link | default: routes.all_products_collection_url }}">{{ section.settings.nuit_btn }}</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Patouché : les 2 gammes",
+  "settings": [
+    {"type":"text","id":"kicker","label":"Petit titre","default":"Deux gammes, un seul geste"},
+    {"type":"text","id":"title","label":"Grand titre","default":"Le jour invisible. La nuit, des mots doux."},
+    {"type":"header","content":"JOUR"},
+    {"type":"text","id":"jour_title","label":"Titre","default":"JOUR"},
+    {"type":"text","id":"jour_price","label":"Prix affiché","default":"16,90 € • 18 patchs"},
+    {"type":"textarea","id":"jour_text","label":"Texte","default":"Teinté pour se fondre dans ta peau : Transparent, Caramel, Cacao, Ébène. 3 tailles (8, 10 et 12 mm) pour chaque bouton."},
+    {"type":"text","id":"jour_btn","label":"Bouton","default":"Choisir ma teinte"},
+    {"type":"url","id":"jour_link","label":"Lien"},
+    {"type":"header","content":"NUIT"},
+    {"type":"text","id":"nuit_title","label":"Titre","default":"NUIT • Mots doux"},
+    {"type":"text","id":"nuit_price","label":"Prix affiché","default":"16,90 € • 18 patchs"},
+    {"type":"textarea","id":"nuit_text","label":"Texte","default":"Des patchs de 15 mm avec des mots en créole martiniquais qui font du bien : DOUDOU, BÈL FANM, LAPO'W BÈL… Tu t'endors protégée."},
+    {"type":"text","id":"nuit_btn","label":"Bouton","default":"Voir la NUIT"},
+    {"type":"url","id":"nuit_link","label":"Lien"}
+  ],
+  "presets": [{"name":"Patouché : les 2 gammes"}]
+}
+{% endschema %}
