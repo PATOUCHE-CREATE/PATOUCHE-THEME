@@ -372,3 +372,17 @@ section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
   .ptc-hp__form button{padding:1.3rem}
 }
 @media (prefers-reduced-motion:reduce){.ptc-hh__vis img,.ptc-bandeau__piste{animation:none}}
+/* Accueil : corrections après capture */
+.ptc-hh__vis{aspect-ratio:1;width:100%}
+.ptc-hh__rond{width:96%;left:2%;top:2%}
+.ptc-ht__ronds{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ptc-ht__r span{flex:none;width:min(100%,11rem);height:auto}
+@media (max-width:749px){
+  .ptc-hh__vis{max-width:34rem;margin:0 auto}
+  .ptc-hh__tag{top:2%}
+  .ptc-hk__card:not(.is-star) .ptc-hk__row{flex-direction:column;align-items:stretch;gap:.8rem}
+  .ptc-hk__card:not(.is-star) .ptc-hk__btn{text-align:center}
+  .ptc-hk__p{white-space:nowrap}
+  .ptc-ht__r b{font-size:1.25rem}
+  .ptc-ht__ronds{gap:.8rem}
+}
