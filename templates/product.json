@@ -79,13 +79,27 @@
           "settings": {
             "custom_liquid": "{% render 'patouche-questions', product: product %}"
           }
+        },
+        "motsdoux": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% if product.handle == 'patchs-nuit-mots-doux' %}{% render 'patouche-motsdoux' %}{% endif %}"
+          }
+        },
+        "reaction": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% if product.handle != 'patchs-nuit-mots-doux' %}{% render 'patouche-teinte-reaction' %}{% endif %}"
+          }
         }
       },
       "block_order": [
         "title",
         "price",
+        "motsdoux",
         "packs",
         "variant_picker",
+        "reaction",
         "livraison",
         "buy_buttons",
         "tailles",

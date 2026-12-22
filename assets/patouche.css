@@ -224,5 +224,27 @@
 .ptc-faq__item[open]{border-color:#FFB4C2}
 .ptc-faq__item p{margin:0;padding:0 1.6rem 1.4rem;color:#6E6780;font-size:1.35rem;line-height:1.5}
 /* ===== Contact ===== */
-.template-page .contact{max-width:64rem;background:#fff;border-radius:24px;padding:3rem 2.4rem;margin:4rem auto;box-shadow:0 4px 0 rgba(27,31,75,.06)}
+.contact.page-width{max-width:64rem;background:#fff;border-radius:24px;padding:3rem 2.4rem;margin:4rem auto;box-shadow:0 4px 0 rgba(27,31,75,.06)}
 .contact .field__input,.contact .text-area{border-radius:14px}
+/* ===== NUIT : mode nuit + mots doux ===== */
+section:has(.ptc-motsdoux){--color-background:27,31,75;--gradient-background:#1B1F4B;--color-foreground:255,246,232;--color-button:255,180,194;--color-button-text:27,31,75;background:#1B1F4B;color:#FFF6E8}
+section:has(.ptc-motsdoux) .product__title h1,section:has(.ptc-motsdoux) .price{color:#FFF6E8}
+section:has(.ptc-motsdoux) .product__media-item{background:transparent}
+.ptc-motsdoux{margin:1.6rem 0;color:#FFF6E8}
+.ptc-motsdoux__h{font-weight:800;font-size:1.9rem;margin:0;color:#FFF6E8}
+.ptc-motsdoux__sub{margin:.2rem 0 1.2rem;color:rgba(255,246,232,.7);font-size:1.3rem}
+.ptc-motsdoux__list{display:flex;flex-wrap:wrap;gap:.7rem}
+.ptc-mot{font:inherit;font-weight:800;font-size:1.25rem;letter-spacing:.02em;color:#FFF6E8;background:#2A2F66;border:1.4px solid #3A4080;border-radius:999px;padding:.8rem 1.4rem;cursor:pointer;transition:transform .15s}
+.ptc-mot:active{transform:scale(.95)}
+.ptc-mot.is-on{background:#FFB4C2;color:#1B1F4B;border-color:#FFD166}
+.ptc-motsdoux__bulle{display:flex;align-items:center;gap:1rem;margin-top:1.4rem;background:#FFF6E8;color:#1B1F4B;border-radius:18px;padding:1rem 1.4rem}
+.ptc-motsdoux__bulle img{width:4.8rem;height:auto;flex:none}
+.ptc-motsdoux__bulle p{margin:0;font-size:1.45rem}
+/* ===== Ti Bouton réagit à la teinte ===== */
+.ptc-react{display:flex;align-items:flex-end;justify-content:flex-end;gap:.6rem;margin:-.4rem 0 1rem}
+.ptc-react[hidden]{display:none}
+.ptc-react__bulle{margin:0 0 2.4rem;background:#fff;border:1.2px solid #E8DDCF;border-radius:18px 18px 4px 18px;padding:.9rem 1.3rem;font-weight:800;color:#1B1F4B;font-size:1.35rem}
+.ptc-react img{width:5.6rem;height:auto}
+.is-pop{animation:ptcBulle .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes ptcBulle{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.is-pop{animation:none}}

@@ -1,0 +1,33 @@
+{%- comment -%} Patouché : Ti Bouton réagit à la teinte choisie. Reprend aussi la teinte trouvée au quiz. {%- endcomment -%}
+<div class="ptc-react" data-ptc-react hidden aria-live="polite">
+  <p class="ptc-react__bulle" data-txt></p>
+  <img src="{{ 'ti-bouton-love.png' | asset_url }}" alt="" width="64" height="64">
+</div>
+<script>
+(function(){
+  var box = document.currentScript.previousElementSibling;
+  var form = box.closest('.product__info-container') || document;
+  var TXT = {
+    'Transparent':'Transparent ? Discret comme tout !',
+    'Caramel':'Caramel ? Doux comme toi !',
+    'Cacao':'Cacao ? Bèl ! Il va disparaître.',
+    'Ébène':'Ébène ? Il va se fondre sur ta peau.'
+  };
+  function nameOf(v){ for (var k in TXT) if (v && v.indexOf(k) > -1) return k; }
+  function say(v){
+    var k = nameOf(v); if (!k) return;
+    box.querySelector('[data-txt]').textContent = TXT[k];
+    box.hidden = false; box.classList.remove('is-pop'); void box.offsetWidth; box.classList.add('is-pop');
+  }
+  form.addEventListener('change', function(e){
+    if (e.target.matches('variant-selects input[type=radio], variant-selects select')) say(e.target.value);
+  });
+  try {
+    var saved = localStorage.getItem('ptcTeinte');
+    if (saved && location.search.indexOf('variant=') < 0) {
+      var r = form.querySelector('variant-selects input[type=radio][value="' + saved + '"]');
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', {bubbles:true})); }
+    }
+  } catch(e){}
+})();
+</script>

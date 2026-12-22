@@ -1,0 +1,31 @@
+{%- comment -%}
+  Patouché : sur la NUIT, les 8 mots doux. On touche un mot, Ti Bouton le traduit.
+  Naki : les traductions sont à valider.
+{%- endcomment -%}
+<div class="ptc-motsdoux" data-ptc-mots>
+  <p class="ptc-motsdoux__h">Les mots doux</p>
+  <p class="ptc-motsdoux__sub">Touche un mot pour le traduire</p>
+  <div class="ptc-motsdoux__list">
+    {%- assign mots = "PA TOUCHÉ !|Ne touche pas !,LAGÉ'Y|Laisse-le tranquille,PA PÉTÉ'Y !|Ne l'éclate pas !,TJENBÉ RÈD|Tiens bon,I KÉ PASÉ|Ça va passer,DOUDOU|Chéri(e),BÈL FANM|Belle femme,LAPO'W BÈL|Ta peau est belle" | split: ',' -%}
+    {%- for m in mots -%}
+      {%- assign p = m | split: '|' -%}
+      <button type="button" class="ptc-mot{% if forloop.index == 6 %} is-on{% endif %}" data-fr="{{ p[1] | escape }}">{{ p[0] }}</button>
+    {%- endfor -%}
+  </div>
+  <div class="ptc-motsdoux__bulle" aria-live="polite">
+    <img src="{{ 'ti-bouton-love.png' | asset_url }}" alt="" width="56" height="56">
+    <p><strong data-mot>DOUDOU</strong> = <span data-fr>Chéri(e)</span></p>
+  </div>
+</div>
+<script>
+(function(){
+  var box = document.currentScript.previousElementSibling;
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('.ptc-mot'); if (!b) return;
+    box.querySelectorAll('.ptc-mot').forEach(function(x){ x.classList.toggle('is-on', x === b); });
+    box.querySelector('[data-mot]').textContent = b.textContent.trim();
+    box.querySelector('[data-fr]').textContent = b.dataset.fr;
+    var bu = box.querySelector('.ptc-motsdoux__bulle'); bu.classList.remove('is-pop'); void bu.offsetWidth; bu.classList.add('is-pop');
+  });
+})();
+</script>
