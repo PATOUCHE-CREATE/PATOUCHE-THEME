@@ -1,0 +1,21 @@
+{%- comment -%} Patouché : 4 filtres de la boutique (un seul choix à la fois) et ordre des produits. {%- endcomment -%}
+<div class="ptc-filtres" role="tablist" aria-label="Filtrer les patchs">
+  <button type="button" class="ptc-filtre is-on" data-f="all" aria-pressed="true">Tout</button>
+  <button type="button" class="ptc-filtre" data-f="jour" aria-pressed="false">Pour le jour</button>
+  <button type="button" class="ptc-filtre" data-f="nuit" aria-pressed="false">Pour la nuit</button>
+  <button type="button" class="ptc-filtre" data-f="kits" aria-pressed="false">Les kits</button>
+</div>
+<script>
+  (function(){
+    var box = document.currentScript.previousElementSibling;
+    var grid = document.getElementById('product-grid');
+    if (!grid) return;
+    var items = [].slice.call(grid.querySelectorAll('[data-ptc-cat]'));
+    items.sort(function(a,b){ return a.dataset.ptcOrder - b.dataset.ptcOrder; }).forEach(function(li){ grid.appendChild(li); });
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('.ptc-filtre'); if (!b) return;
+      box.querySelectorAll('.ptc-filtre').forEach(function(x){ x.classList.toggle('is-on', x===b); x.setAttribute('aria-pressed', x===b); });
+      items.forEach(function(li){ li.hidden = b.dataset.f !== 'all' && li.dataset.ptcCat !== b.dataset.f; });
+    });
+  })();
+</script>

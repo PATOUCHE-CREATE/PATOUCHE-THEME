@@ -44,7 +44,15 @@
   -%}
 
   <product-component view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}">
-    <div class="card-wrapper product-card-wrapper underline-links-hover">
+    {%- liquid
+      assign ptc_kind = 'base'
+      if card_product.handle contains 'kit'
+        assign ptc_kind = 'kit'
+      elsif card_product.handle contains 'nuit'
+        assign ptc_kind = 'nuit'
+      endif
+    -%}
+    <div class="card-wrapper product-card-wrapper underline-links-hover ptc-card ptc-card--{{ ptc_kind }}{% if quick_add == 'standard' %} ptc-card--qa{% endif %}">
       <div
         class="
           card card--{{ settings.card_style }}
@@ -209,6 +217,7 @@
               {%- endif -%}
 
               {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
+              {% render 'patouche-card-info', product: card_product %}
               {%- if card_product.quantity_price_breaks_configured? -%}
                 {% if card_product.variants_count == 1 and quick_add == 'bulk' %}
                   {% liquid
@@ -312,7 +321,7 @@
                     aria-labelledby="{{ product_form_id }}-submit title-{{ section_id }}-{{ card_product.id }}"
                     data-product-url="{{ card_product.url }}"
                   >
-                    {{ 'products.product.choose_options' | t }}
+                    {{ card_product.price | money_without_currency }} € • Ajouter
                     {%- if horizontal_quick_add -%}
                       <span class="icon-wrap">
                         {{- 'icon-arrow.svg' | inline_asset_content -}}
@@ -373,7 +382,7 @@
                     >
                       <span>
                         {%- if card_product.selected_or_first_available_variant.available -%}
-                          {{ 'products.product.add_to_cart' | t }}
+                          {{ card_product.price | money_without_currency }} € • Ajouter
                         {%- else -%}
                           {{ 'products.product.sold_out' | t }}
                         {%- endif -%}

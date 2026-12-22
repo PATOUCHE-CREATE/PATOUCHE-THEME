@@ -1,0 +1,21 @@
+{%- comment -%} Patouché : badge et petite ligne sous le nom, sur les cartes produits. {%- endcomment -%}
+{%- liquid
+  assign tag = ''
+  assign sub = ''
+  case product.handle
+    when 'kit-3-mois'
+      assign tag = 'Le plus choisi'
+      assign sub = '−10,80 € • Livraison offerte'
+    when 'kit-6-mois'
+      assign tag = 'Le meilleur prix'
+      assign sub = '−36,50 € • Livraison offerte'
+    when 'duo-au-choix'
+      assign sub = 'Tu économises 6,90 €'
+    when 'patchs-jour'
+      assign sub = '4 teintes'
+    when 'patchs-nuit-mots-doux'
+      assign sub = 'Mots doux en créole'
+  endcase
+-%}
+{%- if tag != blank -%}<span class="ptc-card__tag">{{ tag }}</span>{%- endif -%}
+{%- if sub != blank -%}<span class="ptc-card__sub">{{ sub }}</span>{%- endif -%}

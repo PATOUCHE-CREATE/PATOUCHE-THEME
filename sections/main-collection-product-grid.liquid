@@ -146,6 +146,7 @@
               class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
             >
               <div class="loading-overlay gradient"></div>
+              {% render 'patouche-filtres' %}
               <ul
                 id="product-grid"
                 data-id="{{ section.id }}"
@@ -161,7 +162,30 @@
                   {%- if forloop.index > 2 -%}
                     {%- assign lazy_load = true -%}
                   {%- endif -%}
+                  {%- liquid
+                    assign ptc_order = 9
+                    case product.handle
+                      when 'kit-3-mois'
+                        assign ptc_order = 1
+                      when 'kit-6-mois'
+                        assign ptc_order = 2
+                      when 'duo-au-choix'
+                        assign ptc_order = 3
+                      when 'patchs-jour'
+                        assign ptc_order = 4
+                      when 'patchs-nuit-mots-doux'
+                        assign ptc_order = 5
+                    endcase
+                    assign ptc_cat = 'jour'
+                    if product.handle contains 'kit' or product.handle contains 'duo'
+                      assign ptc_cat = 'kits'
+                    elsif product.handle contains 'nuit'
+                      assign ptc_cat = 'nuit'
+                    endif
+                  -%}
                   <li
+                    data-ptc-cat="{{ ptc_cat }}"
+                    data-ptc-order="{{ ptc_order }}"
                     class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                     {% if settings.animations_reveal_on_scroll %}
                       data-cascade
