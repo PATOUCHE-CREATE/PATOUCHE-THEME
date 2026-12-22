@@ -75,3 +75,16 @@
 .ptc-doudous__tb { width:9rem; height:auto; display:block; margin:0 auto 1.6rem; }
 
 @media (prefers-reduced-motion: reduce) { .ptc-hero__tb { animation:none; } .ptc__btn, .ptc-hero__fan img { transition:none; } }
+
+/* Téléphone : éventail plus compact, Ti Bouton près des pochettes */
+@media (max-width: 749px) {
+  .ptc-hero__grid { gap: 1.2rem; }
+  .ptc-hero__fan { height: 27rem; max-width: 36rem; }
+  .ptc-hero__fan img { width: 34%; }
+  .ptc-hero__fan img:nth-child(1){ left:22%; }
+  .ptc-hero__fan img:nth-child(2){ left:41%; }
+  .ptc-hero__fan img:nth-child(3){ left:60%; }
+  .ptc-hero__fan img:nth-child(4){ left:78%; }
+  .ptc-hero__tb { width: 17% !important; right: 2%; top: 0; }
+  .ptc__btns .ptc__btn { width: 100%; }
+}
