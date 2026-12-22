@@ -42,6 +42,10 @@ Thème de la boutique Patouché, basé sur Dawn (Shopify). La branche `patouche`
 ## Fait
 - Couleurs, police, arrondis, logo, favicon, barre d'annonce et panier tiroir.
 - Boutique (Idée C) : cartes blanches, kits en rose, NUIT en navy, badges, 4 filtres (snippet `patouche-filtres`), kits en premier, bouton « prix • Ajouter » (ajout rapide Dawn).
+- Panier : suggestion NUIT/JOUR (`patouche-suggestion`), cadeau Mot doux en attributs (`patouche-cadeau`, JS `patouche-panier.js`), panier vide « Ti Bouton s'ennuie ».
+- Fiche produit : Duo vers Kit 3 mois, « Tes questions » (`patouche-questions`), mode d'emploi en cartes (`patouche-etapes`), NUIT en mode nuit + mots doux traduits (`patouche-motsdoux`), Ti Bouton réagit à la teinte (`patouche-teinte-reaction`).
+- Pages : modèles page.trouve-ta-teinte (quiz `patouche-quiz` + teintes), page.notre-histoire, page.faq, page.contact. 404 navy.
+- Contrôle : `@shopify/theme-check-node` doit rester sans erreur.
 - Barre de livraison offerte avec Ti Bouton, dans le snippet `patouche-free-shipping`, affichée dans le panier tiroir.
 
 ## À faire (cahier des charges « Site waouh »)
