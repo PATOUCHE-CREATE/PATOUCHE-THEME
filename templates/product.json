@@ -219,10 +219,62 @@
       "settings": {
         "title": "Comment le poser"
       }
+    },
+    "video": {
+      "type": "patouche-video",
+      "settings": {
+        "titre": "Posé, et il disparaît.",
+        "texte": "6 secondes pour voir le patch JOUR se fondre sur la peau. Ta peau reste à l'air, ta main reste loin."
+      }
+    },
+    "avant": {
+      "type": "patouche-avant-apres",
+      "settings": {
+        "titre": "Tu le vois ?",
+        "sous_titre": "Fais glisser la ligne : à gauche sans patch, à droite avec JOUR."
+      },
+      "blocks": {
+        "t1": {
+          "type": "teinte",
+          "settings": {
+            "teinte": "Transparent",
+            "couleur": "#E2BFA0"
+          }
+        },
+        "t2": {
+          "type": "teinte",
+          "settings": {
+            "teinte": "Caramel",
+            "couleur": "#C68B59"
+          }
+        },
+        "t3": {
+          "type": "teinte",
+          "settings": {
+            "teinte": "Cacao",
+            "couleur": "#8D5524"
+          }
+        },
+        "t4": {
+          "type": "teinte",
+          "settings": {
+            "teinte": "Ébène",
+            "couleur": "#4A2C1D"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
     }
   },
   "order": [
     "main",
+    "video",
+    "avant",
     "disclosures",
     "etapes",
     "related-products"

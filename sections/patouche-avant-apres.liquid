@@ -1,0 +1,102 @@
+{%- comment -%} Patouché : avant / après avec une ligne qu'on fait glisser, une version par teinte. Sans photo, une illustration s'affiche (avec la mention). {%- endcomment -%}
+{%- liquid
+  assign a_teinte = false
+  for o in product.options_with_values
+    if o.name contains 'Teinte'
+      assign a_teinte = true
+    endif
+  endfor
+-%}
+{%- if a_teinte and section.blocks.size > 0 -%}
+<div class="ptc-aa page-width" data-ptc-aa>
+  <h2 class="ptc-aa__h">{{ section.settings.titre }}</h2>
+  {%- if section.settings.sous_titre != blank -%}<p class="ptc-aa__s">{{ section.settings.sous_titre }}</p>{%- endif -%}
+  <div class="ptc-aa__tabs" role="tablist">
+    {%- for block in section.blocks -%}
+      <button type="button" class="ptc-aa__tab{% if forloop.first %} is-on{% endif %}" data-aa-tab="{{ block.settings.teinte | escape }}" style="--peau: {{ block.settings.couleur }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><i></i>{{ block.settings.teinte }}</button>
+    {%- endfor -%}
+  </div>
+  {%- for block in section.blocks -%}
+    <div class="ptc-aa__v" data-aa-v="{{ block.settings.teinte | escape }}" {% unless forloop.first %}hidden{% endunless %} style="--peau: {{ block.settings.couleur }}" {{ block.shopify_attributes }}>
+      <div class="ptc-aa__box" style="--x: 50%">
+        <div class="ptc-aa__img">
+          {%- if block.settings.avant != blank -%}
+            {{ block.settings.avant | image_url: width: 1200 | image_tag: loading: 'lazy', alt: 'Sans patch' }}
+          {%- else -%}
+            <span class="ptc-aa__ph"><span class="ptc-aa__bouton"></span></span>
+          {%- endif -%}
+        </div>
+        <div class="ptc-aa__img ptc-aa__img--b">
+          {%- if block.settings.apres != blank -%}
+            {{ block.settings.apres | image_url: width: 1200 | image_tag: loading: 'lazy', alt: 'Avec le patch JOUR' }}
+          {%- else -%}
+            <span class="ptc-aa__ph"><span class="ptc-aa__bouton"></span><span class="ptc-aa__patch"></span></span>
+          {%- endif -%}
+        </div>
+        <span class="ptc-aa__line" aria-hidden="true"><span class="ptc-aa__knob">‹ ›</span></span>
+        <span class="ptc-aa__lab">Sans patch</span>
+        <span class="ptc-aa__lab ptc-aa__lab--b">Avec JOUR</span>
+        <input type="range" min="0" max="100" value="50" class="ptc-aa__range" aria-label="Fais glisser pour comparer, teinte {{ block.settings.teinte | escape }}">
+      </div>
+      {%- if block.settings.avant == blank or block.settings.apres == blank -%}<p class="ptc-aa__note">Illustration : la vraie photo arrive bientôt.</p>{%- endif -%}
+    </div>
+  {%- endfor -%}
+</div>
+<style>
+  .ptc-aa{padding:4.4rem 1.5rem 2rem;text-align:center}
+  .ptc-aa__h{font-family:var(--font-heading-family);letter-spacing:0;color:#1B1F4B;margin:0}
+  .ptc-aa__s{color:#6E6780;margin:.6rem 0 0}
+  .ptc-aa__tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:.8rem;margin:2rem 0 1.8rem}
+  .ptc-aa__tab{display:inline-flex;align-items:center;gap:.6rem;height:3.6rem;padding:0 1.4rem 0 .6rem;border-radius:999px;border:1.5px solid #EADCCB;background:#fff;color:#1B1F4B;font:inherit;font-weight:700;font-size:1.3rem;cursor:pointer}
+  .ptc-aa__tab i{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--peau)}
+  .ptc-aa__tab.is-on{border-color:#1B1F4B;box-shadow:inset 0 0 0 1px #1B1F4B}
+  .ptc-aa__box{position:relative;max-width:56rem;margin:0 auto;aspect-ratio:4/3;border-radius:24px;overflow:hidden;user-select:none;touch-action:pan-y}
+  .ptc-aa__img{position:absolute;inset:0}
+  .ptc-aa__img img{width:100%;height:100%;object-fit:cover;display:block}
+  .ptc-aa__img--b{clip-path:inset(0 0 0 var(--x))}
+  .ptc-aa__ph{position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.22),transparent 55%),radial-gradient(circle at 75% 80%,rgba(0,0,0,.12),transparent 60%),var(--peau)}
+  .ptc-aa__bouton{position:absolute;left:50%;top:50%;width:2.4rem;height:2.4rem;margin:-1.2rem 0 0 -1.2rem;border-radius:50%;background:radial-gradient(circle at 40% 35%,#E7A08A,#B4584A 70%);box-shadow:0 0 0 .6rem rgba(180,88,74,.18)}
+  .ptc-aa__patch{position:absolute;left:50%;top:50%;width:6rem;height:6rem;margin:-3rem 0 0 -3rem;border-radius:50%;background:var(--peau);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 1px 2px rgba(0,0,0,.08)}
+  .ptc-aa__line{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+  .ptc-aa__knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:4.4rem;height:4.4rem;border-radius:50%;background:#fff;color:#1B1F4B;font-weight:800;font-size:1.5rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+  .ptc-aa__lab{position:absolute;top:1.2rem;left:1.2rem;background:rgba(27,31,75,.78);color:#fff;font-weight:700;font-size:1.25rem;padding:.5rem 1.1rem;border-radius:999px;pointer-events:none}
+  .ptc-aa__lab--b{left:auto;right:1.2rem;background:#FFB4C2;color:#1B1F4B}
+  .ptc-aa__range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .ptc-aa__note{color:#9A90A8;font-size:1.2rem;margin:1rem 0 0}
+</style>
+<script>
+(function(){
+  var box = document.querySelector('[data-ptc-aa]'); if (!box) return;
+  function show(name){
+    var hit = null;
+    box.querySelectorAll('[data-aa-v]').forEach(function(v){ if (!hit && name && name.indexOf(v.dataset.aaV) > -1) hit = v.dataset.aaV; });
+    if (!hit) return;
+    box.querySelectorAll('[data-aa-v]').forEach(function(v){ v.hidden = v.dataset.aaV !== hit; });
+    box.querySelectorAll('[data-aa-tab]').forEach(function(t){ var on = t.dataset.aaTab === hit; t.classList.toggle('is-on', on); t.setAttribute('aria-pressed', on); });
+  }
+  box.addEventListener('input', function(e){ if (e.target.classList.contains('ptc-aa__range')) e.target.closest('.ptc-aa__box').style.setProperty('--x', e.target.value + '%'); });
+  box.addEventListener('click', function(e){ var t = e.target.closest('[data-aa-tab]'); if (t) show(t.dataset.aaTab); });
+  document.addEventListener('change', function(e){ if (e.target.matches && e.target.matches('variant-selects input[type=radio]')) show(e.target.value); });
+  var cur = document.querySelector('variant-selects input[type=radio]:checked'); if (cur) show(cur.value);
+})();
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Patouché : avant / après",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Tu le vois ?" },
+    { "type": "text", "id": "sous_titre", "label": "Sous-titre", "default": "Fais glisser la ligne : à gauche sans patch, à droite avec JOUR." }
+  ],
+  "blocks": [
+    { "type": "teinte", "name": "Teinte", "settings": [
+      { "type": "text", "id": "teinte", "label": "Teinte (Transparent, Caramel, Cacao ou Ébène)" },
+      { "type": "color", "id": "couleur", "label": "Couleur de l'illustration", "default": "#C68B59" },
+      { "type": "image_picker", "id": "avant", "label": "Photo sans patch (ta vraie peau)" },
+      { "type": "image_picker", "id": "apres", "label": "Photo avec le patch JOUR (même cadrage)" }
+    ] }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Patouché : avant / après" }]
+}
+{% endschema %}

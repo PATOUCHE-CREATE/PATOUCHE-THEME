@@ -47,3 +47,34 @@
     save(box);
   });
 })();
+/* Patouché : stickers Ti Bouton offerts dès 39,90 € (ajoutés et retirés tout seuls) */
+(function(){
+  var busy = false;
+  function post(url, body){ return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); }
+  function done(){
+    if (location.pathname === '/cart') { location.reload(); return; }
+    Promise.resolve(window.ptcRefreshCart && window.ptcRefreshCart(false)).finally(function(){ setTimeout(function(){ busy = false; }, 500); });
+  }
+  function check(){
+    var id = +window.ptcSticker, min = window.ptcStickerMin || 3990;
+    if (!id || busy) return;
+    fetch('/cart.js').then(function(r){ return r.json(); }).then(function(c){
+      var line = null, tot = 0;
+      c.items.forEach(function(it){ if (it.variant_id === id) line = it; else tot += it.final_line_price; });
+      if (tot >= min && !line) { busy = true; return post('/cart/add.js', {items:[{id:id, quantity:1}]}).then(done); }
+      if (tot >= min && line && line.quantity !== 1) { busy = true; return post('/cart/change.js', {id:line.key, quantity:1}).then(done); }
+      if (tot < min && line) { busy = true; return post('/cart/change.js', {id:line.key, quantity:0}).then(done); }
+    }).catch(function(){ busy = false; });
+  }
+  window.ptcStickerCheck = check;
+  var orig = window.ptcRefreshCart;
+  if (orig) window.ptcRefreshCart = function(o){ var r = orig(o); if (!busy) setTimeout(check, 400); return r; };
+  if (typeof subscribe === 'function' && window.PUB_SUB_EVENTS) subscribe(PUB_SUB_EVENTS.cartUpdate, function(){ setTimeout(check, 100); });
+  if (document.readyState !== 'loading') check(); else document.addEventListener('DOMContentLoaded', check);
+})();
+/* Boutique : petits points qui suivent les photos qui défilent */
+document.addEventListener('scroll', function(e){
+  var s = e.target; if (!s.matches || !s.matches('[data-bq-slides]')) return;
+  var i = Math.round(s.scrollLeft / s.clientWidth), d = s.parentNode.querySelectorAll('.ptc-bq__dots i');
+  d.forEach(function(x, k){ x.classList.toggle('is-on', k === i); });
+}, true);

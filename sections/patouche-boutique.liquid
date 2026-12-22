@@ -10,10 +10,11 @@
       <button type="button" class="ptc-filtre" data-f="nuit" aria-pressed="false">NUIT</button>
       <button type="button" class="ptc-filtre" data-f="kits" aria-pressed="false">Kits</button>
     </div>
-    <p class="ptc-bq__nb">{{ collection.products_count }} produits</p>
+    <p class="ptc-bq__nb">{% assign nb = collection.products_count %}{% for p in collection.products %}{% if p.handle == 'stickers-ti-bouton' %}{% assign nb = nb | minus: 1 %}{% endif %}{% endfor %}{{ nb }} produits</p>
   </div>
   <ul class="ptc-bq__grid" role="list" data-bq-grid>
     {%- for p in collection.products -%}
+      {%- if p.handle == 'stickers-ti-bouton' -%}{%- continue -%}{%- endif -%}
       {%- liquid
         assign pos = 9
         for h in ordre
@@ -65,7 +66,11 @@
         <div class="ptc-bq__card">
           <a class="ptc-bq__img" href="{{ p.url }}" style="background:{{ bg }}" tabindex="-1" aria-hidden="true">
             {%- if tag != '' -%}<span class="ptc-bq__tag">{{ tag }}</span>{%- endif -%}
-            <img src="{{ img }}" alt="" loading="{% if forloop.index < 4 %}eager{% else %}lazy{% endif %}" width="700" height="700">
+            <span class="ptc-bq__slides" data-bq-slides>
+              <img src="{{ img }}" alt="" loading="{% if forloop.index < 4 %}eager{% else %}lazy{% endif %}" width="700" height="700">
+              {%- for im in p.images offset: 1 limit: 2 -%}<img src="{{ im | image_url: width: 700 }}" alt="" loading="lazy" width="700" height="700">{%- endfor -%}
+            </span>
+            {%- if p.images.size > 1 -%}<span class="ptc-bq__dots" aria-hidden="true">{%- for im in p.images limit: 3 -%}<i{% if forloop.first %} class="is-on"{% endif %}></i>{%- endfor -%}</span>{%- endif -%}
           </a>
           <div class="ptc-bq__body">
             <a class="ptc-bq__t" href="{{ p.url }}">{{ p.title }}</a>

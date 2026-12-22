@@ -60,7 +60,7 @@
       <div class="cart__items" id="main-cart-items" data-id="{{ section.id }}">
         <div class="js-contents">
           {%- if cart != empty -%}
-            <div class="ptc-cart-ship">{% render 'patouche-free-shipping' %}</div>
+            <div class="ptc-cart-ship">{% render 'patouche-free-shipping' %}{% render 'patouche-fondatrice' %}</div>
             <table class="cart-items">
               <caption class="visually-hidden">
                 {{ 'sections.cart.title' | t }}

@@ -1,0 +1,41 @@
+{%- comment -%} Patouché : vidéo de 6 secondes, sans son, en boucle. Sans vidéo, la photo du produit s'affiche à la place. {%- endcomment -%}
+<div class="ptc-vid page-width">
+  <div class="ptc-vid__in">
+    <div class="ptc-vid__media">
+      {%- if section.settings.video != blank -%}
+        {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '900x' }}
+      {%- else -%}
+        <img class="ptc-vid__ph" src="{{ product.featured_image | image_url: width: 900 }}" alt="" loading="lazy" width="900" height="900">
+      {%- endif -%}
+      <span class="ptc-vid__badge">▶ 6 s</span>
+    </div>
+    <div class="ptc-vid__txt">
+      <h2>{{ section.settings.titre }}</h2>
+      <p>{{ section.settings.texte }}</p>
+    </div>
+  </div>
+</div>
+<style>
+  .ptc-vid{padding:3.6rem 1.5rem 1rem}
+  .ptc-vid__in{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;background:#1B1F4B;border-radius:28px;padding:2.4rem;color:#FFF6E8}
+  .ptc-vid__media{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#F3E6D6}
+  .ptc-vid__media video,.ptc-vid__media img{width:100%;height:100%;object-fit:cover;display:block}
+  .ptc-vid__ph{object-fit:contain!important;padding:10%;box-sizing:border-box;animation:ptcVid 6s ease-in-out infinite}
+  @keyframes ptcVid{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  .ptc-vid__badge{position:absolute;left:1.2rem;bottom:1.2rem;background:rgba(27,31,75,.8);color:#fff;font-weight:700;font-size:1.2rem;padding:.4rem 1rem;border-radius:999px}
+  .ptc-vid__txt h2{font-family:var(--font-heading-family);letter-spacing:0;color:#fff;margin:0 0 1rem;font-size:clamp(2.6rem,4vw,3.6rem)}
+  .ptc-vid__txt p{margin:0;color:rgba(255,246,232,.85);font-size:1.6rem;line-height:1.6}
+  @media (max-width:749px){.ptc-vid__in{grid-template-columns:1fr;gap:2rem;padding:1.6rem;text-align:center}}
+  @media (prefers-reduced-motion:reduce){.ptc-vid__ph{animation:none}}
+</style>
+{% schema %}
+{
+  "name": "Patouché : vidéo 6 s",
+  "settings": [
+    { "type": "video", "id": "video", "label": "Vidéo (6 s, moins de 2 Mo)" },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Posé, et il disparaît." },
+    { "type": "textarea", "id": "texte", "label": "Texte", "default": "6 secondes pour voir le patch JOUR se fondre sur la peau. Ta peau reste à l'air, ta main reste loin." }
+  ],
+  "presets": [{ "name": "Patouché : vidéo 6 s" }]
+}
+{% endschema %}

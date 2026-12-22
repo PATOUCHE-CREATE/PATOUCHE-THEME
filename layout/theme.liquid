@@ -406,5 +406,6 @@
     {%- endif -%}
       <script src="{{ 'patouche-envol.js' | asset_url }}" data-img="{{ 'ti-bouton-love.png' | asset_url }}" defer></script>
       <script src="{{ 'patouche-panier.js' | asset_url }}" defer></script>
+    <script>window.ptcSticker = {{ all_products['stickers-ti-bouton'].selected_or_first_available_variant.id | default: 0 }}; window.ptcStickerMin = 3990;</script>
   </body>
 </html>

@@ -1,0 +1,7 @@
+{%- comment -%} Patouché : rappel du Club des Fondatrices (les 100 premières clientes). {%- endcomment -%}
+{%- if cart.item_count > 0 -%}
+<div class="ptc-fond">
+  <img src="{{ 'ti-bouton-queen.png' | asset_url }}" alt="" width="80" height="80" loading="lazy">
+  <p><strong>Club des Fondatrices</strong><br>Les 100 premières clientes reçoivent le badge Fondatrice de Patouché.</p>
+</div>
+{%- endif -%}

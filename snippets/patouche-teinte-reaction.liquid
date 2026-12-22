@@ -9,9 +9,10 @@
     <img data-img src="{{ 'ti-bouton-cute.png' | asset_url }}" alt="" width="160" height="160">
   </div>
 </div>
+<a class="ptc-react-quiz" href="/pages/trouve-ta-teinte">Pas sûre ? Trouve ta teinte ›</a>
 <script>
 (function(){
-  var box = document.currentScript.previousElementSibling;
+  var box = document.currentScript.parentNode.querySelector("[data-ptc-react]");
   var info = box.closest('.product__info-container') || document;
   var T = {
     'Transparent':['transparent','Transparent ? Discret comme tout !'],

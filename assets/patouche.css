@@ -464,3 +464,16 @@ variant-selects .product-form__input:has(input[value$="Cacao"]):last-of-type{pad
 .ptc-react__in img{width:6.4rem!important;flex:none;order:1}
 .ptc-react__bulle{position:relative!important;right:auto!important;bottom:auto!important;order:2;max-width:26rem!important;width:auto!important;text-align:left!important}
 .ptc-react__bulle::after{right:auto!important;left:-1.1rem!important;bottom:auto!important;top:50%!important;margin-top:-.8rem;width:1.4rem!important;height:1.6rem!important;clip-path:polygon(100% 0,100% 100%,0 50%)!important}
+/* Lien quiz sous les pastilles */
+.ptc-react-quiz{display:inline-block;margin:-.4rem 0 1.8rem;color:#D9577A;font-weight:700;font-size:1.4rem;text-decoration:underline;text-underline-offset:.3rem}
+/* Boutique : photos qui défilent sur chaque carte */
+.ptc-bq__slides{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ptc-bq__slides::-webkit-scrollbar{display:none}
+.ptc-bq__img .ptc-bq__slides img{position:relative!important;inset:auto!important;flex:0 0 100%;width:100%!important;height:100%!important;object-fit:contain;padding:9% 9% 7%;box-sizing:border-box;scroll-snap-align:center}
+.ptc-bq__dots{position:absolute;left:0;right:0;bottom:.8rem;display:flex;justify-content:center;gap:.5rem;pointer-events:none;z-index:2}
+.ptc-bq__dots i{width:.6rem;height:.6rem;border-radius:50%;background:rgba(27,31,75,.25);transition:background .2s,width .2s}
+.ptc-bq__dots i.is-on{background:#1B1F4B;width:1.4rem;border-radius:99px}
+/* Club des Fondatrices dans le panier */
+.ptc-fond{display:flex;align-items:center;gap:1.2rem;background:#FFF1C9;border-radius:16px;padding:1.2rem 1.4rem;margin:0 0 1.6rem}
+.ptc-fond img{width:4.4rem;height:auto;flex:none}
+.ptc-fond p{margin:0;font-size:1.3rem;line-height:1.45;color:#1B1F4B}
