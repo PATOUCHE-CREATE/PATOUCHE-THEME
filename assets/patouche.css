@@ -394,3 +394,14 @@ section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
   .header__inline-menu .list-menu--inline{flex-wrap:nowrap;gap:.4rem}
   .header__menu-item{font-weight:600;color:#1B1F4B;font-size:1.5rem}
 }
+/* Retours Naki : alignement des kits, Ti Bouton dans ses ronds, pochettes plus bas */
+.ptc-hk__card{height:100%}
+.ptc-hk__body{flex:1}
+.ptc-hk__row{margin-top:auto;padding-top:1.2rem}
+.ptc-hh__vis img{top:6%}
+.ptc-valeur img{box-sizing:border-box;padding:1.8rem;object-fit:contain}
+@media (max-width:749px){
+  .ptc-hk__card:not(.is-star) .ptc-hk__l{min-height:2.8em}
+  .ptc-valeur img{padding:1.5rem}
+}
+.ptc-hp__row img{width:5.4rem}
