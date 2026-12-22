@@ -156,21 +156,60 @@
 .ptc-card .card{height:100%}
 .ptc-card .card__inner{border-radius:50%!important;overflow:hidden;background:#FFF6E8}
 .ptc-card .card__inner .media{border-radius:50%}
+.ptc-card .card__inner .media img{object-fit:contain!important;padding:6%;}
 .ptc-card .card__content{text-align:center}
 .ptc-card .card__information{padding:1rem .4rem .4rem;display:flex;flex-direction:column;align-items:center}
-.ptc-card .card-information{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.ptc-card .card-information{display:contents}
+.ptc-card .card__information>*{margin:.25rem 0}
 .ptc-card .card__heading{order:2;margin:.4rem 0 0;font-size:1.45rem;font-weight:800}
 .ptc-card .card__heading a{color:#1B1F4B}
 .ptc-card--nuit .card__heading a,.ptc-card--nuit .price{color:#fff}
 .ptc-card__tag{order:-1;background:#FFD166;color:#1B1F4B;font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;border-radius:999px;padding:.3rem 1rem}
-.ptc-card__sub{font-size:1.15rem;font-weight:700;color:#D9577A;line-height:1.3}
-.ptc-card--nuit .ptc-card__sub{color:#FFD166}
+.ptc-card__sub{order:3;font-size:1.15rem;font-weight:700;color:#D9577A;line-height:1.3}
+.ptc-card--nuit .ptc-card__sub{order:3;color:#FFD166}
 .ptc-card .card__badge{display:none}
 .ptc-card--qa .price{display:none}
 .ptc-card .quick-add{margin:1rem 0 0;padding:0}
 .ptc-card .quick-add__submit{min-height:3.8rem;border-radius:999px!important;background:#1B1F4B;color:#fff;font-weight:700;font-size:1.3rem;letter-spacing:0;padding:0 .8rem;box-shadow:none}
 .ptc-card .quick-add__submit::after,.ptc-card .quick-add__submit::before{display:none}
 .ptc-card--nuit .quick-add__submit{background:#FFB4C2;color:#1B1F4B}
-@media (max-width:749px){.ptc-card .card__heading{font-size:1.3rem}.ptc-card .quick-add__submit{font-size:1.2rem}.ptc-card__sub{font-size:1.05rem}}
+@media (max-width:749px){.ptc-card .card__heading{font-size:1.3rem}.ptc-card .quick-add__submit{font-size:1.2rem}.ptc-card__sub{order:3;font-size:1.05rem}}
 /* La fenêtre d'ajout rapide : seulement le choix et le bouton */
 .quick-add-modal .ptc-tailles,.quick-add-modal .ptc-upgrade,.quick-add-modal .ptc-ship-date,.quick-add-modal .product__accordion,.quick-add-modal .ptc-packs{display:none!important}
+.ptc-card .card__inner{width:100%!important;max-width:none!important}
+
+/* ===== Panier : suggestion ===== */
+.ptc-sug{margin:1.2rem 0 1.6rem}
+.ptc-sug__title{margin:0 0 .6rem;font-weight:700;color:#D9577A;font-size:1.4rem}
+.ptc-sug__card{display:flex;align-items:center;gap:1rem;border:1.2px solid #E8DDCF;border-radius:16px;padding:.8rem;background:#fff}
+.ptc-sug__card img{width:6.4rem;height:6.4rem;object-fit:contain;border-radius:10px;background:#FFF6E8;flex:none}
+.ptc-sug__info{flex:1;display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.ptc-sug__name{font-weight:800;color:#1B1F4B;font-size:1.35rem}
+.ptc-sug__sub{font-weight:700;color:#2E8B57;font-size:1.15rem}
+.ptc-sug__select{font:inherit;font-size:1.2rem;border:1px solid #E8DDCF;border-radius:999px;padding:.3rem .8rem;max-width:14rem;background:#fff;color:#1B1F4B}
+.ptc-sug__btn{flex:none;font:inherit;font-weight:700;font-size:1.3rem;background:#D9577A;color:#fff;border:0;border-radius:999px;padding:.9rem 1.2rem;cursor:pointer}
+.ptc-sug__btn:disabled{opacity:.6}
+/* ===== Panier : cadeau ===== */
+.ptc-gift{border-bottom:1px solid #E8DDCF;padding:0 0 1.2rem;margin-bottom:1.2rem}
+.ptc-gift__toggle{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#1B1F4B;font-size:1.5rem;cursor:pointer}
+.ptc-gift__toggle input{position:absolute;opacity:0;pointer-events:none}
+.ptc-gift__switch{width:4.4rem;height:2.4rem;border-radius:999px;background:#E8DDCF;position:relative;transition:background .2s}
+.ptc-gift__switch::after{content:"";position:absolute;top:.3rem;left:.3rem;width:1.8rem;height:1.8rem;border-radius:50%;background:#fff;transition:transform .2s}
+.ptc-gift__toggle input:checked+.ptc-gift__switch{background:#D9577A}
+.ptc-gift__toggle input:checked+.ptc-gift__switch::after{transform:translateX(2rem)}
+.ptc-gift__toggle input:focus-visible+.ptc-gift__switch{outline:2px solid #1B1F4B;outline-offset:2px}
+.ptc-gift__body{display:none;padding-top:1rem}
+.ptc-gift.is-on .ptc-gift__body{display:block}
+.ptc-gift__label{margin:0 0 .6rem;font-weight:700;color:#D9577A;font-size:1.3rem}
+.ptc-gift__mots{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.ptc-gift__mot{font:inherit;font-weight:800;font-size:1.2rem;color:#1B1F4B;background:#fff;border:1.4px solid #1B1F4B;border-radius:999px;padding:.7rem .4rem;cursor:pointer}
+.ptc-gift__mot.is-on{background:#1B1F4B;color:#FFD166}
+.ptc-gift__msg{display:block;position:relative;margin-top:1rem}
+.ptc-gift__msg textarea{width:100%;font:inherit;font-size:1.4rem;border:1.4px solid #FFD166;border-radius:14px;padding:1rem 1rem 2.2rem;background:#FFF6E8;color:#1B1F4B;resize:none;box-sizing:border-box}
+.ptc-gift__count{position:absolute;right:1rem;bottom:.8rem;font-size:1.1rem;color:#8A8296}
+.ptc-gift__check{display:flex;gap:.8rem;align-items:center;margin-top:.8rem;font-weight:700;color:#1B1F4B;font-size:1.3rem}
+.ptc-gift__check input{width:1.8rem;height:1.8rem;accent-color:#1B1F4B}
+.ptc-gift__note{margin:.6rem 0 0;font-size:1.15rem;color:#8A8296}
+/* ===== Panier vide ===== */
+.ptc-empty__img{display:block;margin:0 auto 1rem;width:11rem;height:auto}
+.ptc-empty__btns{display:flex;flex-direction:column;gap:.8rem;align-items:center;margin-top:1.4rem}

@@ -1,0 +1,58 @@
+{%- comment -%} Patouché : dans le panier, proposer la NUIT si on n'a que du JOUR, et inversement. {%- endcomment -%}
+{%- liquid
+  assign has_jour = false
+  assign has_nuit = false
+  for item in cart.items
+    if item.product.handle == 'patchs-jour'
+      assign has_jour = true
+    elsif item.product.handle == 'patchs-nuit-mots-doux'
+      assign has_nuit = true
+    elsif item.product.handle contains 'kit'
+      assign has_jour = true
+      assign has_nuit = true
+    elsif item.product.handle == 'duo-au-choix'
+      assign t = item.variant.title | upcase
+      if t contains 'NUIT'
+        assign has_nuit = true
+      endif
+      if t contains 'JOUR' or t contains 'TRANSPARENT' or t contains 'CARAMEL' or t contains 'CACAO' or t contains 'ÉBÈNE' or t contains 'EBENE'
+        assign has_jour = true
+      endif
+    endif
+  endfor
+  assign sug = nil
+  if has_jour and has_nuit == false
+    assign sug = all_products['patchs-nuit-mots-doux']
+    assign sub = 'Pour la nuit, avec un mot doux'
+  elsif has_nuit and has_jour == false
+    assign sug = all_products['patchs-jour']
+    assign sub = 'Invisible, pour la journée'
+  endif
+  assign threshold = settings.patouche_free_shipping | default: 30 | times: 100
+  if sug and cart.total_price < threshold
+    assign after = cart.total_price | plus: sug.price
+    if after >= threshold
+      assign sub = 'La livraison devient offerte'
+    endif
+  endif
+-%}
+{%- if sug and sug.available -%}
+  <div class="ptc-sug">
+    <p class="ptc-sug__title">Elle va avec</p>
+    <div class="ptc-sug__card">
+      <img src="{{ sug.featured_image | image_url: width: 160 }}" alt="" width="64" height="64" loading="lazy">
+      <div class="ptc-sug__info">
+        <span class="ptc-sug__name">{{ sug.title }}</span>
+        <span class="ptc-sug__sub">{{ sub }}</span>
+        {%- if sug.variants.size > 1 -%}
+          <select class="ptc-sug__select" aria-label="Choisis ta teinte">
+            {%- for v in sug.variants -%}
+              <option value="{{ v.id }}"{% unless v.available %} disabled{% endunless %}{% if v.title contains 'Cacao' %} selected{% endif %}>{{ v.title }}</option>
+            {%- endfor -%}
+          </select>
+        {%- endif -%}
+      </div>
+      <button type="button" class="ptc-sug__btn" data-ptc-add="{{ sug.selected_or_first_available_variant.id }}">+ {{ sug.price | money_without_currency }} €</button>
+    </div>
+  </div>
+{%- endif -%}

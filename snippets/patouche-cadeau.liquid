@@ -1,0 +1,29 @@
+{%- comment -%} Patouché : « C'est un cadeau » + Mot doux. Envoyé en attributs de commande. {%- endcomment -%}
+{%- assign on = false -%}
+{%- if cart.attributes['Cadeau'] == 'Oui' -%}{%- assign on = true -%}{%- endif -%}
+{%- assign mot = cart.attributes['Mot doux'] | default: 'DOUDOU' -%}
+<div class="ptc-gift{% if on %} is-on{% endif %}" data-ptc-gift>
+  <label class="ptc-gift__toggle">
+    <span>C'est un cadeau</span>
+    <input type="checkbox" data-gift-on{% if on %} checked{% endif %}>
+    <span class="ptc-gift__switch" aria-hidden="true"></span>
+  </label>
+  <div class="ptc-gift__body">
+    <p class="ptc-gift__label">Choisis son mot doux</p>
+    <div class="ptc-gift__mots" role="radiogroup" aria-label="Mot doux">
+      {%- for m in "DOUDOU,LAPO'W BÈL,BÈL FANM,TJENBÉ RÈD" | split: ',' -%}
+        <button type="button" role="radio" class="ptc-gift__mot{% if m == mot %} is-on{% endif %}" aria-checked="{% if m == mot %}true{% else %}false{% endif %}" data-mot="{{ m }}">{{ m }}</button>
+      {%- endfor -%}
+    </div>
+    <label class="ptc-gift__msg">
+      <span class="visually-hidden">Ton petit mot</span>
+      <textarea maxlength="150" rows="3" placeholder="Ton petit mot (150 caractères maximum)" data-gift-msg>{{ cart.attributes['Message cadeau'] }}</textarea>
+      <span class="ptc-gift__count"><span data-gift-count>{{ cart.attributes['Message cadeau'] | size }}</span> / 150</span>
+    </label>
+    <label class="ptc-gift__check">
+      <input type="checkbox" data-gift-prix{% if cart.attributes['Cacher les prix'] == 'Oui' or on == false %} checked{% endif %}>
+      <span>Cacher les prix dans le colis</span>
+    </label>
+    <p class="ptc-gift__note">Ton mot est écrit sur une carte glissée dans le colis.</p>
+  </div>
+</div>

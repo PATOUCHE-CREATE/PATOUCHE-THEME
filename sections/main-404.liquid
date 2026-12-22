@@ -1,23 +1,26 @@
-<style type="text/css">
-  .template-404 .title + * {
-    margin-top: 1rem;
-  }
-
-  @media screen and (min-width: 750px) {
-    .template-404 .title + * {
-      margin-top: 2rem;
-    }
-  }
-</style>
-
-<div class="template-404 page-width page-margin center">
-  <p>
-    {{ 'templates.404.subtext' | t }}
-  </p>
-  <h1 class="title">
-    {{ 'templates.404.title' | t }}
-  </h1>
-  <a href="{{ routes.all_products_collection_url }}" class="button">
-    {{ 'general.continue_shopping' | t }}
-  </a>
+{%- comment -%} Patouché : page introuvable avec Ti Bouton. {%- endcomment -%}
+<div class="ptc-404 page-width center">
+  <img src="{{ 'ti-bouton-scared.png' | asset_url }}" alt="" width="180" height="180" class="ptc-404__img">
+  <h1 class="ptc-404__title">Oups, cette page<br><span>s'est envolée.</span></h1>
+  <p class="ptc-404__txt">Pas de panique, doudou. Ti Bouton t'emmène où tu voulais aller :</p>
+  <div class="ptc-404__btns">
+    <a href="{{ routes.all_products_collection_url }}" class="button">Voir les patchs</a>
+    <a href="{{ section.settings.teinte_url | default: '/pages/trouve-ta-teinte' }}" class="button button--secondary">Trouve ta teinte</a>
+  </div>
 </div>
+<style>
+  .ptc-404{padding:6rem 2rem 8rem;max-width:56rem}
+  .ptc-404__img{width:16rem;height:auto;margin:0 auto 2rem;display:block}
+  .ptc-404__title{color:#1B1F4B;font-size:clamp(2.8rem,7vw,4.4rem);line-height:1.15;margin:0}
+  .ptc-404__title span{color:#D9577A}
+  .ptc-404__txt{color:#8A8296;margin:1.6rem 0 2.4rem}
+  .ptc-404__btns{display:flex;flex-direction:column;gap:1rem;max-width:34rem;margin:0 auto}
+</style>
+{% schema %}
+{
+  "name": "Page introuvable",
+  "settings": [
+    { "type": "url", "id": "teinte_url", "label": "Lien « Trouve ta teinte »" }
+  ]
+}
+{% endschema %}
