@@ -1,0 +1,31 @@
+{%- comment -%}
+  Patouché : « Tes questions », juste sous le bouton d'achat.
+  Naki : relis chaque réponse après tes propres tests.
+{%- endcomment -%}
+{%- assign nuit = false -%}
+{%- if product.handle == 'patchs-nuit-mots-doux' -%}{%- assign nuit = true -%}{%- endif -%}
+<div class="ptc-faq">
+  <p class="ptc-faq__title">Tes questions</p>
+  {%- unless nuit -%}
+  <details class="ptc-faq__item">
+    <summary>Je peux me maquiller par-dessus ?</summary>
+    <p>Oui, le patch JOUR est mat et ultra-fin. Pose ton fond de teint en tapotant, sans frotter.</p>
+  </details>
+  {%- endunless -%}
+  <details class="ptc-faq__item">
+    <summary>Il tient combien de temps ?</summary>
+    <p>Garde-le tant qu'il colle bien. Quand il blanchit ou se décolle, change-le pour un neuf.</p>
+  </details>
+  <details class="ptc-faq__item">
+    <summary>Quelle taille choisir ?</summary>
+    <p>{% if nuit %}Les patchs NUIT font 15 mm : de quoi couvrir un bouton, même bien installé.{% else %}Prends celle qui couvre tout le bouton : 8 mm pour les petits, 10 mm pour les moyens, 12 mm pour les gros.{% endif %}</p>
+  </details>
+  <details class="ptc-faq__item">
+    <summary>Et sur une peau sensible ?</summary>
+    <p>Fais d'abord un essai sur une petite zone. Si ta peau rougit ou gratte, retire-le. La composition complète arrive très bientôt sur cette page.</p>
+  </details>
+  <details class="ptc-faq__item">
+    <summary>Je le pose sur un bouton ouvert ?</summary>
+    <p>Le patch protège ton bouton et t'aide à ne pas y toucher. Sur une plaie ou une peau abîmée, demande d'abord conseil à ton pharmacien.</p>
+  </details>
+</div>

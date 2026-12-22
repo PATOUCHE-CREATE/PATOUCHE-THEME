@@ -40,6 +40,13 @@
       <span class="ptc-upgrade__txt"><strong>Passe au Kit 6 mois</strong> : 6 pochettes pour {{ k6.price | money }}. Tu économises 36,50 € au lieu de 10,80 €.</span>
       <span class="ptc-upgrade__arrow" aria-hidden="true">›</span>
     </a>
+  {%- elsif product.handle == 'duo-au-choix' and all_products['kit-3-mois'] != blank -%}
+    {%- assign k3 = all_products['kit-3-mois'] -%}
+    <a class="ptc-upgrade" href="{{ k3.url }}">
+      <span class="ptc-upgrade__tag">Le plus choisi</span>
+      <span class="ptc-upgrade__txt"><strong>Passe au Kit 3 mois</strong> : 3 pochettes pour {{ k3.price | money }}. Une pochette en plus et la livraison offerte.</span>
+      <span class="ptc-upgrade__arrow" aria-hidden="true">›</span>
+    </a>
   {%- endif -%}
 {%- else -%}
 <div class="ptc-packs" role="list" aria-label="Choisis ta formule">

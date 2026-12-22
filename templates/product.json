@@ -73,6 +73,12 @@
             "content": "<p>Expédié depuis Clichy (France) par La Poste. Livraison offerte dès 30 €.</p>",
             "icon": "truck"
           }
+        },
+        "questions": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'patouche-questions', product: product %}"
+          }
         }
       },
       "block_order": [
@@ -83,6 +89,7 @@
         "livraison",
         "buy_buttons",
         "tailles",
+        "questions",
         "description",
         "tab_pose",
         "tab_dedans",
@@ -115,10 +122,10 @@
     "related-products": {
       "type": "related-products",
       "settings": {
-        "heading": "You may also like",
+        "heading": "Complète ta routine",
         "heading_size": "h2",
-        "products_to_show": 4,
-        "columns_desktop": 4,
+        "products_to_show": 2,
+        "columns_desktop": 2,
         "color_scheme": "scheme-1",
         "image_ratio": "square",
         "image_shape": "default",
@@ -129,11 +136,58 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "etapes": {
+      "type": "patouche-etapes",
+      "blocks": {
+        "e1": {
+          "type": "etape",
+          "settings": {
+            "mascotte": "ti-bouton-chill.png",
+            "titre": "Peau propre et sèche",
+            "texte": "Pas de crème dessous : sinon il ne colle pas."
+          }
+        },
+        "e2": {
+          "type": "etape",
+          "settings": {
+            "mascotte": "ti-bouton-cute.png",
+            "titre": "Choisis la taille",
+            "texte": "Le patch doit couvrir tout le bouton."
+          }
+        },
+        "e3": {
+          "type": "etape",
+          "settings": {
+            "mascotte": "ti-bouton-love.png",
+            "titre": "Pose et appuie 10 s",
+            "texte": "La chaleur de ton doigt le colle bien."
+          }
+        },
+        "e4": {
+          "type": "etape",
+          "settings": {
+            "mascotte": "ti-bouton-strong.png",
+            "titre": "Et pa touché !",
+            "texte": "Retire-le en douceur, change-le si besoin."
+          }
+        }
+      },
+      "block_order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "settings": {
+        "title": "Comment le poser"
+      }
     }
   },
   "order": [
     "main",
     "disclosures",
+    "etapes",
     "related-products"
   ]
 }
