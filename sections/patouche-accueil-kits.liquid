@@ -12,15 +12,15 @@
   <div class="ptc-hk__grid">
     {%- for p in (1..3) -%}
       {%- case p -%}
-        {%- when 1 -%}{%- assign pr = k3 -%}{%- assign tag = 'Le plus choisi' -%}{%- assign l = '2 JOUR + 1 NUIT • livraison offerte' -%}{%- assign cls = 'is-star' -%}{%- assign bg = '#FFF1C9' -%}{%- assign img = 'patouche-hero-kit.png' -%}
-        {%- when 2 -%}{%- assign pr = k6 -%}{%- assign tag = 'Meilleur prix' -%}{%- assign l = '4 JOUR + 2 NUIT • livraison offerte' -%}{%- assign cls = '' -%}{%- assign bg = '#E3F2EC' -%}{%- assign img = 'patouche-kit6.png' -%}
-        {%- when 3 -%}{%- assign pr = duo -%}{%- assign tag = '−20 %' -%}{%- assign l = '2 pochettes au choix' -%}{%- assign cls = '' -%}{%- assign bg = '#FFE0E6' -%}{%- assign img = 'patouche-duo.png' -%}
+        {%- when 1 -%}{%- assign pr = k3 -%}{%- assign tag = 'Le plus choisi' -%}{%- assign l = '2 JOUR + 1 NUIT • livraison offerte' -%}{%- assign cls = 'is-star' -%}{%- assign bg = '#FFF1C9' -%}{%- assign img = 'patouche-hero-kit.png' | asset_url -%}
+        {%- when 2 -%}{%- assign pr = k6 -%}{%- assign tag = 'Meilleur prix' -%}{%- assign l = '4 JOUR + 2 NUIT • livraison offerte' -%}{%- assign cls = '' -%}{%- assign bg = '#E3F2EC' -%}{%- assign img = 'patouche-kit6.webp' | file_url -%}
+        {%- when 3 -%}{%- assign pr = duo -%}{%- assign tag = '−20 %' -%}{%- assign l = '2 pochettes au choix' -%}{%- assign cls = '' -%}{%- assign bg = '#FFE0E6' -%}{%- assign img = 'patouche-duo.webp' | file_url -%}
       {%- endcase -%}
       {%- if pr != blank -%}
       <a class="ptc-hk__card {{ cls }}" href="{{ pr.url }}">
         <span class="ptc-hk__img" style="background:{{ bg }}">
           <span class="ptc-hk__tag">{{ tag }}</span>
-          <img src="{{ img | asset_url }}" alt="{{ pr.title | escape }}" loading="lazy" width="800" height="800">
+          <img src="{{ img }}" alt="{{ pr.title | escape }}" loading="lazy" width="800" height="800">
         </span>
         <span class="ptc-hk__body">
           <span class="ptc-hk__t">{{ pr.title }}</span>
@@ -34,11 +34,11 @@
   <p class="ptc-hk__h3">Ou à l'unité • {{ jour.price | money_without_currency }} €</p>
   <div class="ptc-hk__unit">
     <a class="ptc-hk__u" href="{{ jour.url }}">
-      <span class="ptc-hk__uimg" style="background:#F3E6D6"><img src="{{ 'patouche-jour-seule.png' | asset_url }}" alt="Patchs JOUR" loading="lazy" width="380" height="600"></span>
+      <span class="ptc-hk__uimg" style="background:#F3E6D6"><img src="{{ 'patouche-jour-seule.webp' | file_url }}" alt="Patchs JOUR" loading="lazy" width="380" height="600"></span>
       <span class="ptc-hk__ub"><span class="ptc-hk__t">Patchs JOUR</span><span class="ptc-hk__l">4 teintes invisibles • 18 patchs</span><span class="ptc-hk__btn">Choisir ma teinte</span></span>
     </a>
     <div class="ptc-hk__u">
-      <a href="{{ nuit.url }}" class="ptc-hk__uimg" style="background:#E6E3F3"><img src="{{ 'patouche-nuit-seule.png' | asset_url }}" alt="Patchs NUIT" loading="lazy" width="380" height="600"></a>
+      <a href="{{ nuit.url }}" class="ptc-hk__uimg" style="background:#E6E3F3"><img src="{{ 'patouche-nuit-seule.webp' | file_url }}" alt="Patchs NUIT" loading="lazy" width="380" height="600"></a>
       <span class="ptc-hk__ub"><a href="{{ nuit.url }}" class="ptc-hk__t">Patchs NUIT</a><span class="ptc-hk__l">Mots doux en créole • 18 patchs</span>
         <button type="button" class="ptc-hk__btn" data-ptc-add="{{ nuit.selected_or_first_available_variant.id }}" data-open-cart>Ajouter</button></span>
     </div>
