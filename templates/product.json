@@ -203,7 +203,7 @@
         "e4": {
           "type": "etape",
           "settings": {
-            "mascotte": "ti-bouton-strong.png",
+            "mascotte": "ti-bouton-love.png",
             "titre": "Et pa touché !",
             "texte": "Retire-le en douceur, change-le si besoin.",
             "icone": "tibouton"

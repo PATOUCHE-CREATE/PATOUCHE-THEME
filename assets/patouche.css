@@ -457,3 +457,10 @@ variant-selects .product-form__input:has(input[value$="Cacao"]):last-of-type{pad
   .ptc-valeur{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;align-self:start}
   .ptc-valeur img{width:12rem!important;height:12rem!important;padding:1.6rem!important;margin:0 auto 1.8rem!important}
 }
+/* Ti Bouton qui réagit : sur sa propre ligne, sous les pastilles, il ne touche plus rien */
+variant-selects .product-form__input:has(input[value$="Cacao"]):last-of-type{padding-right:0!important}
+.ptc-react{position:static!important;height:auto!important;display:flex!important;align-items:center;gap:1.2rem;margin:.2rem 0 1.6rem!important}
+.ptc-react__in{position:static!important;width:auto!important;display:flex;align-items:center;gap:1.4rem}
+.ptc-react__in img{width:6.4rem!important;flex:none;order:1}
+.ptc-react__bulle{position:relative!important;right:auto!important;bottom:auto!important;order:2;max-width:26rem!important;width:auto!important;text-align:left!important}
+.ptc-react__bulle::after{right:auto!important;left:-1.1rem!important;bottom:auto!important;top:50%!important;margin-top:-.8rem;width:1.4rem!important;height:1.6rem!important;clip-path:polygon(100% 0,100% 100%,0 50%)!important}
