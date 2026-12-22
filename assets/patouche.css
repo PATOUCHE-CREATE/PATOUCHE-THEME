@@ -451,3 +451,9 @@ section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
 variant-selects .product-form__input:has(input[value$="Cacao"]):last-of-type{padding-right:7.6rem}
 .product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]) + label{flex:1 1 0!important;width:auto!important;max-width:8.4rem;overflow:visible}
 .product-form__input:has(input[value$="Cacao"]){column-gap:.6rem!important}
+/* Notre histoire : bulles « Ce en quoi on croit » alignées, Ti Bouton bien au centre */
+.ptc-valeur img{object-fit:contain!important;object-position:center!important;box-sizing:border-box!important;flex:none}
+@media (min-width:750px){
+  .ptc-valeur{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;align-self:start}
+  .ptc-valeur img{width:12rem!important;height:12rem!important;padding:1.6rem!important;margin:0 auto 1.8rem!important}
+}
