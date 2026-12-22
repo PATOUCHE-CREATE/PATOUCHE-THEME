@@ -436,3 +436,7 @@ section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
 @media (max-width:749px){.product-form__input:has(input[value$="Cacao"]){padding-right:8rem}.product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]) + label{min-width:5.8rem}.ptc-react__in,.ptc-react__in img{width:7.4rem}}
 @media (prefers-reduced-motion:reduce){.ptc-react.is-pop img,.ptc-react.is-pop .ptc-react__bulle{animation:none}}
 @keyframes ptcPop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]) + label::before{content:""!important;display:block!important;border-radius:50%!important;flex:none}
+.product-form__input:has(input[value$="Cacao"]) .form__label{font-size:1.7rem;position:relative;z-index:3}
+.ptc-react__bulle{max-width:14.5rem;font-size:1.25rem!important;padding:1rem 1.2rem!important}
+.product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]) + label::before{position:static!important;inset:auto!important;z-index:auto!important;border:0!important}
