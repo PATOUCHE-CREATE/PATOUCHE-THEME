@@ -24,6 +24,7 @@
 >
   <div class="page-width">
     <div class="cart__footer isolate section-{{ section.id }}-padding">
+      {%- if cart != empty -%}<div class="ptc-cart-cadeau">{% render 'patouche-cadeau' %}</div>{%- endif -%}
       {%- if settings.show_cart_note -%}
         <cart-note class="cart__note field">
           <label for="Cart-note">{{ 'sections.cart.note' | t }}</label>
@@ -59,8 +60,8 @@
                 </div>
 
                 <div class="totals">
-                  <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
-                  <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
+                  <h2 class="totals__total">Total</h2>
+                  <p class="totals__total-value">{{ cart.total_price | money_without_currency }} €</p>
                 </div>
 
                 <small class="tax-note caption-large rte">

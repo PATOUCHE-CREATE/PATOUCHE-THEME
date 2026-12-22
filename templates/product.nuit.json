@@ -1,0 +1,30 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "nuit": { "type": "patouche-produit-nuit", "settings": {} },
+    "etapes": {
+      "type": "patouche-etapes",
+      "blocks": {
+        "e1": { "type": "etape", "settings": { "mascotte": "ti-bouton-chill.png", "titre": "Peau propre et sèche", "texte": "Le soir, nettoie ta peau et sèche-la bien." } },
+        "e2": { "type": "etape", "settings": { "mascotte": "ti-bouton-love.png", "titre": "Choisis ton mot doux", "texte": "Celui qui te fait du bien ce soir." } },
+        "e3": { "type": "etape", "settings": { "mascotte": "ti-bouton-sleep.png", "titre": "Pose et dors", "texte": "Appuie 10 secondes, puis bonne nuit." } },
+        "e4": { "type": "etape", "settings": { "mascotte": "ti-bouton-strong.png", "titre": "Retire-le au réveil", "texte": "En douceur, et pa touché de la journée !" } }
+      },
+      "block_order": ["e1", "e2", "e3", "e4"],
+      "settings": { "title": "Comment le poser" }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": { "heading": "Complète ta routine", "heading_size": "h2", "products_to_show": 2, "columns_desktop": 2, "color_scheme": "scheme-1", "image_ratio": "square", "image_shape": "default", "show_secondary_image": true, "show_vendor": false, "show_rating": false, "columns_mobile": "2", "padding_top": 36, "padding_bottom": 28 }
+    }
+  },
+  "order": ["nuit", "etapes", "related"]
+}

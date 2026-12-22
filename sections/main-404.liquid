@@ -1,23 +1,27 @@
 {%- comment -%} Patouché : page introuvable avec Ti Bouton. {%- endcomment -%}
 <div class="ptc-404">
+  <span class="ptc-404__e" style="top:8%;left:10%" aria-hidden="true">✦</span>
+  <span class="ptc-404__e" style="top:12%;right:12%" aria-hidden="true">✦</span>
+  <span class="ptc-404__e ptc-404__e--s" style="bottom:22%;left:16%" aria-hidden="true">✦</span>
+  <span class="ptc-404__e ptc-404__e--s" style="bottom:16%;right:18%" aria-hidden="true">✦</span>
   <p class="ptc-404__num" aria-hidden="true">404</p>
   <img src="{{ 'ti-bouton-scared.png' | asset_url }}" alt="" width="180" height="180" class="ptc-404__img">
   <h1 class="ptc-404__title">Oups, Ti Bouton<br>s'est perdu.</h1>
-  <p class="ptc-404__txt">Cette page n'existe pas (ou plus). Pas de panique, doudou :</p>
-  <div class="ptc-404__btns">
-    <a href="{{ routes.all_products_collection_url }}" class="button ptc-btn-rose">Voir les patchs</a>
-    <a href="{{ section.settings.teinte_url | default: '/pages/trouve-ta-teinte' }}" class="button ptc-404__ghost">Trouve ta teinte</a>
-  </div>
+  <p class="ptc-404__txt">Cette page n'existe pas (ou plus).</p>
+  <a href="{{ routes.root_url }}" class="button ptc-btn-rose ptc-404__btn">Retour à l'accueil</a>
+  <a href="{{ section.settings.teinte_url | default: '/pages/trouve-ta-teinte' }}" class="ptc-404__lien">ou trouve ta teinte ›</a>
 </div>
 <style>
-  .ptc-404{background:#1B1F4B;text-align:center;padding:5rem 2rem 8rem}
-  .ptc-404__num{font-weight:900;font-size:clamp(7rem,20vw,12rem);line-height:1;color:#FFB4C2;margin:0}
-  .ptc-404__img{width:16rem;height:auto;margin:2rem auto;display:block}
+  .ptc-404{position:relative;overflow:hidden;background:#1B1F4B;text-align:center;padding:5rem 2rem 8rem;min-height:60vh}
+  .ptc-404__e{position:absolute;color:#FFD166;opacity:.55;font-size:2.6rem;line-height:1}
+  .ptc-404__e--s{font-size:1.6rem;opacity:.4}
+  .ptc-404__num{font-weight:900;font-size:clamp(8rem,22vw,13rem);line-height:1;color:#FFB4C2;margin:0}
+  .ptc-404__img{width:16rem;height:auto;margin:3rem auto 2.4rem;display:block}
   .ptc-404__title{color:#FFF6E8;font-size:clamp(2.8rem,7vw,4.2rem);line-height:1.15;margin:0}
-  .ptc-404__txt{color:rgba(255,246,232,.75);margin:1.4rem 0 2.8rem}
-  .ptc-404__btns{display:flex;flex-direction:column;gap:1rem;max-width:34rem;margin:0 auto}
-  .ptc-404__ghost{background:transparent!important;color:#FFF6E8!important;box-shadow:0 0 0 1.5px #FFF6E8!important}
+  .ptc-404__txt{color:rgba(255,246,232,.75);margin:1.4rem 0 3rem}
+  .ptc-404__btn{width:min(34rem,100%)}
   .ptc-404 .button::after{display:none}
+  .ptc-404__lien{display:block;margin-top:1.6rem;color:#FFD166;text-decoration:none;font-weight:600}
 </style>
 {% schema %}
 { "name": "Page introuvable", "settings": [ { "type": "url", "id": "teinte_url", "label": "Lien « Trouve ta teinte »" } ] }

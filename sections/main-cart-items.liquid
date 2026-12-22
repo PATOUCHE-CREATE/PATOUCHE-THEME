@@ -31,17 +31,22 @@
 >
   <div class="page-width">
     <div class="title-wrapper-with-link">
-      <h1 class="title title--primary">{{ 'sections.cart.title' | t }}</h1>
+      <h1 class="title title--primary ptc-cart__h">Ton panier</h1>
       <a href="{{ routes.all_products_collection_url }}" class="underlined-link">
         {{- 'general.continue_shopping' | t -}}
       </a>
     </div>
 
     <div class="cart__warnings">
-      <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
-      <a href="{{ routes.all_products_collection_url }}" class="button">
-        {{ 'general.continue_shopping' | t }}
-      </a>
+      <div class="ptc-cart-vide">
+        <span class="ptc-empty__rond"><img class="ptc-empty__img" src="{{ 'ti-bouton-chill.png' | asset_url }}" alt="" width="110" height="110" loading="lazy"></span>
+        <h1 class="cart__empty-text">Ti Bouton s'ennuie…</h1>
+        <p class="ptc-empty__txt">Ton panier est vide.<br>Viens lui faire un peu de compagnie.</p>
+        <div class="ptc-empty__btns">
+          <a href="{{ routes.all_products_collection_url }}" class="button">Découvrir les patchs</a>
+          <a href="/pages/trouve-ta-teinte" class="button ptc-btn-rose">Trouve ta teinte</a>
+        </div>
+      </div>
 
       {%- if shop.customer_accounts_enabled and customer == null -%}
         <h2 class="cart__login-title">{{ 'sections.cart.login.title' | t }}</h2>
@@ -55,6 +60,7 @@
       <div class="cart__items" id="main-cart-items" data-id="{{ section.id }}">
         <div class="js-contents">
           {%- if cart != empty -%}
+            <div class="ptc-cart-ship">{% render 'patouche-free-shipping' %}</div>
             <table class="cart-items">
               <caption class="visually-hidden">
                 {{ 'sections.cart.title' | t }}
