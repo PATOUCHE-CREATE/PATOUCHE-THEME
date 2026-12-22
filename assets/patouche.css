@@ -384,7 +384,6 @@ section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
   .ptc-ht__r b{font-size:1.25rem}
   .ptc-ht__ronds{gap:.8rem}
 }
-
 /* Bandeau fixe : version courte sur téléphone */
 .ptc-bandeau__m{display:none}
 @media (max-width:749px){.ptc-bandeau__d{display:none}.ptc-bandeau__m{display:inline}}
