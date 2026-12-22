@@ -7,7 +7,33 @@
   assign duo = all_products['duo-au-choix']
   assign k3 = all_products['kit-3-mois']
   assign k6 = all_products['kit-6-mois']
+
+  assign is_kit = false
+  case product.handle
+    when 'duo-au-choix'
+      assign is_kit = true
+      assign k_title = 'Dans ton Duo'
+      assign k_items = '2 pochettes au choix, JOUR ou NUIT'
+      assign k_save = 'Tu économises 6,90 €'
+    when 'kit-3-mois'
+      assign is_kit = true
+      assign k_title = 'Dans ton Kit 3 mois'
+      assign k_items = '2 pochettes JOUR + 1 pochette NUIT'
+      assign k_save = 'Tu économises 10,80 € • Livraison offerte'
+    when 'kit-6-mois'
+      assign is_kit = true
+      assign k_title = 'Dans ton Kit 6 mois'
+      assign k_items = '4 pochettes JOUR + 2 pochettes NUIT'
+      assign k_save = 'Tu économises 36,50 € • Livraison offerte'
+  endcase
 -%}
+{%- if is_kit -%}
+  <div class="ptc-kitbox">
+    <p class="ptc-kitbox__title">{{ k_title }}</p>
+    <p class="ptc-kitbox__items">{{ k_items }}</p>
+    <p class="ptc-kitbox__save">{{ k_save }}</p>
+  </div>
+{%- else -%}
 <div class="ptc-packs" role="list" aria-label="Choisis ta formule">
   <p class="ptc-packs__label">Ta formule</p>
   {%- for p in (1..4) -%}
@@ -50,3 +76,4 @@
     {%- endif -%}
   {%- endfor -%}
 </div>
+{%- endif -%}

@@ -134,3 +134,8 @@
 @media (min-width: 750px) { .ptc-sticky { display: none !important; } }
 
 @media (max-width: 749px) { body.ptc-has-sticky { padding-bottom: 8.4rem; } }
+.ptc-kitbox { margin: 1.6rem 0; padding: 1.6rem 1.8rem; border-radius: 1.6rem; background: #FFF1F4; border: 2px solid #D9577A; color: #1B1F4B; }
+.ptc-kitbox p { margin: 0; }
+.ptc-kitbox__title { font-weight: 800; font-size: 1.5rem; }
+.ptc-kitbox__items { font-size: 1.4rem; margin-top: .4rem !important; }
+.ptc-kitbox__save { font-size: 1.3rem; font-weight: 700; color: #D9577A; margin-top: .6rem !important; }
