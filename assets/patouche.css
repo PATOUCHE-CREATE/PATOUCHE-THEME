@@ -407,3 +407,14 @@ section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
 .ptc-hp__row img{width:5.4rem}
 /* Pochettes du haut : plus bas, ne touchent plus « Le plus choisi » même en flottant */
 .ptc-hh__vis img{top:11%;width:82%}
+/* Page panier */
+.ptc-cart__h{font-size:clamp(3rem,5vw,4.4rem)!important}
+.ptc-cart-vide{text-align:center;padding:2rem 0 4rem}
+.ptc-cart-vide .cart__empty-text{font-size:clamp(2.6rem,5vw,3.4rem);margin:0}
+.ptc-cart-vide .ptc-empty__rond{width:24rem;height:24rem}
+.ptc-cart-vide .ptc-empty__img{width:14rem}
+.ptc-cart-vide .ptc-empty__btns .button{width:min(32rem,100%)}
+.ptc-cart-ship{margin-bottom:2rem}
+.ptc-cart-cadeau{width:100%;background:#fff;border:2px solid #FFD166;border-radius:22px;padding:1.8rem 2rem;margin-bottom:2rem;box-sizing:border-box}
+.ptc-cart-cadeau .ptc-gift{border:0;margin:0;padding:0}
+.cart__footer .totals__total-value{font-weight:800}
