@@ -18,7 +18,7 @@
       {%- endcase -%}
       {%- if pr != blank -%}
       <a class="ptc-hk__card {{ cls }}" href="{{ pr.url }}">
-        <span class="ptc-hk__img" style="background:{{ bg }}">
+        <span class="ptc-hk__img">
           <span class="ptc-hk__tag">{{ tag }}</span>
           {{ pr.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: pr.title, sizes: '(min-width: 750px) 33vw, 90vw' }}
         </span>
@@ -34,11 +34,11 @@
   <p class="ptc-hk__h3">Ou à l'unité • {{ jour.price | money_without_currency }} €</p>
   <div class="ptc-hk__unit">
     <a class="ptc-hk__u" href="{{ jour.url }}">
-      <span class="ptc-hk__uimg" style="background:#F3E6D6">{{ jour.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: jour.title }}</span>
+      <span class="ptc-hk__uimg">{{ jour.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: jour.title }}</span>
       <span class="ptc-hk__ub"><span class="ptc-hk__t">Patchs JOUR</span><span class="ptc-hk__l">4 teintes invisibles • 18 patchs</span><span class="ptc-hk__btn">Choisir ma teinte</span></span>
     </a>
     <div class="ptc-hk__u">
-      <a href="{{ nuit.url }}" class="ptc-hk__uimg" style="background:#E6E3F3">{{ nuit.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: nuit.title }}</a>
+      <a href="{{ nuit.url }}" class="ptc-hk__uimg">{{ nuit.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: nuit.title }}</a>
       <span class="ptc-hk__ub"><a href="{{ nuit.url }}" class="ptc-hk__t">Patchs NUIT</a><span class="ptc-hk__l">Mots doux en créole • 18 patchs</span>
         <button type="button" class="ptc-hk__btn" data-ptc-add="{{ nuit.selected_or_first_available_variant.id }}" data-open-cart>Ajouter</button></span>
     </div>

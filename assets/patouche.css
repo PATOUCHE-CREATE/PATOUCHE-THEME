@@ -282,17 +282,15 @@ section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
 @keyframes ptcFlot{50%{transform:translateY(-8px)}}
 .ptc-hh__tag{position:absolute;top:4%;right:6%;z-index:2;background:#FFD166;color:#1B1F4B;font-weight:800;border-radius:999px;padding:.6rem 1.6rem;font-size:1.4rem}
 .ptc-hh__m{display:none}
-.ptc-bandeau{background:#FFB4C2;color:#1B1F4B;font-weight:800;font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase;overflow:hidden;white-space:nowrap;padding:1.1rem 0}
-.ptc-bandeau__piste{display:inline-block;animation:ptcDefil 28s linear infinite}
-@keyframes ptcDefil{to{transform:translateX(-50%)}}
+.ptc-bandeau{background:#FFB4C2;color:#1B1F4B;font-weight:800;font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:1.1rem 1.6rem}
 .ptc-hk{padding-top:5rem;padding-bottom:5rem}
 .ptc-hk__sub{text-align:center;color:#6E6780;margin:0 0 3rem}
 .ptc-hk__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
 .ptc-hk__card{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;color:#1B1F4B;box-shadow:0 4px 0 rgba(27,31,75,.06);transition:transform .2s}
 .ptc-hk__card:hover{transform:translateY(-3px)}
 .ptc-hk__card.is-star{box-shadow:0 0 0 2.5px #FFD166,0 4px 0 rgba(27,31,75,.06)}
-.ptc-hk__img{position:relative;display:block;aspect-ratio:1.15}
-.ptc-hk__img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.ptc-hk__img{position:relative;display:block;aspect-ratio:1;background:#FFF6E8!important;overflow:hidden}
+.ptc-hk__img img{width:100%;height:100%;object-fit:cover;display:block}
 .ptc-hk__tag{position:absolute;top:1.2rem;left:1.2rem;z-index:1;background:#1B1F4B;color:#FFD166;font-weight:800;font-size:1.2rem;border-radius:999px;padding:.4rem 1.2rem}
 .ptc-hk__body{padding:1.6rem 1.8rem 1.8rem;display:flex;flex-direction:column;gap:.3rem}
 .ptc-hk__t{font-weight:800;font-size:1.9rem;color:#1B1F4B;text-decoration:none}
@@ -304,8 +302,8 @@ section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
 .ptc-hk__h3{text-align:center;font-weight:800;color:#1B1F4B;font-size:2rem;margin:4rem 0 1.6rem}
 .ptc-hk__unit{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
 .ptc-hk__u{display:flex;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:#1B1F4B;box-shadow:0 4px 0 rgba(27,31,75,.06)}
-.ptc-hk__uimg{flex:0 0 32%;display:flex;align-items:center;justify-content:center}
-.ptc-hk__uimg img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.ptc-hk__uimg{flex:0 0 32%;display:flex;align-items:center;justify-content:center;background:#FFF6E8!important;overflow:hidden}
+.ptc-hk__uimg img{width:100%;height:100%;object-fit:cover;display:block}
 .ptc-hk__ub{padding:1.6rem;display:flex;flex-direction:column;justify-content:center}
 .ptc-ht{background:#fff}
 .ptc-ht__in{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:center;padding-top:5rem;padding-bottom:5rem}
@@ -385,4 +383,15 @@ section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
   .ptc-hk__p{white-space:nowrap}
   .ptc-ht__r b{font-size:1.25rem}
   .ptc-ht__ronds{gap:.8rem}
+}
+
+/* Bandeau fixe : version courte sur téléphone */
+.ptc-bandeau__m{display:none}
+@media (max-width:749px){.ptc-bandeau__d{display:none}.ptc-bandeau__m{display:inline}}
+/* Menu ordinateur : logo à gauche, menu au centre, icônes à droite */
+@media (min-width:990px){
+  .header--middle-left{grid-template-columns:auto 1fr auto!important}
+  .header--middle-left .header__inline-menu{justify-self:center;margin-left:0!important}
+  .header__inline-menu .list-menu--inline{flex-wrap:nowrap;gap:.4rem}
+  .header__menu-item{font-weight:600;color:#1B1F4B;font-size:1.5rem}
 }
