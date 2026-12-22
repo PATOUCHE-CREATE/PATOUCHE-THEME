@@ -6,8 +6,8 @@
 <div class="ptc-pn">
   <span class="ptc-pn__etoile" style="top:3.5%;left:8%" aria-hidden="true">✦</span>
   <span class="ptc-pn__etoile ptc-pn__etoile--s" style="top:8%;right:8%" aria-hidden="true">✦</span>
-  <span class="ptc-pn__etoile ptc-pn__etoile--s" style="top:33%;right:11%" aria-hidden="true">✦</span>
-  <span class="ptc-pn__etoile ptc-pn__etoile--xs" style="top:39%;left:13%" aria-hidden="true">✦</span>
+  <span class="ptc-pn__etoile ptc-pn__etoile--s" style="top:24%;right:9%" aria-hidden="true">✦</span>
+  <span class="ptc-pn__etoile ptc-pn__etoile--xs" style="top:28%;left:12%" aria-hidden="true">✦</span>
   <div class="ptc-pn__in page-width">
     <div class="ptc-pn__vis">
       <img src="{{ 'patouche-nuit-hd.webp' | file_url }}" alt="Pochette Patchs NUIT Mots doux" width="329" height="520" fetchpriority="high">
@@ -20,7 +20,7 @@
         <p class="ptc-pn__mh">Les mots doux</p>
         <p class="ptc-pn__ms">Touche un mot pour le traduire</p>
         <div class="ptc-pn__list">
-          {%- assign mots = "PA TOUCHÉ !|Ne touche pas !|Ta main reste loin, ta peau te dit merci.,DOUDOU|Chéri(e)|Pour ton bouton le plus aimé.,LAGÉ'Y|Laisse-le tranquille|Il respire sous son patch.,TJENBÉ RÈD|Tiens bon|Tu es plus forte que ce bouton.,BÈL FANM|Belle femme|Même avec un bouton.,I KÉ PASÉ|Ça va passer|Un mauvais jour, pas une mauvaise peau.,LAPO'W BÈL|Ta peau est belle|Telle qu'elle est.,PA PÉTÉ'Y !|Ne l'éclate pas !|Même si ça te démange." | split: ',' -%}
+          {%- assign mots = "PA TOUCHÉ !|Ne touche pas !|Ta main reste loin, ta peau te dit merci.§DOUDOU|Chéri(e)|Pour ton bouton le plus aimé.§LAGÉ'Y|Laisse-le tranquille|Il respire sous son patch.§TJENBÉ RÈD|Tiens bon|Tu es plus forte que ce bouton.§BÈL FANM|Belle femme|Même avec un bouton.§I KÉ PASÉ|Ça va passer|Un mauvais jour, pas une mauvaise peau.§LAPO'W BÈL|Ta peau est belle|Telle qu'elle est.§PA PÉTÉ'Y !|Ne l'éclate pas !|Même si ça te démange." | split: '§' -%}
           {%- for m in mots -%}
             {%- assign x = m | split: '|' -%}
             <button type="button" class="ptc-pn__mot{% if x[0] == 'DOUDOU' %} is-on{% endif %}" data-fr="{{ x[1] | escape }}" data-phrase="{{ x[2] | escape }}" aria-pressed="{% if x[0] == 'DOUDOU' %}true{% else %}false{% endif %}">{{ x[0] }}</button>
@@ -55,17 +55,17 @@
   .ptc-pn__in{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative}
   .ptc-pn__vis{display:flex;justify-content:center}
   .ptc-pn__vis img{width:min(34rem,72%);height:auto;filter:drop-shadow(0 16px 28px rgba(0,0,0,.4))}
-  .ptc-pn__h{color:#FFF6E8;font-size:clamp(2.4rem,3.6vw,3.8rem);line-height:1.1;margin:0;text-align:center}
+  .ptc-pn__h{color:#FFF6E8;letter-spacing:0;font-size:clamp(2.4rem,3.6vw,3.8rem);line-height:1.1;margin:0;text-align:center}
   .ptc-pn__prix{color:#FFD166;font-size:clamp(1.5rem,1.8vw,1.9rem);font-weight:500;margin:.9rem 0 3rem;text-align:center}
   .ptc-pn__mh{font-family:var(--font-heading-family);font-weight:800;font-size:clamp(2rem,2.4vw,2.6rem);margin:0;color:#FFF6E8}
   .ptc-pn__ms{margin:.4rem 0 1.8rem;color:rgba(255,246,232,.72);font-size:clamp(1.3rem,1.4vw,1.5rem)}
   .ptc-pn__list{display:flex;flex-wrap:wrap;gap:.9rem}
-  .ptc-pn__mot{font:inherit;font-weight:700;font-size:clamp(1.2rem,1.3vw,1.4rem);color:#FFF6E8;background:#2C3170;border:1.5px solid #3B4185;border-radius:999px;padding:0 2.2rem;height:3.4rem;cursor:pointer;transition:transform .15s,background .15s}
+  .ptc-pn__mot{font:inherit;font-family:var(--font-heading-family);font-weight:800;letter-spacing:0;font-size:clamp(1.2rem,1.3vw,1.4rem);color:#FFF6E8;background:#2C3170;border:1.5px solid #3B4185;border-radius:999px;padding:0 2.2rem;height:3.4rem;cursor:pointer;transition:transform .15s,background .15s}
   .ptc-pn__mot:active{transform:scale(.95)}
   .ptc-pn__mot.is-on{background:#FFB4C2;color:#1B1F4B;border:2px solid #FFD166}
-  .ptc-pn__bulle{position:relative;width:62%;margin:.4rem 0 3rem 20%;background:#fff;color:#1B1F4B;border-radius:22px;padding:1.4rem 1.6rem;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .ptc-pn__bulle{position:relative;width:68%;margin:.6rem 0 3rem 18%;background:#fff;color:#1B1F4B;border-radius:22px;padding:1.4rem 1.6rem;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
   .ptc-pn__bulle::after{content:"";position:absolute;left:3.2rem;bottom:-1.6rem;width:2.4rem;height:2rem;background:#fff;clip-path:polygon(25% 0,100% 0,0 100%)}
-  .ptc-pn__bulle p{margin:0;font-weight:700;font-size:clamp(1.3rem,1.4vw,1.6rem);line-height:1.35}
+  .ptc-pn__bulle p{margin:0;font-family:var(--font-heading-family);font-weight:800;letter-spacing:0;font-size:clamp(1.3rem,1.4vw,1.6rem);line-height:1.35}
   .ptc-pn__bulle.is-pop{animation:ptcBulle .35s cubic-bezier(.2,1.4,.4,1)}
   .ptc-pn__add{width:100%;font:inherit;font-family:var(--font-heading-family);font-weight:800;font-size:clamp(1.6rem,1.7vw,1.9rem);background:#FFB4C2;color:#1B1F4B;border:0;border-radius:999px;height:5.2rem;cursor:pointer}
   .ptc-pn__add:disabled{opacity:.6}
@@ -77,7 +77,8 @@
   @media (max-width:749px){
     .ptc-pn__in{grid-template-columns:1fr;gap:1.4rem;padding:0 1.8rem}
     .ptc-pn__vis img{width:44%}
-    .ptc-pn__mot{padding:0 1.6rem}
+    .ptc-pn__mot{padding:0 1.6rem;height:3.6rem}
+    .ptc-pn__h{font-size:2.5rem}
     .ptc-pn__suite{padding-left:2rem;padding-right:2rem}
   }
   @media (prefers-reduced-motion:reduce){.ptc-pn__bulle.is-pop{animation:none}}
