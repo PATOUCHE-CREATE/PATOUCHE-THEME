@@ -11,7 +11,8 @@
   <div class="ptc-gift__body">
     <p class="ptc-gift__label">Choisis son mot doux</p>
     <div class="ptc-gift__mots" role="radiogroup" aria-label="Mot doux">
-      {%- for m in "DOUDOU,LAPO'W BÈL,BÈL FANM,TJENBÉ RÈD" | split: ',' -%}
+      {%- assign ptc_mots = "DOUDOU,LAPO'W BÈL,BÈL FANM,TJENBÉ RÈD" | split: ',' -%}
+      {%- for m in ptc_mots -%}
         <button type="button" role="radio" class="ptc-gift__mot{% if m == mot %} is-on{% endif %}" aria-checked="{% if m == mot %}true{% else %}false{% endif %}" data-mot="{{ m }}">{{ m }}</button>
       {%- endfor -%}
     </div>
