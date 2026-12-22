@@ -211,7 +211,10 @@
 .ptc-gift__check input{width:1.8rem;height:1.8rem;accent-color:#1B1F4B}
 .ptc-gift__note{margin:.6rem 0 0;font-size:1.15rem;color:#8A8296}
 /* ===== Panier vide ===== */
-.ptc-empty__img{display:block;margin:0 auto 1rem;width:11rem;height:auto}
+.ptc-empty__rond{display:flex;align-items:center;justify-content:center;width:18rem;height:18rem;border-radius:50%;background:#FFE0E6;margin:0 auto 1.6rem}
+.ptc-empty__img{width:11rem;height:auto}
+.ptc-empty__txt{color:#6E6780;margin:.4rem 0 0}
+.ptc-btn-rose{background:#FFB4C2!important;color:#1B1F4B!important}
 .ptc-empty__btns{display:flex;flex-direction:column;gap:.8rem;align-items:center;margin-top:1.4rem}
 /* ===== Fiche produit : tes questions ===== */
 .ptc-faq{margin:2rem 0 1rem}

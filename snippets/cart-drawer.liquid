@@ -33,8 +33,9 @@
         <div class="drawer__inner-empty">
           <div class="cart-drawer__warnings center{% if settings.cart_drawer_collection != blank %} cart-drawer__warnings--has-collection{% endif %}">
             <div class="cart-drawer__empty-content">
-              <img class="ptc-empty__img" src="{{ 'ti-bouton-love.png' | asset_url }}" alt="" width="110" height="110" loading="lazy">
-              <h2 class="cart__empty-text">Ton panier est vide… mais pas pour longtemps.</h2>
+              <span class="ptc-empty__rond"><img class="ptc-empty__img" src="{{ 'ti-bouton-chill.png' | asset_url }}" alt="" width="110" height="110" loading="lazy"></span>
+              <h2 class="cart__empty-text">Ti Bouton s'ennuie…</h2>
+              <p class="ptc-empty__txt">Ton panier est vide. Viens lui faire un peu de compagnie.</p>
               <button
                 class="drawer__close"
                 type="button"
@@ -46,8 +47,8 @@
                 </span>
               </button>
               <div class="ptc-empty__btns">
-                <a href="{{ routes.root_url }}products/kit-3-mois" class="button">Voir le Kit 3 mois</a>
-                <a href="{{ routes.all_products_collection_url }}" class="button button--secondary">Voir tous les patchs</a>
+                <a href="{{ routes.all_products_collection_url }}" class="button">Découvrir les patchs</a>
+                <a href="/pages/trouve-ta-teinte" class="button ptc-btn-rose">Trouve ta teinte</a>
               </div>
 
               {%- if shop.customer_accounts_enabled and customer == null -%}

@@ -1,26 +1,24 @@
 {%- comment -%} Patouché : page introuvable avec Ti Bouton. {%- endcomment -%}
-<div class="ptc-404 page-width center">
+<div class="ptc-404">
+  <p class="ptc-404__num" aria-hidden="true">404</p>
   <img src="{{ 'ti-bouton-scared.png' | asset_url }}" alt="" width="180" height="180" class="ptc-404__img">
-  <h1 class="ptc-404__title">Oups, cette page<br><span>s'est envolée.</span></h1>
-  <p class="ptc-404__txt">Pas de panique, doudou. Ti Bouton t'emmène où tu voulais aller :</p>
+  <h1 class="ptc-404__title">Oups, Ti Bouton<br>s'est perdu.</h1>
+  <p class="ptc-404__txt">Cette page n'existe pas (ou plus). Pas de panique, doudou :</p>
   <div class="ptc-404__btns">
-    <a href="{{ routes.all_products_collection_url }}" class="button">Voir les patchs</a>
-    <a href="{{ section.settings.teinte_url | default: '/pages/trouve-ta-teinte' }}" class="button button--secondary">Trouve ta teinte</a>
+    <a href="{{ routes.all_products_collection_url }}" class="button ptc-btn-rose">Voir les patchs</a>
+    <a href="{{ section.settings.teinte_url | default: '/pages/trouve-ta-teinte' }}" class="button ptc-404__ghost">Trouve ta teinte</a>
   </div>
 </div>
 <style>
-  .ptc-404{padding:6rem 2rem 8rem;max-width:56rem}
-  .ptc-404__img{width:16rem;height:auto;margin:0 auto 2rem;display:block}
-  .ptc-404__title{color:#1B1F4B;font-size:clamp(2.8rem,7vw,4.4rem);line-height:1.15;margin:0}
-  .ptc-404__title span{color:#D9577A}
-  .ptc-404__txt{color:#8A8296;margin:1.6rem 0 2.4rem}
+  .ptc-404{background:#1B1F4B;text-align:center;padding:5rem 2rem 8rem}
+  .ptc-404__num{font-weight:900;font-size:clamp(7rem,20vw,12rem);line-height:1;color:#FFB4C2;margin:0}
+  .ptc-404__img{width:16rem;height:auto;margin:2rem auto;display:block}
+  .ptc-404__title{color:#FFF6E8;font-size:clamp(2.8rem,7vw,4.2rem);line-height:1.15;margin:0}
+  .ptc-404__txt{color:rgba(255,246,232,.75);margin:1.4rem 0 2.8rem}
   .ptc-404__btns{display:flex;flex-direction:column;gap:1rem;max-width:34rem;margin:0 auto}
+  .ptc-404__ghost{background:transparent!important;color:#FFF6E8!important;box-shadow:0 0 0 1.5px #FFF6E8!important}
+  .ptc-404 .button::after{display:none}
 </style>
 {% schema %}
-{
-  "name": "Page introuvable",
-  "settings": [
-    { "type": "url", "id": "teinte_url", "label": "Lien « Trouve ta teinte »" }
-  ]
-}
+{ "name": "Page introuvable", "settings": [ { "type": "url", "id": "teinte_url", "label": "Lien « Trouve ta teinte »" } ] }
 {% endschema %}
