@@ -1,15 +1,28 @@
-{%- comment -%} Patouché : mode d'emploi en 4 cartes qu'on fait glisser sur téléphone. Photos à ajouter dans l'éditeur. {%- endcomment -%}
+{%- comment -%} Patouché : mode d'emploi en 4 cartes (2 x 2 sur téléphone), avec des dessins simples. Une photo ajoutée dans l'éditeur remplace le dessin. {%- endcomment -%}
 <div class="ptc-etapes page-width">
   <h2 class="ptc-etapes__h">{{ section.settings.title }}</h2>
   <div class="ptc-etapes__row">
     {%- for block in section.blocks -%}
       <div class="ptc-etape" {{ block.shopify_attributes }}>
         <span class="ptc-etape__n">{{ forloop.index }}</span>
-        <div class="ptc-etape__img">
+        <div class="ptc-etape__img{% if block.settings.image == blank %} ptc-etape__img--d{% endif %}" style="--rond: {{ section.settings.rond }}">
           {%- if block.settings.image -%}
             {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: block.settings.titre }}
           {%- else -%}
-            <img src="{{ block.settings.mascotte | default: 'ti-bouton-cute.png' | asset_url }}" alt="" loading="lazy" width="120" height="120">
+            {%- case block.settings.icone -%}
+              {%- when 'goutte' -%}
+                <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22C50 22 35 43 35 56a15 15 0 0 0 30 0C65 43 50 22 50 22Z" fill="#fff" stroke="#1B1F4B" stroke-width="3" stroke-linejoin="round"/><path d="M44 52c-1 4 0 8 3 10" fill="none" stroke="#BFD8F2" stroke-width="3" stroke-linecap="round"/></svg>
+              {%- when 'tailles' -%}
+                <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="29" cy="50" r="4" fill="none" stroke="#FFF6E8" stroke-width="2.6"/><circle cx="47" cy="50" r="6.5" fill="none" stroke="#FFF6E8" stroke-width="2.6"/><circle cx="70" cy="50" r="9.5" fill="none" stroke="#FFF6E8" stroke-width="2.6"/></svg>
+              {%- when 'doigt' -%}
+                <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="64" r="11" fill="#6E3A16" opacity=".55"/><rect x="41" y="16" width="18" height="44" rx="9" fill="#B8743F" stroke="#1B1F4B" stroke-width="3"/><path d="M45 24h10" stroke="#1B1F4B" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>
+              {%- when 'lune' -%}
+                <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M58 25a26 26 0 1 0 17 44A22 22 0 1 1 58 25Z" fill="#FFD166"/><path d="M70 30l1.6 3.4 3.4 1.6-3.4 1.6L70 40l-1.6-3.4-3.4-1.6 3.4-1.6Z" fill="#FFF6E8"/><circle cx="30" cy="34" r="1.6" fill="#FFF6E8"/></svg>
+              {%- when 'mot' -%}
+                <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 34a8 8 0 0 1 8-8h36a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H44l-10 9v-9h-2a8 8 0 0 1-8-8Z" fill="#fff"/><path d="M50 53s-10-6-10-12a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-10 12-10 12Z" fill="#FFB4C2"/></svg>
+              {%- else -%}
+                <img src="{{ block.settings.mascotte | default: 'ti-bouton-strong.png' | asset_url }}" alt="" loading="lazy" width="160" height="160">
+            {%- endcase -%}
           {%- endif -%}
         </div>
         <p class="ptc-etape__t">{{ block.settings.titre }}</p>
@@ -23,30 +36,45 @@
   .ptc-etapes__h{text-align:center;color:#1B1F4B;margin:0 0 2.4rem}
   .ptc-etapes__row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
   .ptc-etape{background:#FFF6E8;border-radius:22px;padding:1.6rem;position:relative}
-  .ptc-etape__n{position:absolute;top:1.2rem;left:1.2rem;width:3.2rem;height:3.2rem;border-radius:50%;background:#D9577A;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-  .ptc-etape__img{aspect-ratio:1;border-radius:50%;overflow:hidden;margin:1.6rem auto 1.2rem;max-width:16rem;background:#fff;display:flex;align-items:center;justify-content:center}
-  .ptc-etape__img img{width:100%;height:100%;object-fit:contain;padding:12%;box-sizing:border-box}
+  .ptc-etape__n{position:absolute;top:1.2rem;left:1.2rem;width:3.2rem;height:3.2rem;border-radius:50%;background:#D9577A;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:1}
+  .ptc-etape__img{aspect-ratio:1;border-radius:50%;overflow:hidden;margin:2.4rem auto 1.4rem;width:62%;max-width:14rem;background:#fff;display:flex;align-items:center;justify-content:center}
+  .ptc-etape__img--d{background:var(--rond,#A0622D)}
+  .ptc-etape__img img{width:100%;height:100%;object-fit:cover}
+  .ptc-etape__img--d img{object-fit:contain;padding:12%;box-sizing:border-box}
+  .ptc-etape__img svg{width:100%;height:100%;display:block}
   .ptc-etape__t{font-weight:800;color:#1B1F4B;margin:0 0 .4rem;font-size:1.5rem}
   .ptc-etape__d{color:#6E6780;margin:0;font-size:1.35rem;line-height:1.45}
   @media (max-width:749px){
-    .ptc-etapes__row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1.2rem;padding-bottom:.6rem;scrollbar-width:none}
-    .ptc-etapes__row::-webkit-scrollbar{display:none}
-    .ptc-etape{flex:0 0 72%;scroll-snap-align:start}
+    .ptc-etapes__row{grid-template-columns:1fr 1fr;gap:1.2rem}
+    .ptc-etape{padding:1.2rem 1.2rem 1.6rem}
+    .ptc-etape__n{top:1rem;left:1rem;width:2.8rem;height:2.8rem;font-size:1.3rem}
+    .ptc-etape__img{width:66%;margin:2.6rem auto 1.2rem}
+    .ptc-etape__t{font-size:1.35rem}
+    .ptc-etape__d{font-size:1.2rem}
   }
 </style>
 {% schema %}
 {
   "name": "Patouché : mode d'emploi",
   "settings": [
-    { "type": "text", "id": "title", "label": "Titre", "default": "Comment le poser" }
+    { "type": "text", "id": "title", "label": "Titre", "default": "Comment le poser" },
+    { "type": "color", "id": "rond", "label": "Couleur des ronds", "default": "#A0622D" }
   ],
   "blocks": [
     {
       "type": "etape",
       "name": "Étape",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Photo (tes mains, vue du dessus)" },
-        { "type": "text", "id": "mascotte", "label": "Ti Bouton si pas de photo", "default": "ti-bouton-cute.png" },
+        { "type": "image_picker", "id": "image", "label": "Photo (remplace le dessin)" },
+        { "type": "select", "id": "icone", "label": "Dessin", "default": "tibouton", "options": [
+          { "value": "goutte", "label": "Goutte (peau propre)" },
+          { "value": "tailles", "label": "3 tailles" },
+          { "value": "doigt", "label": "Doigt qui appuie" },
+          { "value": "lune", "label": "Lune" },
+          { "value": "mot", "label": "Mot doux" },
+          { "value": "tibouton", "label": "Ti Bouton" }
+        ] },
+        { "type": "text", "id": "mascotte", "label": "Ti Bouton (si dessin Ti Bouton)", "default": "ti-bouton-strong.png" },
         { "type": "text", "id": "titre", "label": "Titre" },
         { "type": "text", "id": "texte", "label": "Texte" }
       ]

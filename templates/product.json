@@ -1,13 +1,24 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-product",
       "blocks": {
         "title": {
-          "type": "title"
+          "type": "title",
+          "settings": {}
         },
         "price": {
-          "type": "price"
+          "type": "price",
+          "settings": {}
         },
         "variant_picker": {
           "type": "variant_picker",
@@ -24,7 +35,8 @@
           }
         },
         "description": {
-          "type": "description"
+          "type": "description",
+          "settings": {}
         },
         "packs": {
           "type": "custom_liquid",
@@ -54,24 +66,24 @@
           "type": "collapsible_tab",
           "settings": {
             "heading": "Comment le poser",
-            "content": "<p><strong>1.</strong> Nettoie et sèche ta peau, sans crème dessous.<br><strong>2.</strong> Choisis la taille qui couvre tout le bouton.<br><strong>3.</strong> Pose le patch et appuie 10 secondes avec ton doigt.<br><strong>4.</strong> Et pa touché ! Retire-le en douceur, change-le si besoin.</p>",
-            "icon": "heart"
+            "icon": "heart",
+            "content": "<p><strong>1.</strong> Nettoie et sèche ta peau, sans crème dessous.<br><strong>2.</strong> Choisis la taille qui couvre tout le bouton.<br><strong>3.</strong> Pose le patch et appuie 10 secondes avec ton doigt.<br><strong>4.</strong> Et pa touché ! Retire-le en douceur, change-le si besoin.</p>"
           }
         },
         "tab_dedans": {
           "type": "collapsible_tab",
           "settings": {
             "heading": "Ce qu'il y a dedans",
-            "content": "<p>Des patchs en hydrocolloïde, mats et ultra-fins (0,2 mm pour JOUR, 0,4 mm pour NUIT). La composition complète arrive très bientôt ici.</p>",
-            "icon": "leaf"
+            "icon": "leaf",
+            "content": "<p>Des patchs en hydrocolloïde, mats et ultra-fins (0,2 mm pour JOUR, 0,4 mm pour NUIT). La composition complète arrive très bientôt ici.</p>"
           }
         },
         "tab_livraison": {
           "type": "collapsible_tab",
           "settings": {
             "heading": "Livraison",
-            "content": "<p>Expédié depuis Clichy (France) par La Poste. Livraison offerte dès 30 €.</p>",
-            "icon": "truck"
+            "icon": "truck",
+            "content": "<p>Expédié depuis Clichy (France) par La Poste. Livraison offerte dès 30 €.</p>"
           }
         },
         "questions": {
@@ -120,13 +132,13 @@
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
-        "media_position": "left",
-        "gallery_layout": "stacked",
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
-        "image_zoom": "lightbox",
+        "gallery_layout": "stacked",
         "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 36,
@@ -147,13 +159,13 @@
         "heading_size": "h2",
         "products_to_show": 2,
         "columns_desktop": 2,
+        "columns_mobile": "2",
         "color_scheme": "scheme-1",
         "image_ratio": "square",
         "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": false,
         "show_rating": false,
-        "columns_mobile": "2",
         "padding_top": 36,
         "padding_bottom": 28
       }
@@ -166,7 +178,8 @@
           "settings": {
             "mascotte": "ti-bouton-chill.png",
             "titre": "Peau propre et sèche",
-            "texte": "Pas de crème dessous : sinon il ne colle pas."
+            "texte": "Pas de crème dessous : sinon il ne colle pas.",
+            "icone": "goutte"
           }
         },
         "e2": {
@@ -174,7 +187,8 @@
           "settings": {
             "mascotte": "ti-bouton-cute.png",
             "titre": "Choisis la taille",
-            "texte": "Le patch doit couvrir tout le bouton."
+            "texte": "Le patch doit couvrir tout le bouton.",
+            "icone": "tailles"
           }
         },
         "e3": {
@@ -182,7 +196,8 @@
           "settings": {
             "mascotte": "ti-bouton-love.png",
             "titre": "Pose et appuie 10 s",
-            "texte": "La chaleur de ton doigt le colle bien."
+            "texte": "La chaleur de ton doigt le colle bien.",
+            "icone": "doigt"
           }
         },
         "e4": {
@@ -190,7 +205,8 @@
           "settings": {
             "mascotte": "ti-bouton-strong.png",
             "titre": "Et pa touché !",
-            "texte": "Retire-le en douceur, change-le si besoin."
+            "texte": "Retire-le en douceur, change-le si besoin.",
+            "icone": "tibouton"
           }
         }
       },

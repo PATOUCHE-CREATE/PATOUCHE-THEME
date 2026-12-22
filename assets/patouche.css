@@ -446,3 +446,7 @@ section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
 @media (min-width:750px){.product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]) + label{width:8rem;font-size:1.3rem!important}}
 .ptc-react__in,.ptc-react__in img{width:6.8rem}
 .ptc-react__in{bottom:.6rem}
+/* Teintes : les 4 pastilles toujours sur une seule ligne (fiches JOUR, Duo, Kits) */
+.product-form__input:has(input[value$="Cacao"]){flex-wrap:wrap!important;padding-right:0}
+variant-selects .product-form__input:has(input[value$="Cacao"]):last-of-type{padding-right:7.6rem}
+.product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]) + label{flex:1 1 0!important;width:auto!important;max-width:8.4rem;overflow:visible}

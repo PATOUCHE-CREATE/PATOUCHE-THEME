@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "nuit": {
@@ -12,7 +21,8 @@
           "settings": {
             "mascotte": "ti-bouton-chill.png",
             "titre": "Peau propre et sèche",
-            "texte": "Le soir, nettoie ta peau et sèche-la bien."
+            "texte": "Le soir, nettoie ta peau et sèche-la bien.",
+            "icone": "goutte"
           }
         },
         "e2": {
@@ -20,7 +30,8 @@
           "settings": {
             "mascotte": "ti-bouton-love.png",
             "titre": "Choisis ton mot doux",
-            "texte": "Celui qui te fait du bien ce soir."
+            "texte": "Celui qui te fait du bien ce soir.",
+            "icone": "mot"
           }
         },
         "e3": {
@@ -28,7 +39,8 @@
           "settings": {
             "mascotte": "ti-bouton-sleep.png",
             "titre": "Pose et dors",
-            "texte": "Appuie 10 secondes, puis bonne nuit."
+            "texte": "Appuie 10 secondes, puis bonne nuit.",
+            "icone": "lune"
           }
         },
         "e4": {
@@ -36,7 +48,8 @@
           "settings": {
             "mascotte": "ti-bouton-strong.png",
             "titre": "Retire-le au réveil",
-            "texte": "En douceur, et pa touché de la journée !"
+            "texte": "En douceur, et pa touché de la journée !",
+            "icone": "tibouton"
           }
         }
       },
@@ -47,7 +60,8 @@
         "e4"
       ],
       "settings": {
-        "title": "Comment le poser"
+        "title": "Comment le poser",
+        "rond": "#2C3170"
       }
     },
     "related": {
