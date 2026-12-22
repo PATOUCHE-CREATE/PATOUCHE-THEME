@@ -1,0 +1,49 @@
+{%- comment -%}
+  Patouché : barre de livraison offerte avec Ti Bouton.
+  Le seuil se règle dans Personnaliser > Paramètres du thème > Patouché.
+  Attention : la livraison gratuite elle-même se règle dans Shopify > Paramètres > Expédition.
+{%- endcomment -%}
+{%- liquid
+  assign threshold = settings.patouche_free_shipping | default: 30 | times: 100
+  assign total = cart.total_price
+  assign remaining = threshold | minus: total
+  if total >= threshold
+    assign pct = 100
+  else
+    assign pct = total | times: 100 | divided_by: threshold
+  endif
+-%}
+{%- if cart.item_count > 0 -%}
+  <div class="ptc-ship{% if remaining <= 0 %} ptc-ship--ok{% endif %}" role="status">
+    <p class="ptc-ship__text">
+      {%- if remaining > 0 -%}
+        Plus que <strong>{{ remaining | money }}</strong> pour la livraison offerte
+      {%- else -%}
+        <strong>Livraison offerte, doudou !</strong>
+      {%- endif -%}
+    </p>
+    <div class="ptc-ship__track">
+      <div class="ptc-ship__fill" style="width: {{ pct }}%;"></div>
+      <img
+        class="ptc-ship__tb"
+        src="{% if remaining > 0 %}{{ 'ti-bouton-cute.png' | asset_url }}{% else %}{{ 'ti-bouton-love.png' | asset_url }}{% endif %}"
+        alt=""
+        width="34"
+        height="27"
+        style="left: {{ pct }}%;"
+        loading="lazy"
+      >
+    </div>
+  </div>
+  <style>
+    .ptc-ship { margin: 0 0 1.6rem; padding: 1.4rem 1.6rem 1.8rem; background: #FFF6E8; border-radius: 1.6rem; }
+    .ptc-ship__text { margin: 0 0 1.6rem; font-size: 1.4rem; line-height: 1.4; color: #1B1F4B; }
+    .ptc-ship__text strong { color: #D9577A; }
+    .ptc-ship--ok .ptc-ship__text strong { color: #2E8B57; }
+    .ptc-ship__track { position: relative; height: 1rem; border-radius: 1rem; background: #EADCCB; }
+    .ptc-ship__fill { height: 100%; border-radius: 1rem; background: #D9577A; transition: width .6s cubic-bezier(.22,1,.36,1); }
+    .ptc-ship--ok .ptc-ship__fill { background: #2E8B57; }
+    .ptc-ship__tb { position: absolute; top: -2.4rem; width: 3.4rem; height: auto; transform: translateX(-50%); transition: left .6s cubic-bezier(.22,1,.36,1); }
+    @media (prefers-reduced-motion: reduce) { .ptc-ship__fill, .ptc-ship__tb { transition: none; } }
+  </style>
+{%- endif -%}

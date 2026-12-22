@@ -1466,5 +1466,21 @@
         "label": "t:settings_schema.customer_accounts.settings.customer_account_menu.label"
       }
     ]
+  },
+  {
+    "name": "Patouché",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Livraison offerte"
+      },
+      {
+        "type": "number",
+        "id": "patouche_free_shipping",
+        "label": "Livraison offerte à partir de (€)",
+        "info": "Affiché dans la barre du panier. Règle aussi la livraison gratuite dans Paramètres > Expédition.",
+        "default": 30
+      }
+    ]
   }
 ]
