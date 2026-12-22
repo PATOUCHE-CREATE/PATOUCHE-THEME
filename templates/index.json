@@ -1,65 +1,31 @@
 {
   "sections": {
     "hero": {
-      "type": "patouche-hero",
-      "settings": {
-        "btn1_link": "shopify://collections/all",
-        "btn2_link": "shopify://products/patchs-jour"
-      }
-    },
-    "gammes": {
-      "type": "patouche-gammes",
-      "settings": {
-        "jour_link": "shopify://products/patchs-jour",
-        "nuit_link": "shopify://products/patchs-nuit-mots-doux"
-      }
-    },
-    "promesse": {
-      "type": "patouche-promesse",
-      "settings": {},
-      "blocks": {
-        "p1": {
-          "type": "point",
-          "settings": {
-            "title": "Invisible sur ta peau",
-            "text": "Teinté et mat, il se fond dans ta peau, du clair au très foncé."
-          }
-        },
-        "p2": {
-          "type": "point",
-          "settings": {
-            "title": "Ta main ne touche plus",
-            "text": "Le patch couvre le bouton : impossible d'y retourner sans y penser."
-          }
-        },
-        "p3": {
-          "type": "point",
-          "settings": {
-            "title": "Né en Martinique",
-            "text": "Pensé pour les peaux noires et métissées, avec la douceur de chez nous."
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3"
-      ]
-    },
-    "histoire": {
-      "type": "patouche-histoire",
+      "type": "patouche-accueil-hero",
       "settings": {}
     },
-    "doudous": {
-      "type": "patouche-doudous",
+    "kits": {
+      "type": "patouche-accueil-kits",
+      "settings": {}
+    },
+    "teintes": {
+      "type": "patouche-accueil-teintes",
+      "settings": {}
+    },
+    "nuit": {
+      "type": "patouche-accueil-nuit",
+      "settings": {}
+    },
+    "pourquoi": {
+      "type": "patouche-accueil-pourquoi",
       "settings": {}
     }
   },
   "order": [
     "hero",
-    "gammes",
-    "promesse",
-    "histoire",
-    "doudous"
+    "kits",
+    "teintes",
+    "nuit",
+    "pourquoi"
   ]
 }

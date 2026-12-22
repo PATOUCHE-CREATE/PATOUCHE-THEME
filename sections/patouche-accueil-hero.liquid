@@ -1,0 +1,30 @@
+{%- comment -%} Patouché : haut de l'accueil, mis en avant du Kit 3 mois. {%- endcomment -%}
+{%- assign k3 = all_products['kit-3-mois'] -%}
+<div class="ptc-hh">
+  <div class="ptc-hh__in page-width">
+    <div class="ptc-hh__txt">
+      <h1 class="ptc-hh__h">La beauté <span>intouchable.</span></h1>
+      <p class="ptc-hh__sub">Patchs anti-boutons pensés pour les peaux noires et métissées.</p>
+      <p class="ptc-hh__offre ptc-hh__offre--d">Kit 3 mois • {{ k3.price | money_without_currency }} € • livraison offerte</p>
+      <div class="ptc-hh__btns ptc-hh__btns--d">
+        <a class="button ptc-btn-rose" href="{{ k3.url }}">Je prends mon kit</a>
+        <a class="button ptc-hh__ghost" href="/pages/trouve-ta-teinte">Trouve ta teinte</a>
+      </div>
+    </div>
+    <div class="ptc-hh__vis">
+      <span class="ptc-hh__rond" aria-hidden="true"></span>
+      <span class="ptc-hh__tag">Le plus choisi</span>
+      <img src="{{ 'patouche-hero-kit.png' | asset_url }}" alt="Kit 3 mois : 2 pochettes JOUR et 1 pochette NUIT" width="1200" height="1012" fetchpriority="high">
+    </div>
+    <div class="ptc-hh__m">
+      <p class="ptc-hh__offre">Kit 3 mois • {{ k3.price | money_without_currency }} € • livraison offerte</p>
+      <a class="button ptc-btn-rose ptc-hh__cta" href="{{ k3.url }}">Je prends mon kit</a>
+    </div>
+  </div>
+</div>
+<div class="ptc-bandeau" aria-hidden="true"><div class="ptc-bandeau__piste">
+  {%- for i in (1..2) -%}<span>À ta couleur • Invisible sous le maquillage • Mots doux en créole • Pa touché ! •&nbsp;</span>{%- endfor -%}
+</div></div>
+{% schema %}
+{ "name": "Patouché : haut accueil", "settings": [], "presets": [{ "name": "Patouché : haut accueil" }] }
+{% endschema %}

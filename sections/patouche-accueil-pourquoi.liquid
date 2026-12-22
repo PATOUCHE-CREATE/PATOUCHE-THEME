@@ -1,0 +1,27 @@
+{%- comment -%} Patouché : pourquoi Patouché + inscription aux nouvelles. {%- endcomment -%}
+<div class="ptc-hp page-width">
+  <h2 class="ptc-h2">Pourquoi Patouché ?</h2>
+  <div class="ptc-hp__row">
+    <div><span style="background:#8D5524"><img src="{{ 'ti-bouton-love.png' | asset_url }}" alt="" loading="lazy" width="80" height="80"></span><b>À ta couleur</b><p>4 teintes, de Transparent à Ébène.</p></div>
+    <div><span style="background:#FFD166"><img src="{{ 'ti-bouton-chill.png' | asset_url }}" alt="" loading="lazy" width="80" height="80"></span><b>Invisible</b><p>Ultra-fin et mat : tu peux te maquiller par-dessus.</p></div>
+    <div><span style="background:#FFB4C2"><img src="{{ 'ti-bouton-strong.png' | asset_url }}" alt="" loading="lazy" width="80" height="80"></span><b>Pa touché !</b><p>Ton bouton est protégé, ta main ne peut plus y toucher.</p></div>
+  </div>
+  <div class="ptc-hp__news">
+    <h2>Rejoins les Doudous</h2>
+    <p>Le mot doux du jeudi, et tu es la première prévenue des nouveautés.</p>
+    {%- form 'customer', class: 'ptc-hp__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter, doudous">
+      {%- if form.posted_successfully? -%}
+        <p class="ptc-hp__ok">Bienvenue chez les Doudous ! Ti Bouton est ravi.</p>
+      {%- else -%}
+        <label class="visually-hidden" for="PtcNews">Ton e-mail</label>
+        <input id="PtcNews" type="email" name="contact[email]" required autocomplete="email" placeholder="Ton e-mail">
+        <button type="submit">Je m'inscris</button>
+      {%- endif -%}
+    {%- endform -%}
+    <small>Tu peux te désinscrire à tout moment.</small>
+  </div>
+</div>
+{% schema %}
+{ "name": "Patouché : pourquoi", "settings": [], "presets": [{ "name": "Patouché : pourquoi" }] }
+{% endschema %}

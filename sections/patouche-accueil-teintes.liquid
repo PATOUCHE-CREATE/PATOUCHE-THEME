@@ -1,0 +1,26 @@
+{%- comment -%} Patouché : aperçu des 4 teintes, chaque rond ouvre JOUR sur sa teinte. {%- endcomment -%}
+{%- assign jour = all_products['patchs-jour'] -%}
+<div class="ptc-ht">
+  <div class="ptc-ht__in page-width">
+    <div class="ptc-ht__txt">
+      <h2 class="ptc-h2">Trouve ta teinte</h2>
+      <p>Les patchs classiques sont blancs ou transparents : sur une peau foncée, ils se voient. Les nôtres prennent la couleur de TA peau.</p>
+      <a class="button ptc-ht__btn--d" href="/pages/trouve-ta-teinte">Faire le quiz</a>
+    </div>
+    <div class="ptc-ht__ronds">
+      {%- assign T = "Transparent|#E8E0D5|Claires à mates,Caramel|#C68B59|Métissées à cuivrées,Cacao|#8D5524|Brunes,Ébène|#4A2C1D|Très foncées" | split: ',' -%}
+      {%- for t in T -%}
+        {%- assign x = t | split: '|' -%}
+        {%- assign vid = '' -%}
+        {%- for v in jour.variants -%}{%- if v.title == x[0] -%}{%- assign vid = v.id -%}{%- endif -%}{%- endfor -%}
+        <a class="ptc-ht__r" href="{{ jour.url }}{% if vid != '' %}?variant={{ vid }}{% endif %}">
+          <span style="background:{{ x[1] }}"></span><b>{{ x[0] }}</b><small>{{ x[2] }}</small>
+        </a>
+      {%- endfor -%}
+    </div>
+    <a class="button ptc-ht__btn--m" href="/pages/trouve-ta-teinte">Faire le quiz</a>
+  </div>
+</div>
+{% schema %}
+{ "name": "Patouché : teintes", "settings": [], "presets": [{ "name": "Patouché : teintes" }] }
+{% endschema %}

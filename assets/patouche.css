@@ -264,3 +264,111 @@ section:has(.ptc-motsdoux) .product__media-item{background:transparent}
 .ptc-restock__ok img{width:5.6rem;height:auto}
 .ptc-restock__ok p{margin:0;color:#1B1F4B}
 section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
+
+/* ===== Accueil ===== */
+.ptc-h2{color:#1B1F4B;text-align:center;margin:0 0 .6rem;font-size:clamp(2.8rem,5vw,4rem)}
+.ptc-hh{background:#1B1F4B;color:#FFF6E8;overflow:hidden}
+.ptc-hh__in{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:3rem;padding-top:5rem;padding-bottom:5rem}
+.ptc-hh__h{color:#FFF6E8;font-size:clamp(4rem,6.4vw,7.2rem);line-height:1.02;margin:0}
+.ptc-hh__h span{color:#FFD166;display:block}
+.ptc-hh__sub{font-size:1.8rem;max-width:42rem;margin:2rem 0 0;color:#FFF6E8}
+.ptc-hh__offre{color:#FFB4C2;font-weight:800;font-size:1.7rem;margin:2.4rem 0 0}
+.ptc-hh__btns{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:2rem}
+.ptc-hh__ghost{background:transparent!important;color:#FFF6E8!important;box-shadow:0 0 0 1.5px #FFF6E8!important}
+.ptc-hh .button::after{display:none}
+.ptc-hh__vis{position:relative;display:flex;justify-content:center;align-items:center}
+.ptc-hh__rond{position:absolute;width:92%;aspect-ratio:1;border-radius:50%;background:#5E4F82;opacity:.75}
+.ptc-hh__vis img{position:relative;width:88%;height:auto;animation:ptcFlot 5s ease-in-out infinite}
+@keyframes ptcFlot{50%{transform:translateY(-8px)}}
+.ptc-hh__tag{position:absolute;top:4%;right:6%;z-index:2;background:#FFD166;color:#1B1F4B;font-weight:800;border-radius:999px;padding:.6rem 1.6rem;font-size:1.4rem}
+.ptc-hh__m{display:none}
+.ptc-bandeau{background:#FFB4C2;color:#1B1F4B;font-weight:800;font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase;overflow:hidden;white-space:nowrap;padding:1.1rem 0}
+.ptc-bandeau__piste{display:inline-block;animation:ptcDefil 28s linear infinite}
+@keyframes ptcDefil{to{transform:translateX(-50%)}}
+.ptc-hk{padding-top:5rem;padding-bottom:5rem}
+.ptc-hk__sub{text-align:center;color:#6E6780;margin:0 0 3rem}
+.ptc-hk__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.ptc-hk__card{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;color:#1B1F4B;box-shadow:0 4px 0 rgba(27,31,75,.06);transition:transform .2s}
+.ptc-hk__card:hover{transform:translateY(-3px)}
+.ptc-hk__card.is-star{box-shadow:0 0 0 2.5px #FFD166,0 4px 0 rgba(27,31,75,.06)}
+.ptc-hk__img{position:relative;display:block;aspect-ratio:1.15}
+.ptc-hk__img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.ptc-hk__tag{position:absolute;top:1.2rem;left:1.2rem;z-index:1;background:#1B1F4B;color:#FFD166;font-weight:800;font-size:1.2rem;border-radius:999px;padding:.4rem 1.2rem}
+.ptc-hk__body{padding:1.6rem 1.8rem 1.8rem;display:flex;flex-direction:column;gap:.3rem}
+.ptc-hk__t{font-weight:800;font-size:1.9rem;color:#1B1F4B;text-decoration:none}
+.ptc-hk__l{color:#6E6780;font-size:1.3rem}
+.ptc-hk__row{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem}
+.ptc-hk__p{font-weight:800;font-size:1.9rem}
+.ptc-hk__btn{display:inline-flex;align-items:center;justify-content:center;background:#1B1F4B;color:#fff;font:inherit;font-weight:700;font-size:1.3rem;border:0;border-radius:999px;padding:.9rem 2.2rem;cursor:pointer;align-self:flex-start;margin-top:.8rem}
+.ptc-hk__row .ptc-hk__btn{margin:0}
+.ptc-hk__h3{text-align:center;font-weight:800;color:#1B1F4B;font-size:2rem;margin:4rem 0 1.6rem}
+.ptc-hk__unit{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.ptc-hk__u{display:flex;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:#1B1F4B;box-shadow:0 4px 0 rgba(27,31,75,.06)}
+.ptc-hk__uimg{flex:0 0 32%;display:flex;align-items:center;justify-content:center}
+.ptc-hk__uimg img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.ptc-hk__ub{padding:1.6rem;display:flex;flex-direction:column;justify-content:center}
+.ptc-ht{background:#fff}
+.ptc-ht__in{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:center;padding-top:5rem;padding-bottom:5rem}
+.ptc-ht__txt .ptc-h2{text-align:left}
+.ptc-ht__txt p{color:#1B1F4B;margin:0 0 2.4rem}
+.ptc-ht__ronds{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.ptc-ht__r{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#1B1F4B;text-align:center}
+.ptc-ht__r span{width:100%;max-width:11rem;aspect-ratio:1;border-radius:50%;border:1px solid #E8DDCF;transition:transform .2s}
+.ptc-ht__r:hover span{transform:scale(1.06)}
+.ptc-ht__r b{margin-top:1rem;font-size:1.5rem}
+.ptc-ht__r small{color:#8A8296;font-size:1.15rem}
+.ptc-ht__btn--m{display:none!important}
+.ptc-hn{background:#1B1F4B;color:#FFF6E8}
+.ptc-hn__in{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:center;padding-top:5rem;padding-bottom:5rem}
+.ptc-hn__vis{position:relative;display:flex;justify-content:center;align-items:center;min-height:28rem}
+.ptc-hn__vis span{position:absolute;width:28rem;height:28rem;border-radius:50%;background:#2E3368}
+.ptc-hn__vis img{position:relative;width:24rem;height:auto}
+.ptc-hn h2{color:#FFF6E8;font-size:clamp(2.6rem,4vw,3.8rem);margin:0 0 1.4rem}
+.ptc-hn p{color:#FFF6E8;opacity:.9;margin:0 0 2.4rem;max-width:46rem}
+.ptc-hp{padding-top:5rem;padding-bottom:5rem}
+.ptc-hp__row{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem;text-align:center;margin:3rem 0 5rem}
+.ptc-hp__row span{display:flex;width:9rem;height:9rem;border-radius:50%;margin:0 auto 1.2rem;align-items:center;justify-content:center}
+.ptc-hp__row img{width:6.4rem;height:auto}
+.ptc-hp__row b{color:#1B1F4B;font-size:1.9rem}
+.ptc-hp__row p{color:#6E6780;margin:.4rem auto 0;max-width:26rem}
+.ptc-hp__news{background:#FFB4C2;border-radius:28px;padding:4rem 2.4rem;text-align:center}
+.ptc-hp__news h2{color:#1B1F4B;margin:0 0 .6rem}
+.ptc-hp__news p{color:#1B1F4B;margin:0 0 2rem}
+.ptc-hp__form{display:flex;gap:1rem;max-width:52rem;margin:0 auto}
+.ptc-hp__form input[type=email]{flex:1;min-width:0;font:inherit;font-size:1.6rem;border:0;border-radius:999px;padding:1.3rem 2rem;background:#fff;color:#1B1F4B}
+.ptc-hp__form button{font:inherit;font-weight:800;background:#1B1F4B;color:#fff;border:0;border-radius:999px;padding:0 2.6rem;cursor:pointer}
+.ptc-hp__ok{font-weight:800}
+.ptc-hp__news small{display:block;margin-top:1.2rem;color:#1B1F4B;opacity:.75}
+@media (max-width:749px){
+  .ptc-hh__in{grid-template-columns:1fr;text-align:center;gap:1.6rem;padding-top:3.6rem;padding-bottom:3.6rem}
+  .ptc-hh__sub{margin:1.4rem auto 0;font-size:1.6rem}
+  .ptc-hh__offre--d,.ptc-hh__btns--d{display:none}
+  .ptc-hh__m{display:block}
+  .ptc-hh__offre{margin-top:.4rem}
+  .ptc-hh__cta{margin-top:1.6rem;width:100%;max-width:32rem}
+  .ptc-hh__tag{left:50%;right:auto;top:0;transform:translateX(-50%)}
+  .ptc-hk{padding-top:3.6rem;padding-bottom:3.6rem}
+  .ptc-hk__grid{grid-template-columns:1fr 1fr;gap:1.2rem}
+  .ptc-hk__card.is-star{grid-column:1 / -1}
+  .ptc-hk__card:not(.is-star) .ptc-hk__l{font-size:1.15rem}
+  .ptc-hk__card:not(.is-star) .ptc-hk__body{padding:1.2rem}
+  .ptc-hk__card:not(.is-star) .ptc-hk__t{font-size:1.6rem}
+  .ptc-hk__card:not(.is-star) .ptc-hk__btn{padding:.8rem 1.4rem;font-size:1.2rem}
+  .ptc-hk__unit{grid-template-columns:1fr;gap:1rem}
+  .ptc-hk__btn{font-size:1.2rem;padding:.8rem 1.6rem}
+  .ptc-ht__in{grid-template-columns:1fr;gap:2.4rem;padding-top:3.6rem;padding-bottom:3.6rem;text-align:center}
+  .ptc-ht__txt .ptc-h2{text-align:center}
+  .ptc-ht__txt p{display:none}
+  .ptc-ht__btn--d{display:none!important}
+  .ptc-ht__btn--m{display:inline-flex!important;justify-self:center}
+  .ptc-ht__r small{display:none}
+  .ptc-hn__in{grid-template-columns:1fr;text-align:center;gap:1rem;padding-top:3.6rem;padding-bottom:3.6rem}
+  .ptc-hn__vis{min-height:22rem}
+  .ptc-hn__vis span{width:22rem;height:22rem}
+  .ptc-hn__vis img{width:19rem}
+  .ptc-hn p{margin:0 auto 2rem}
+  .ptc-hp__row{grid-template-columns:1fr;gap:2rem}
+  .ptc-hp__form{flex-direction:column}
+  .ptc-hp__form button{padding:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){.ptc-hh__vis img,.ptc-bandeau__piste{animation:none}}

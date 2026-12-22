@@ -14,11 +14,11 @@
   window.ptcRefreshCart = refresh;
   document.addEventListener('click', function(e){
     var btn = e.target.closest('[data-ptc-add]'); if (!btn) return;
-    var sel = btn.closest('.ptc-sug').querySelector('.ptc-sug__select');
+    var sug = btn.closest('.ptc-sug'); var sel = sug ? sug.querySelector('.ptc-sug__select') : null;
     var id = sel ? sel.value : btn.dataset.ptcAdd;
     btn.disabled = true;
     fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:+id,quantity:1}]})})
-      .then(function(){ return refresh(); }).finally(function(){ btn.disabled = false; });
+      .then(function(){ return refresh(btn.hasAttribute('data-open-cart')); }).finally(function(){ btn.disabled = false; });
   });
   var timer;
   function save(box){

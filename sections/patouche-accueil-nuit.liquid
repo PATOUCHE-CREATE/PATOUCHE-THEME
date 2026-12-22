@@ -1,0 +1,15 @@
+{%- comment -%} Patouché : Ti Bouton présente la NUIT. {%- endcomment -%}
+{%- assign nuit = all_products['patchs-nuit-mots-doux'] -%}
+<div class="ptc-hn">
+  <div class="ptc-hn__in page-width">
+    <div class="ptc-hn__vis"><span></span><img src="{{ 'ti-bouton-sleep.png' | asset_url }}" alt="Ti Bouton qui dort" width="294" height="235" loading="lazy"></div>
+    <div class="ptc-hn__txt">
+      <h2>Bonjou ! Man sé Ti Bouton.</h2>
+      <p>La nuit, je veille sur ta peau avec des mots doux en créole : DOUDOU, BÈL FANM, TJENBÉ RÈD… et surtout : PA TOUCHÉ !</p>
+      <a class="button ptc-btn-rose" href="{{ nuit.url }}">Découvrir la NUIT</a>
+    </div>
+  </div>
+</div>
+{% schema %}
+{ "name": "Patouché : la NUIT", "settings": [], "presets": [{ "name": "Patouché : la NUIT" }] }
+{% endschema %}
