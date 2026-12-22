@@ -1,0 +1,23 @@
+{%- comment -%} Patouché : bouton d'achat collé en bas sur téléphone. {%- endcomment -%}
+<div class="ptc-sticky" data-ptc-sticky hidden>
+  <div class="ptc-sticky__info">
+    <span class="ptc-sticky__name">{{ product.title }}</span>
+    <span class="ptc-sticky__price">{{ product.selected_or_first_available_variant.price | money }}</span>
+  </div>
+  <button type="button" class="ptc-sticky__btn">Ajouter au panier</button>
+</div>
+<script>
+  (function(){
+    var bar = document.querySelector('[data-ptc-sticky]');
+    var main = document.querySelector('.product-form__submit');
+    if (!bar || !main || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function(e){ bar.hidden = e[0].isIntersecting || e[0].boundingClientRect.top > 0; }).observe(main);
+    bar.querySelector('button').addEventListener('click', function(){ main.click(); });
+    document.addEventListener('change', function(){
+      setTimeout(function(){
+        var p = document.querySelector('.price-item--regular, .price__regular .price-item');
+        if (p) bar.querySelector('.ptc-sticky__price').textContent = p.textContent.trim();
+      }, 400);
+    });
+  })();
+</script>

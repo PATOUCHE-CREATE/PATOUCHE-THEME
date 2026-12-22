@@ -1480,6 +1480,35 @@
         "label": "Livraison offerte à partir de (€)",
         "info": "Affiché dans la barre du panier. Règle aussi la livraison gratuite dans Paramètres > Expédition.",
         "default": 30
+      },
+      {
+        "type": "header",
+        "content": "Date de livraison"
+      },
+      {
+        "type": "text",
+        "id": "patouche_prelaunch_text",
+        "label": "Message avant le lancement",
+        "info": "Tant que ce texte est rempli, il remplace la date de livraison. Vide-le au lancement.",
+        "default": "Précommande : expédition à partir du 8 mars."
+      },
+      {
+        "type": "number",
+        "id": "patouche_ship_min",
+        "label": "Livraison : jours ouvrés minimum",
+        "default": 2
+      },
+      {
+        "type": "number",
+        "id": "patouche_ship_max",
+        "label": "Livraison : jours ouvrés maximum",
+        "default": 4
+      },
+      {
+        "type": "number",
+        "id": "patouche_cutoff",
+        "label": "Heure limite d'expédition le jour même (heure de la cliente)",
+        "default": 13
       }
     ]
   }

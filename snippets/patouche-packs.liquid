@@ -1,0 +1,52 @@
+{%- comment -%} Patouché : choix du format (1 pochette, Duo, Kit 3 mois, Kit 6 mois). Chaque carte mène au produit correspondant. {%- endcomment -%}
+{%- liquid
+  assign single = all_products['patchs-jour']
+  if product.handle == 'patchs-nuit-mots-doux'
+    assign single = product
+  endif
+  assign duo = all_products['duo-au-choix']
+  assign k3 = all_products['kit-3-mois']
+  assign k6 = all_products['kit-6-mois']
+-%}
+<div class="ptc-packs" role="list" aria-label="Choisis ton format">
+  <p class="ptc-packs__label">Ton format</p>
+  {%- for p in (1..4) -%}
+    {%- liquid
+      case forloop.index
+        when 1
+          assign item = single
+          assign name = '1 pochette'
+          assign sub = '18 patchs'
+          assign tag = ''
+        when 2
+          assign item = duo
+          assign name = 'Le Duo au choix'
+          assign sub = 'Tu économises 6,90 €'
+          assign tag = ''
+        when 3
+          assign item = k3
+          assign name = 'Kit 3 mois'
+          assign sub = '2 JOUR + 1 NUIT • −10,80 € • Livraison offerte'
+          assign tag = 'Le plus choisi'
+        when 4
+          assign item = k6
+          assign name = 'Kit 6 mois'
+          assign sub = '4 JOUR + 2 NUIT • −36,50 € • Livraison offerte'
+          assign tag = 'Le meilleur prix'
+      endcase
+    -%}
+    {%- if item != blank -%}
+      {%- assign on = false -%}
+      {%- if item.id == product.id -%}{%- assign on = true -%}{%- endif -%}
+      <a role="listitem" href="{{ item.url }}" class="ptc-pack{% if on %} is-on{% endif %}"{% if on %} aria-current="true"{% endif %}>
+        <span class="ptc-pack__radio" aria-hidden="true"></span>
+        <span class="ptc-pack__body">
+          <span class="ptc-pack__name">{{ name }}</span>
+          <span class="ptc-pack__sub">{{ sub }}</span>
+        </span>
+        <span class="ptc-pack__price">{{ item.price | money }}</span>
+        {%- if tag != '' -%}<span class="ptc-pack__tag">{{ tag }}</span>{%- endif -%}
+      </a>
+    {%- endif -%}
+  {%- endfor -%}
+</div>

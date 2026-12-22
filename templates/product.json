@@ -3,13 +3,6 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
-          }
-        },
         "title": {
           "type": "title"
         },
@@ -23,35 +16,78 @@
             "swatch_shape": "circle"
           }
         },
-        "quantity_selector": {
-          "type": "quantity_selector"
-        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
           }
         },
         "description": {
           "type": "description"
         },
-        "share": {
-          "type": "share",
+        "packs": {
+          "type": "custom_liquid",
           "settings": {
-            "share_label": "Share"
+            "custom_liquid": "{% render 'patouche-packs', product: product %}"
+          }
+        },
+        "livraison": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'patouche-livraison' %}"
+          }
+        },
+        "tailles": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% if product.handle != 'patchs-nuit-mots-doux' %}{% render 'patouche-tailles' %}{% endif %}"
+          }
+        },
+        "sticky": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'patouche-sticky', product: product %}"
+          }
+        },
+        "tab_pose": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Comment le poser",
+            "content": "<p><strong>1.</strong> Nettoie et sèche ta peau, sans crème dessous.<br><strong>2.</strong> Choisis la taille qui couvre tout le bouton.<br><strong>3.</strong> Pose le patch et appuie 10 secondes avec ton doigt.<br><strong>4.</strong> Et pa touché ! Retire-le en douceur, change-le si besoin.</p>",
+            "icon": "heart"
+          }
+        },
+        "tab_dedans": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Ce qu'il y a dedans",
+            "content": "<p>Des patchs en hydrocolloïde, mats et ultra-fins (0,2 mm pour JOUR, 0,4 mm pour NUIT). La composition complète arrive très bientôt ici.</p>",
+            "icon": "leaf"
+          }
+        },
+        "tab_livraison": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Livraison",
+            "content": "<p>Expédié depuis Clichy (France) par La Poste. Livraison offerte dès 30 €.</p>",
+            "icon": "truck"
           }
         }
       },
       "block_order": [
-        "vendor",
         "title",
         "price",
         "variant_picker",
-        "quantity_selector",
+        "packs",
+        "livraison",
         "buy_buttons",
+        "tailles",
         "description",
-        "share"
+        "tab_pose",
+        "tab_dedans",
+        "tab_livraison",
+        "sticky"
       ],
       "settings": {
         "enable_sticky_info": true,

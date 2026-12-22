@@ -1,0 +1,35 @@
+{%- comment -%} Patouché : la planche JOUR à toucher (8, 10, 12 mm). {%- endcomment -%}
+<div class="ptc-tailles" data-ptc-tailles>
+  <p class="ptc-packs__label">Touche une taille</p>
+  <div class="ptc-tailles__grid">
+    <svg class="ptc-tailles__sheet" viewBox="0 0 118 175" role="img" aria-label="Planche JOUR : 6 patchs de 8 mm, 6 de 10 mm, 6 de 12 mm">
+      <rect x="1" y="1" width="116" height="173" rx="14" fill="#fff" stroke="#E3D6C6" stroke-width="2"/>
+      {%- assign rows = '8,8,10,10,12,12' | split: ',' -%}
+      {%- for r in rows -%}
+        {%- assign d = r | times: 1.0 -%}
+        {%- assign cy = forloop.index0 | times: 27 | plus: 18 -%}
+        <g data-size="{{ r }}">
+          {%- for k in (0..2) -%}
+            <circle cx="{{ k | times: 35 | plus: 24 }}" cy="{{ cy }}" r="{{ d | times: 1.05 }}" fill="#8D5524"/>
+          {%- endfor -%}
+        </g>
+      {%- endfor -%}
+    </svg>
+    <div class="ptc-tailles__btns">
+      <button type="button" data-size="8" class="is-on">8 mm<span>Les petits boutons</span></button>
+      <button type="button" data-size="10">10 mm<span>Les boutons moyens</span></button>
+      <button type="button" data-size="12">12 mm<span>Les gros boutons</span></button>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var root = document.currentScript.closest('[data-ptc-tailles]');
+      function pick(s){
+        root.querySelectorAll('button').forEach(function(b){ b.classList.toggle('is-on', b.dataset.size === s); });
+        root.querySelectorAll('g[data-size]').forEach(function(g){ g.style.opacity = g.dataset.size === s ? 1 : .25; });
+      }
+      root.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ pick(b.dataset.size); }); });
+      pick('8');
+    })();
+  </script>
+</div>

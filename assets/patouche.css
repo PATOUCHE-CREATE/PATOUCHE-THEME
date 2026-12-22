@@ -88,3 +88,47 @@
   .ptc-hero__tb { width: 17% !important; right: 2%; top: 0; }
   .ptc__btns .ptc__btn { width: 100%; }
 }
+
+/* ===== Fiche produit ===== */
+.ptc-packs { margin: 1.6rem 0; display: grid; gap: 1rem; }
+.ptc-packs__label { margin: 0 0 .2rem; font-size: 1.4rem; font-weight: 700; color: #1B1F4B; }
+.ptc-pack { position: relative; display: flex; align-items: center; gap: 1.2rem; padding: 1.4rem 1.6rem; border: 1.5px solid #E8DDCF; border-radius: 1.6rem; background: #fff; text-decoration: none; color: #1B1F4B; transition: border-color .2s, background .2s; }
+.ptc-pack.is-on { border: 2px solid #D9577A; background: #FFF1F4; }
+.ptc-pack__radio { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; border: 2px solid #BFB3A6; background: #fff; }
+.ptc-pack.is-on .ptc-pack__radio { border-color: #D9577A; box-shadow: inset 0 0 0 .35rem #fff; background: #D9577A; }
+.ptc-pack__body { flex: 1; display: grid; gap: .2rem; }
+.ptc-pack__name { font-weight: 700; font-size: 1.5rem; }
+.ptc-pack__sub { font-size: 1.2rem; color: #2E8B57; font-weight: 600; }
+.ptc-pack.is-on .ptc-pack__sub { color: #D9577A; }
+.ptc-pack__price { font-weight: 800; font-size: 1.5rem; }
+.ptc-pack__tag { position: absolute; top: -1rem; right: 1.4rem; background: #FFD166; color: #1B1F4B; font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; padding: .3rem 1rem; border-radius: 2rem; }
+.ptc-ship-date { display: flex; gap: 1rem; align-items: flex-start; font-size: 1.35rem; line-height: 1.45; color: #1B1F4B; margin: 1.2rem 0; }
+.ptc-ship-date svg { flex: none; margin-top: .2rem; }
+.ptc-tailles { margin: 2rem 0; padding: 1.6rem; background: #FFF6E8; border-radius: 1.8rem; }
+.ptc-tailles__grid { display: grid; grid-template-columns: 11rem 1fr; gap: 1.6rem; align-items: center; }
+.ptc-tailles__sheet { width: 100%; height: auto; }
+.ptc-tailles__sheet g { transition: opacity .25s; }
+.ptc-tailles__btns { display: grid; gap: .8rem; }
+.ptc-tailles__btns button { text-align: left; border: 1.5px solid #E8DDCF; background: #fff; border-radius: 1.4rem; padding: 1rem 1.4rem; font: inherit; font-weight: 800; font-size: 1.5rem; color: #1B1F4B; cursor: pointer; }
+.ptc-tailles__btns button span { display: block; font-weight: 500; font-size: 1.2rem; color: #6B6478; }
+.ptc-tailles__btns button.is-on { border-color: #D9577A; background: #FFF1F4; }
+/* Pastilles de teinte dans le choix des variantes */
+.product-form__input input[type=radio] + label { gap: .6rem; }
+.product-form__input input[value$="Transparent"] + label::before,
+.product-form__input input[value$="Caramel"] + label::before,
+.product-form__input input[value$="Cacao"] + label::before,
+.product-form__input input[value$="Ébène"] + label::before,
+.product-form__input input[value$="Mots doux"] + label::before { content: ''; display: inline-block; width: 1.4rem; height: 1.4rem; border-radius: 50%; margin-right: .6rem; vertical-align: -.2rem; box-shadow: 0 0 0 1px rgba(27,31,75,.2); }
+.product-form__input input[value$="Transparent"] + label::before { background: #E9DFD3; }
+.product-form__input input[value$="Caramel"] + label::before { background: #C68B59; }
+.product-form__input input[value$="Cacao"] + label::before { background: #8D5524; }
+.product-form__input input[value$="Ébène"] + label::before { background: #4A2C1D; }
+.product-form__input input[value$="Mots doux"] + label::before { background: #1B1F4B; }
+/* Bouton collé en bas (téléphone) */
+.ptc-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 1.2rem; padding: 1rem 1.6rem calc(1rem + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -.4rem 1.6rem rgba(27,31,75,.12); }
+.ptc-sticky[hidden] { display: none; }
+.ptc-sticky__info { flex: 1; display: grid; min-width: 0; }
+.ptc-sticky__name { font-size: 1.3rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #1B1F4B; }
+.ptc-sticky__price { font-size: 1.5rem; font-weight: 800; color: #1B1F4B; }
+.ptc-sticky__btn { flex: none; border: 0; border-radius: 5rem; background: #1B1F4B; color: #fff; font: inherit; font-weight: 700; font-size: 1.4rem; padding: 1.3rem 2rem; cursor: pointer; }
+@media (min-width: 750px) { .ptc-sticky { display: none !important; } }

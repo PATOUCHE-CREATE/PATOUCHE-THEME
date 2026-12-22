@@ -1,0 +1,22 @@
+{%- comment -%} Patouché : date de livraison estimée (jours ouvrés). Réglages : Paramètres du thème > Patouché. {%- endcomment -%}
+<div class="ptc-ship-date">
+  <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="1" y="2" width="13" height="10" rx="1.5"/><path d="M14 5h4l3 4v3h-7"/><circle cx="5" cy="13" r="2" fill="#fff"/><circle cx="17" cy="13" r="2" fill="#fff"/></svg>
+  {%- if settings.patouche_prelaunch_text != blank -%}
+    <span>{{ settings.patouche_prelaunch_text }}</span>
+  {%- else -%}
+    <span class="ptc-ship-date__txt" data-min="{{ settings.patouche_ship_min | default: 2 }}" data-max="{{ settings.patouche_ship_max | default: 4 }}" data-cutoff="{{ settings.patouche_cutoff | default: 13 }}">Expédié depuis la France par La Poste.</span>
+    <script>
+      (function(){
+        var el = document.currentScript.previousElementSibling;
+        var min = +el.dataset.min, max = +el.dataset.max, cut = +el.dataset.cutoff;
+        function addBiz(d, n){ d = new Date(d); while(n > 0){ d.setDate(d.getDate()+1); var w = d.getDay(); if(w !== 0 && w !== 6) n--; } return d; }
+        var now = new Date(), start = new Date(now);
+        var w = now.getDay();
+        if (w === 0 || w === 6 || now.getHours() >= cut) { start = addBiz(now, 1); }
+        var a = addBiz(start, min), b = addBiz(start, max);
+        var f = function(d){ return d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long' }); };
+        el.innerHTML = 'Commande aujourd’hui, reçois-la entre le <strong>' + f(a) + '</strong> et le <strong>' + f(b) + '</strong>.';
+      })();
+    </script>
+  {%- endif -%}
+</div>
