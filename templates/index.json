@@ -3,12 +3,16 @@
     "hero": {
       "type": "patouche-hero",
       "settings": {
-        "btn1_link": "shopify://collections/all"
+        "btn1_link": "shopify://collections/all",
+        "btn2_link": "shopify://products/patchs-jour"
       }
     },
     "gammes": {
       "type": "patouche-gammes",
-      "settings": {}
+      "settings": {
+        "jour_link": "shopify://products/patchs-jour",
+        "nuit_link": "shopify://products/patchs-nuit-mots-doux"
+      }
     },
     "promesse": {
       "type": "patouche-promesse",
