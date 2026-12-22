@@ -251,3 +251,16 @@ section:has(.ptc-motsdoux) .product__media-item{background:transparent}
 .is-pop{animation:ptcBulle .35s cubic-bezier(.2,1.4,.4,1)}
 @keyframes ptcBulle{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.is-pop{animation:none}}
+/* ===== Préviens-moi ===== */
+.ptc-restock{background:#FFF1C9;border-radius:20px;padding:1.8rem 1.6rem;margin:1.2rem 0}
+.ptc-restock[hidden]{display:none}
+.ptc-restock__h{font-weight:800;color:#1B1F4B;font-size:1.7rem;margin:0}
+.ptc-restock__p{color:#1B1F4B;margin:.2rem 0 1.2rem;font-size:1.4rem}
+.ptc-restock__input{width:100%;box-sizing:border-box;font:inherit;font-size:1.6rem;border:1.4px solid #E8DDCF;border-radius:999px;padding:1.2rem 1.6rem;background:#fff;color:#1B1F4B}
+.ptc-restock__btn{width:100%;margin-top:1rem;font:inherit;font-weight:800;font-size:1.5rem;background:#FFD166;color:#1B1F4B;border:0;border-radius:999px;padding:1.3rem;cursor:pointer}
+.ptc-restock__legal{font-size:1.1rem;color:#6E6780;margin:.8rem 0 0;text-align:center}
+.ptc-restock__err{color:#D9577A;font-weight:700;font-size:1.3rem;margin:.6rem 0 0}
+.ptc-restock__ok{display:flex;gap:1.2rem;align-items:center}
+.ptc-restock__ok img{width:5.6rem;height:auto}
+.ptc-restock__ok p{margin:0;color:#1B1F4B}
+section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}

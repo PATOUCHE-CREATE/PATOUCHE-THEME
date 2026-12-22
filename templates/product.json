@@ -91,6 +91,12 @@
           "settings": {
             "custom_liquid": "{% if product.handle != 'patchs-nuit-mots-doux' %}{% render 'patouche-teinte-reaction' %}{% endif %}"
           }
+        },
+        "restock": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'patouche-restock', product: product %}"
+          }
         }
       },
       "block_order": [
@@ -102,6 +108,7 @@
         "reaction",
         "livraison",
         "buy_buttons",
+        "restock",
         "tailles",
         "questions",
         "description",

@@ -1,0 +1,47 @@
+{%- comment -%}
+  Patouché : « Préviens-moi dès son retour », sans appli.
+  La cliente est créée dans Clients avec les étiquettes « retour-stock » et « retour-<produit>-<teinte> ».
+  Au retour du stock : Clients > filtre par étiquette > Shopify Email.
+{%- endcomment -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+<div class="ptc-restock" data-ptc-restock{% if v.available %} hidden{% endif %}>
+  {%- form 'customer', class: 'ptc-restock__form' -%}
+    {%- if form.posted_successfully? -%}
+      <div class="ptc-restock__ok">
+        <img src="{{ 'ti-bouton-love.png' | asset_url }}" alt="" width="56" height="56">
+        <p><strong>C'est noté, doudou !</strong><br>Tu seras la première prévenue.</p>
+      </div>
+      <script>document.currentScript.closest('[data-ptc-restock]').hidden = false;</script>
+    {%- else -%}
+      <p class="ptc-restock__h">Elle revient bientôt.</p>
+      <p class="ptc-restock__p">Laisse ton e-mail, on te prévient en premier.</p>
+      <input type="hidden" name="contact[tags]" value="retour-stock, retour-{{ product.handle }}-{{ v.title | handleize }}" data-ptc-tags data-handle="{{ product.handle }}">
+      <label class="visually-hidden" for="PtcRestock-{{ product.id }}">Ton e-mail</label>
+      <input id="PtcRestock-{{ product.id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="ton@email.fr" class="ptc-restock__input">
+      {%- if form.errors -%}<p class="ptc-restock__err">Vérifie ton e-mail, doudou.</p>{%- endif -%}
+      <button type="submit" class="ptc-restock__btn">Préviens-moi dès son retour</button>
+      <p class="ptc-restock__legal">Tu recevras aussi nos nouvelles. Tu peux te désinscrire à tout moment.</p>
+    {%- endif -%}
+  {%- endform -%}
+</div>
+<script>
+(function(){
+  var box = document.currentScript.previousElementSibling;
+  var info = box.closest('.product__info-container') || document;
+  var btn = info.querySelector('.product-form__submit');
+  var tags = box.querySelector('[data-ptc-tags]');
+  if (!btn) return;
+  function slug(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+  function sync(){
+    var out = btn.disabled;
+    if (box.querySelector('.ptc-restock__ok')) return;
+    box.hidden = !out;
+    if (tags) {
+      var picked = [].map.call(info.querySelectorAll('variant-selects input[type=radio]:checked, variant-selects select'), function(i){ return i.value; }).join(' ');
+      tags.value = 'retour-stock, retour-' + tags.dataset.handle + (picked ? '-' + slug(picked) : '');
+    }
+  }
+  new MutationObserver(sync).observe(btn, {attributes:true, attributeFilter:['disabled']});
+  sync();
+})();
+</script>
