@@ -1,31 +1,43 @@
-{%- comment -%} Patouché : Ti Bouton réagit à la teinte choisie. Reprend aussi la teinte trouvée au quiz. {%- endcomment -%}
-<div class="ptc-react" data-ptc-react hidden aria-live="polite">
-  <p class="ptc-react__bulle" data-txt></p>
-  <img src="{{ 'ti-bouton-love.png' | asset_url }}" alt="" width="64" height="64">
+{%- comment -%} Patouché : Ti Bouton réagit à chaque teinte touchée (bulle + humeur). Reprend aussi la teinte trouvée au quiz. {%- endcomment -%}
+<div class="ptc-react" data-ptc-react
+  data-img-transparent="{{ 'ti-bouton-cute.png' | asset_url }}"
+  data-img-caramel="{{ 'ti-bouton-queen.png' | asset_url }}"
+  data-img-cacao="{{ 'ti-bouton-love.png' | asset_url }}"
+  data-img-ebene="{{ 'ti-bouton-strong.png' | asset_url }}">
+  <div class="ptc-react__in">
+    <p class="ptc-react__bulle" data-txt aria-live="polite">Touche une teinte !</p>
+    <img data-img src="{{ 'ti-bouton-cute.png' | asset_url }}" alt="" width="160" height="160">
+  </div>
 </div>
 <script>
 (function(){
   var box = document.currentScript.previousElementSibling;
-  var form = box.closest('.product__info-container') || document;
-  var TXT = {
-    'Transparent':'Transparent ? Discret comme tout !',
-    'Caramel':'Caramel ? Doux comme toi !',
-    'Cacao':'Cacao ? Bèl ! Il va disparaître.',
-    'Ébène':'Ébène ? Il va se fondre sur ta peau.'
+  var info = box.closest('.product__info-container') || document;
+  var T = {
+    'Transparent':['transparent','Transparent ? Discret comme tout !'],
+    'Caramel':['caramel','Caramel ? Doux comme toi !'],
+    'Cacao':['cacao','Cacao ? Bèl ! Elle va disparaître.'],
+    'Ébène':['ebene','Ébène ? Elle va se fondre sur ta peau.']
   };
-  function nameOf(v){ for (var k in TXT) if (v && v.indexOf(k) > -1) return k; }
-  function say(v){
+  function nameOf(v){ for (var k in T) if (v && v.indexOf(k) > -1) return k; }
+  [].forEach.call(['transparent','caramel','cacao','ebene'], function(k){ var i = new Image(); i.src = box.dataset['img' + k.charAt(0).toUpperCase() + k.slice(1)]; });
+  function say(v, pop){
     var k = nameOf(v); if (!k) return;
-    box.querySelector('[data-txt]').textContent = TXT[k];
-    box.hidden = false; box.classList.remove('is-pop'); void box.offsetWidth; box.classList.add('is-pop');
+    var key = T[k][0];
+    box.querySelector('[data-txt]').textContent = T[k][1];
+    box.querySelector('[data-img]').src = box.dataset['img' + key.charAt(0).toUpperCase() + key.slice(1)];
+    var n = info.querySelector('.ptc-teinte-nom'); if (n) n.textContent = k;
+    if (pop) { box.classList.remove('is-pop'); void box.offsetWidth; box.classList.add('is-pop'); }
   }
-  form.addEventListener('change', function(e){
-    if (e.target.matches('variant-selects input[type=radio], variant-selects select')) say(e.target.value);
+  info.addEventListener('change', function(e){
+    if (e.target.matches('variant-selects input[type=radio], variant-selects select')) say(e.target.value, true);
   });
+  var cur = info.querySelector('variant-selects input[type=radio]:checked');
+  if (cur) say(cur.value, false);
   try {
     var saved = localStorage.getItem('ptcTeinte');
     if (saved && location.search.indexOf('variant=') < 0) {
-      var r = form.querySelector('variant-selects input[type=radio][value="' + saved + '"]');
+      var r = info.querySelector('variant-selects input[type=radio][value="' + saved + '"]');
       if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', {bubbles:true})); }
     }
   } catch(e){}

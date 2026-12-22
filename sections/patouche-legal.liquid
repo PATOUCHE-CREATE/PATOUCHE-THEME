@@ -1,0 +1,106 @@
+{%- comment -%} Patouché : mentions légales, CGV, retours et confidentialité en onglets. Les 3 derniers textes viennent de Shopify > Paramètres > Politiques. {%- endcomment -%}
+<div class="ptc-lg__hero">
+  <span class="ptc-lg__e" style="top:22%;left:9%" aria-hidden="true">✦</span>
+  <span class="ptc-lg__e" style="top:26%;right:9%" aria-hidden="true">✦</span>
+  <span class="ptc-lg__e ptc-lg__e--s" style="bottom:20%;left:20%" aria-hidden="true">✦</span>
+  <span class="ptc-lg__e ptc-lg__e--s" style="bottom:14%;right:20%" aria-hidden="true">✦</span>
+  <h1 class="ptc-lg__t">{{ section.settings.titre }}</h1>
+</div>
+<div class="ptc-lg" data-ptc-legal>
+  <div class="ptc-lg__tabs" role="tablist">
+    <button type="button" role="tab" class="ptc-lg__tab is-on" aria-selected="true" data-tab="mentions"><span class="ptc-lg__d">Mentions légales</span><span class="ptc-lg__m">Mentions</span></button>
+    <button type="button" role="tab" class="ptc-lg__tab" aria-selected="false" data-tab="cgv">CGV</button>
+    <button type="button" role="tab" class="ptc-lg__tab" aria-selected="false" data-tab="retours">Retours</button>
+    <button type="button" role="tab" class="ptc-lg__tab" aria-selected="false" data-tab="confidentialite"><span class="ptc-lg__d">Confidentialité</span><span class="ptc-lg__m">Données</span></button>
+  </div>
+
+  <div class="ptc-lg__p is-on" role="tabpanel" data-panel="mentions">
+    {%- for block in section.blocks -%}
+      <div class="ptc-lg__bloc" {{ block.shopify_attributes }}>
+        <h2>{{ block.settings.titre }}</h2>
+        <div class="rte">{{ block.settings.texte }}</div>
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- assign pols = 'cgv,retours,confidentialite' | split: ',' -%}
+  {%- for p in pols -%}
+    {%- liquid
+      case p
+        when 'cgv'
+          assign pol = shop.terms_of_service
+        when 'retours'
+          assign pol = shop.refund_policy
+        else
+          assign pol = shop.privacy_policy
+      endcase
+    -%}
+    <div class="ptc-lg__p" role="tabpanel" data-panel="{{ p }}" hidden>
+      {%- if pol.body != blank -%}
+        <div class="rte ptc-lg__pol">{{ pol.body }}</div>
+      {%- else -%}
+        <p>{{ section.settings.bientot }}</p>
+        {%- if request.design_mode -%}<p class="ptc-lg__note">[ Ce texte se génère dans Shopify : Paramètres → Politiques ]</p>{%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+</div>
+<style>
+  .ptc-lg__hero{position:relative;overflow:hidden;background:#1B1F4B;text-align:center;padding:5.6rem 2rem}
+  .ptc-lg__e{position:absolute;color:#F3DFA2;font-size:2.4rem;line-height:1}
+  .ptc-lg__e--s{font-size:1.5rem;opacity:.7}
+  .ptc-lg__t{font-family:var(--font-heading-family);color:#fff;letter-spacing:0;font-size:clamp(3rem,6vw,5.6rem);margin:0}
+  .ptc-lg{background:#FFF6E8;padding:3rem 2rem 6rem}
+  .ptc-lg__tabs,.ptc-lg__p{max-width:90rem;margin:0 auto}
+  .ptc-lg__tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem;margin-bottom:3.6rem}
+  .ptc-lg__tab{height:4.8rem;border-radius:999px;border:1.5px solid #1B1F4B;background:#fff;color:#1B1F4B;font:inherit;font-weight:700;font-size:1.5rem;cursor:pointer;white-space:nowrap;padding:0 .6rem}
+  .ptc-lg__tab.is-on{background:#1B1F4B;color:#fff}
+  .ptc-lg__m{display:none}
+  .ptc-lg__bloc{margin-bottom:3.6rem}
+  .ptc-lg__bloc h2,.ptc-lg__pol h2,.ptc-lg__pol h3{font-family:var(--font-heading-family);letter-spacing:0;color:#1B1F4B;font-size:2.2rem;margin:0 0 1.4rem}
+  .ptc-lg__bloc .rte p,.ptc-lg__p p{color:#3B3550;font-size:1.6rem;line-height:1.8;margin:0}
+  .ptc-lg__pol p{margin:0 0 1.2rem}
+  .ptc-lg__note{color:#D9577A!important;font-size:1.4rem!important;margin-top:1.6rem!important}
+  @media (max-width:749px){
+    .ptc-lg__hero{padding:5rem 2rem}
+    .ptc-lg{padding:2.8rem 2rem 5rem}
+    .ptc-lg__tabs{gap:.8rem;margin-bottom:2.8rem}
+    .ptc-lg__tab{height:3.4rem;font-size:1.2rem}
+    .ptc-lg__d{display:none}.ptc-lg__m{display:inline}
+    .ptc-lg__bloc{margin-bottom:2.8rem}
+    .ptc-lg__bloc h2{font-size:1.7rem;margin-bottom:1rem}
+    .ptc-lg__bloc .rte p,.ptc-lg__p p{font-size:1.35rem;line-height:1.7}
+  }
+</style>
+<script>
+(function(){
+  var box = document.querySelector('[data-ptc-legal]'); if (!box) return;
+  function open(id, scroll){
+    var t = box.querySelector('[data-tab="' + id + '"]'); if (!t) return;
+    box.querySelectorAll('[data-tab]').forEach(function(b){ var on = b === t; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
+    box.querySelectorAll('[data-panel]').forEach(function(p){ p.hidden = p.dataset.panel !== id; });
+    if (scroll) box.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  box.addEventListener('click', function(e){
+    var t = e.target.closest('[data-tab]'); if (!t) return;
+    open(t.dataset.tab); history.replaceState(null, '', '#' + t.dataset.tab);
+  });
+  function fromHash(scroll){ var h = location.hash.replace('#',''); if (h) open(h, scroll); }
+  fromHash(true); window.addEventListener('hashchange', function(){ fromHash(true); });
+})();
+</script>
+{% schema %}
+{
+  "name": "Patouché : légal",
+  "settings": [
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Mentions légales" },
+    { "type": "text", "id": "bientot", "label": "Texte si une politique est vide", "default": "Ce texte arrive très bientôt." }
+  ],
+  "blocks": [
+    { "type": "bloc", "name": "Bloc de texte", "settings": [
+      { "type": "text", "id": "titre", "label": "Titre" },
+      { "type": "richtext", "id": "texte", "label": "Texte" }
+    ] }
+  ],
+  "presets": [{ "name": "Patouché : légal" }]
+}
+{% endschema %}

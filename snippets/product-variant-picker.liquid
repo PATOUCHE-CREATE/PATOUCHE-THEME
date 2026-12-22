@@ -49,7 +49,7 @@
         </fieldset>
       {%- elsif picker_type == 'button' -%}
         <fieldset class="js product-form__input product-form__input--pill">
-          <legend class="form__label">{{ option.name | escape }}</legend>
+          <legend class="form__label">{{ option.name | escape }}{% if option.name == 'Teinte' %} : <span class="ptc-teinte-nom">{{ option.selected_value | escape }}</span>{% endif %}</legend>
           {% render 'product-variant-options',
             option: option,
             block: block,

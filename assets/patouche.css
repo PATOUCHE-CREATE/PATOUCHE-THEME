@@ -418,3 +418,21 @@ section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
 .ptc-cart-cadeau{width:100%;background:#fff;border:2px solid #FFD166;border-radius:22px;padding:1.8rem 2rem;margin-bottom:2rem;box-sizing:border-box}
 .ptc-cart-cadeau .ptc-gift{border:0;margin:0;padding:0}
 .cart__footer .totals__total-value{font-weight:800}
+/* Fiche JOUR : grosses pastilles de teinte + Ti Bouton qui réagit (maquette 02) */
+.product-form__input:has(input[value$="Cacao"]){position:relative;padding-right:9.5rem;margin-bottom:0}
+.product-form__input:has(input[value$="Cacao"]) .form__label{font-family:var(--font-heading-family);font-weight:800;letter-spacing:0;color:#1B1F4B;font-size:1.9rem;margin-bottom:1.6rem}
+.product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]) + label{display:inline-flex!important;flex-direction:column;align-items:center;gap:.8rem;min-width:6.4rem;margin:0 .2rem 1rem 0;padding:0!important;border:0!important;background:none!important;color:#1B1F4B!important;font-size:1.35rem;letter-spacing:0;box-shadow:none!important}
+.product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]) + label::before{width:4.6rem!important;height:4.6rem!important;margin:.4rem 0 0!important;box-shadow:0 0 0 .4rem #fff,0 0 0 .5rem #EADCCB!important;transition:box-shadow .2s,transform .2s}
+.product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]):checked + label::before{box-shadow:0 0 0 .4rem #1B1F4B!important;transform:scale(1.04)}
+.product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]) + label:active::before{transform:scale(.92)}
+.ptc-react{position:relative;height:0;margin:0!important;display:block!important;z-index:2}
+.ptc-react__in{position:absolute;right:0;bottom:1rem;width:8.6rem}
+.ptc-react__in img{width:8.6rem;height:auto;display:block}
+.ptc-react__bulle{position:absolute;right:-.4rem;bottom:calc(100% + 1.2rem);width:max-content;max-width:18rem;margin:0!important;background:#fff!important;border:0!important;border-radius:18px!important;padding:1.1rem 1.4rem!important;text-align:center;font-family:var(--font-heading-family);font-weight:800;letter-spacing:0;font-size:1.35rem!important;line-height:1.3;color:#1B1F4B;box-shadow:0 8px 20px rgba(27,31,75,.1)}
+.ptc-react__bulle::after{content:"";position:absolute;right:2.4rem;bottom:-1.2rem;width:1.8rem;height:1.4rem;background:#fff;clip-path:polygon(0 0,100% 0,85% 100%)}
+.ptc-react.is-pop .ptc-react__bulle{animation:ptcPop .35s cubic-bezier(.2,1.4,.4,1)}
+.ptc-react.is-pop img{animation:ptcHop .45s ease}
+@keyframes ptcHop{0%{transform:none}40%{transform:translateY(-.8rem) rotate(-4deg)}100%{transform:none}}
+@media (max-width:749px){.product-form__input:has(input[value$="Cacao"]){padding-right:8rem}.product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]) + label{min-width:5.8rem}.ptc-react__in,.ptc-react__in img{width:7.4rem}}
+@media (prefers-reduced-motion:reduce){.ptc-react.is-pop img,.ptc-react.is-pop .ptc-react__bulle{animation:none}}
+@keyframes ptcPop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}

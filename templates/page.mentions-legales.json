@@ -1,0 +1,25 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "legal": {
+      "type": "patouche-legal",
+      "settings": { "titre": "Mentions légales", "bientot": "Ce texte arrive très bientôt." },
+      "blocks": {
+        "b1": { "type": "bloc", "settings": { "titre": "Éditeur du site", "texte": "<p>Patouché – [forme juridique, ex. micro-entreprise]<br>[Nom et prénom] • SIRET : [numéro]<br>[Adresse] • contact@patouche.fr</p>" } },
+        "b2": { "type": "bloc", "settings": { "titre": "Hébergeur", "texte": "<p>Shopify International Limited<br>Victoria Buildings, 1-2 Haddington Road, Dublin 4, Irlande</p>" } },
+        "b3": { "type": "bloc", "settings": { "titre": "Propriété intellectuelle", "texte": "<p>La marque Patouché, le logo et Ti Bouton sont protégés.<br>Toute reproduction sans autorisation est interdite.</p>" } },
+        "b4": { "type": "bloc", "settings": { "titre": "Données personnelles", "texte": "<p>Tes données servent uniquement à traiter tes commandes.<br>Tu peux demander à les consulter ou les supprimer à contact@patouche.fr.</p>" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4"]
+    }
+  },
+  "order": ["legal"]
+}
