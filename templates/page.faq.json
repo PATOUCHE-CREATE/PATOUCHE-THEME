@@ -1,0 +1,77 @@
+{
+  "sections": {
+    "hero": {
+      "type": "patouche-page-hero",
+      "settings": {
+        "sub": "Tout ce que tu veux savoir sur Patouché."
+      }
+    },
+    "faq": {
+      "type": "patouche-faq",
+      "blocks": {
+        "q0": {
+          "type": "q",
+          "settings": {
+            "q": "Est-ce que les patchs se voient sur peau foncée ?",
+            "r": "<p>Les patchs JOUR existent en 4 teintes, de Transparent à Ébène, pour se fondre sur ta peau. Pas sûre ? <a href=\"/pages/trouve-ta-teinte\">Trouve ta teinte</a>.</p>"
+          }
+        },
+        "q1": {
+          "type": "q",
+          "settings": {
+            "q": "Combien de temps je garde le patch ?",
+            "r": "<p>Garde-le tant qu'il colle bien. Quand il blanchit ou se décolle, change-le pour un neuf.</p>"
+          }
+        },
+        "q2": {
+          "type": "q",
+          "settings": {
+            "q": "Je peux me maquiller par-dessus ?",
+            "r": "<p>Oui, le patch JOUR est mat et ultra-fin. Pose ton fond de teint en tapotant, sans frotter.</p>"
+          }
+        },
+        "q3": {
+          "type": "q",
+          "settings": {
+            "q": "Quelle différence entre JOUR et NUIT ?",
+            "r": "<p>JOUR est ultra-fin et teinté, pour la journée. NUIT est plus épais, avec un mot doux en créole imprimé dessus, pour la nuit.</p>"
+          }
+        },
+        "q4": {
+          "type": "q",
+          "settings": {
+            "q": "Quels sont les délais de livraison ?",
+            "r": "<p>Ta commande part de France par La Poste. La date d'arrivée prévue s'affiche sur chaque fiche produit. Livraison offerte dès 30 €.</p>"
+          }
+        },
+        "q5": {
+          "type": "q",
+          "settings": {
+            "q": "Je peux retourner ma commande ?",
+            "r": "<p>Tu as 14 jours après réception pour changer d'avis. Pour une question d'hygiène, on ne reprend que les pochettes encore fermées.</p>"
+          }
+        },
+        "q6": {
+          "type": "q",
+          "settings": {
+            "q": "Les patchs conviennent-ils aux peaux sensibles ?",
+            "r": "<p>Fais d'abord un essai sur une petite zone. Si ta peau rougit ou gratte, retire-le. La composition complète arrive très bientôt.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "faq"
+  ]
+}

@@ -1,26 +1,73 @@
-<section class="ptc ptc-histoire">
-  <div class="ptc__wrap ptc-center">
-    <img class="ptc-histoire__tb" src="{{ 'ti-bouton-queen.png' | asset_url }}" alt="" width="268" height="276" loading="lazy">
-    <p class="ptc__kicker">{{ section.settings.kicker }}</p>
-    <h2 class="ptc__title ptc__title--m">{{ section.settings.title }}</h2>
-    <p class="ptc-histoire__quote">{{ section.settings.quote }}</p>
-    <p class="ptc__text">{{ section.settings.text }}</p>
-    {%- if section.settings.btn != blank -%}
-      <div class="ptc__btns"><a class="ptc__btn ptc__btn--rose" href="{{ section.settings.link | default: '#' }}">{{ section.settings.btn }}</a></div>
+{%- comment -%} Patouché : Notre histoire. Sans visage : une photo de mains ou Ti Bouton. {%- endcomment -%}
+<div class="ptc-hist page-width">
+  <div class="ptc-hist__img">
+    {%- if section.settings.image -%}
+      {{ section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy' }}
+    {%- else -%}
+      <img src="{{ 'ti-bouton-queen.png' | asset_url }}" alt="Ti Bouton" width="260" height="260" loading="lazy">
     {%- endif -%}
   </div>
-</section>
+  <div class="ptc-hist__txt">
+    <h2>{{ section.settings.titre }}</h2>
+    <div class="rte">{{ section.settings.texte }}</div>
+    {%- if section.settings.signature != blank -%}<p class="ptc-hist__sig">{{ section.settings.signature }}</p>{%- endif -%}
+  </div>
+</div>
+{%- if section.blocks.size > 0 -%}
+<div class="ptc-valeurs">
+  <h2>{{ section.settings.valeurs_titre }}</h2>
+  <div class="ptc-valeurs__row page-width">
+    {%- for block in section.blocks -%}
+      <div class="ptc-valeur" {{ block.shopify_attributes }}>
+        <img src="{{ block.settings.mascotte | asset_url }}" alt="" width="96" height="96" loading="lazy">
+        <p class="ptc-valeur__t">{{ block.settings.titre }}</p>
+        <p class="ptc-valeur__d">{{ block.settings.texte }}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+{%- if section.settings.cta_titre != blank -%}
+<div class="ptc-cta"><p>{{ section.settings.cta_titre }}</p><a class="button" href="{{ section.settings.cta_lien | default: '/pages/trouve-ta-teinte' }}">{{ section.settings.cta_btn }}</a></div>
+{%- endif -%}
+<style>
+  .ptc-hist{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:5rem 1.5rem}
+  .ptc-hist__img{background:#FFB4C2;border-radius:28px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ptc-hist__img img{max-width:60%;height:auto}
+  .ptc-hist__img img[srcset]{max-width:100%;width:100%;height:100%;object-fit:cover}
+  .ptc-hist__txt h2{color:#1B1F4B;margin-top:0}
+  .ptc-hist__sig{color:#D9577A;font-weight:800;font-size:2rem;margin-top:2rem}
+  .ptc-valeurs{background:#fff;padding:5rem 1.5rem;text-align:center}
+  .ptc-valeurs h2{color:#1B1F4B;margin:0 0 3rem}
+  .ptc-valeurs__row{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  .ptc-valeur img{width:9.6rem;height:9.6rem;border-radius:50%;background:#FFB4C2;padding:1rem}
+  .ptc-valeur__t{font-weight:800;color:#1B1F4B;font-size:1.8rem;margin:1rem 0 .4rem}
+  .ptc-valeur__d{color:#6E6780;margin:0}
+  .ptc-cta{background:#FFB4C2;text-align:center;padding:4.4rem 2rem}
+  .ptc-cta p{font-weight:800;color:#1B1F4B;font-size:2.2rem;margin:0 0 1.6rem}
+  @media (max-width:749px){
+    .ptc-hist{grid-template-columns:1fr;gap:2.4rem;padding:3rem 1.5rem}
+    .ptc-hist__img{aspect-ratio:1}
+    .ptc-valeurs__row{grid-template-columns:1fr;text-align:left}
+    .ptc-valeur{display:grid;grid-template-columns:8rem 1fr;column-gap:1.6rem;align-items:center}
+    .ptc-valeur img{width:8rem;height:8rem;grid-row:span 2}
+    .ptc-valeur__t{margin:0}
+  }
+</style>
 {% schema %}
-{
-  "name": "Patouché : l'histoire",
+{ "name": "Patouché : notre histoire",
   "settings": [
-    {"type":"text","id":"kicker","label":"Petit titre","default":"Notre histoire"},
-    {"type":"text","id":"title","label":"Grand titre","default":"Kouté Manman : pa touché."},
-    {"type":"text","id":"quote","label":"Citation","default":"« Pa touché, pa pété bouton ! »"},
-    {"type":"textarea","id":"text","label":"Texte","default":"Petites, on nous le répétait. On touchait quand même, et les marques restaient. Patouché est né en Martinique pour que ta main n'y retourne plus, et que ta peau reste belle comme elle est."},
-    {"type":"text","id":"btn","label":"Bouton","default":"Lire notre histoire"},
-    {"type":"url","id":"link","label":"Lien"}
-  ],
-  "presets": [{"name":"Patouché : l'histoire"}]
-}
+    { "type": "image_picker", "id": "image", "label": "Photo (sans visage : tes mains, une pochette…)" },
+    { "type": "text", "id": "titre", "label": "Titre" },
+    { "type": "richtext", "id": "texte", "label": "Ton histoire" },
+    { "type": "text", "id": "signature", "label": "Signature" },
+    { "type": "text", "id": "valeurs_titre", "label": "Titre des valeurs", "default": "Ce en quoi on croit" },
+    { "type": "text", "id": "cta_titre", "label": "Phrase du bas" },
+    { "type": "text", "id": "cta_btn", "label": "Bouton du bas", "default": "Trouve ta teinte" },
+    { "type": "url", "id": "cta_lien", "label": "Lien du bouton" } ],
+  "blocks": [{ "type": "valeur", "name": "Valeur", "settings": [
+    { "type": "text", "id": "mascotte", "label": "Image de Ti Bouton", "default": "ti-bouton-love.png" },
+    { "type": "text", "id": "titre", "label": "Titre" },
+    { "type": "text", "id": "texte", "label": "Texte" } ] }],
+  "presets": [{ "name": "Patouché : notre histoire" }] }
 {% endschema %}

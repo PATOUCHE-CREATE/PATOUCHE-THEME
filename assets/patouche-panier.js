@@ -1,21 +1,24 @@
 /* Patouché : suggestion et cadeau dans le panier tiroir. */
 (function(){
-  function refresh(){
+  function refresh(openDrawer){
     var items = document.querySelector('cart-drawer-items');
-    if (items && items.onCartUpdate) items.onCartUpdate();
+    var p = (items && items.onCartUpdate) ? Promise.resolve(items.onCartUpdate()) : Promise.resolve();
+    if (openDrawer) p.then(function(){ var d = document.querySelector('cart-drawer'); if (d) { d.classList.remove('is-empty'); if (d.open) d.open(); } });
     fetch('/?section_id=cart-icon-bubble').then(function(r){return r.text();}).then(function(h){
       var b = document.getElementById('cart-icon-bubble'); if(!b) return;
       var d = new DOMParser().parseFromString(h,'text/html').querySelector('.shopify-section');
       if (d) b.innerHTML = d.innerHTML;
     });
+    return p;
   }
+  window.ptcRefreshCart = refresh;
   document.addEventListener('click', function(e){
     var btn = e.target.closest('[data-ptc-add]'); if (!btn) return;
     var sel = btn.closest('.ptc-sug').querySelector('.ptc-sug__select');
     var id = sel ? sel.value : btn.dataset.ptcAdd;
     btn.disabled = true;
     fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:+id,quantity:1}]})})
-      .then(refresh).finally(function(){ btn.disabled = false; });
+      .then(function(){ return refresh(); }).finally(function(){ btn.disabled = false; });
   });
   var timer;
   function save(box){

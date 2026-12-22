@@ -1,0 +1,26 @@
+{%- comment -%} Patouché : FAQ. Questions modifiables dans l'éditeur. {%- endcomment -%}
+<div class="ptc-faqpage page-width">
+  <div class="ptc-faq">
+    {%- for block in section.blocks -%}
+      <details class="ptc-faq__item"{% if forloop.first %} open{% endif %} {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.q }}</summary>
+        <div class="ptc-faq__a">{{ block.settings.r }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+  <div class="ptc-cta ptc-cta--box"><p>Tu n'as pas trouvé ta réponse ?</p><a class="button" href="/pages/contact">Écris-nous</a></div>
+</div>
+<style>
+  .ptc-faqpage{max-width:80rem;padding:4rem 1.5rem 5rem}
+  .ptc-faq__a{padding:0 1.6rem 1.4rem;color:#6E6780;font-size:1.4rem}
+  .ptc-faq__a p{margin:0}
+  .ptc-cta--box{border-radius:24px;margin-top:3rem;background:#FFB4C2;text-align:center;padding:3.2rem 2rem}
+  .ptc-cta--box p{font-weight:800;color:#1B1F4B;font-size:2rem;margin:0 0 1.4rem}
+</style>
+{% schema %}
+{ "name": "Patouché : FAQ",
+  "blocks": [{ "type": "q", "name": "Question", "settings": [
+    { "type": "text", "id": "q", "label": "Question" },
+    { "type": "richtext", "id": "r", "label": "Réponse" } ] }],
+  "presets": [{ "name": "Patouché : FAQ" }] }
+{% endschema %}

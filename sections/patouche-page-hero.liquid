@@ -1,0 +1,16 @@
+{%- comment -%} Patouché : bandeau navy en haut des pages. {%- endcomment -%}
+<div class="ptc-phero">
+  <h1>{{ section.settings.title | default: page.title }}</h1>
+  {%- if section.settings.sub != blank -%}<p>{{ section.settings.sub }}</p>{%- endif -%}
+</div>
+<style>
+  .ptc-phero{background:#1B1F4B;color:#fff;text-align:center;padding:5rem 2rem 4.4rem}
+  .ptc-phero h1{color:#fff;margin:0;font-size:clamp(3rem,6vw,5rem)}
+  .ptc-phero p{color:#FFD166;margin:1rem 0 0;font-weight:600}
+</style>
+{% schema %}
+{ "name": "Patouché : bandeau", "settings": [
+  { "type": "text", "id": "title", "label": "Titre (vide = titre de la page)" },
+  { "type": "text", "id": "sub", "label": "Sous-titre" } ],
+  "presets": [{ "name": "Patouché : bandeau" }] }
+{% endschema %}

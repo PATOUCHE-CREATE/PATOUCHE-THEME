@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "hero": {
+      "type": "patouche-page-hero",
+      "settings": {
+        "sub": "Le patch prend la couleur de ta peau."
+      }
+    },
+    "quiz": {
+      "type": "patouche-quiz",
+      "settings": {}
+    },
+    "teintes": {
+      "type": "patouche-teintes",
+      "blocks": {
+        "t1": {
+          "type": "teinte",
+          "settings": {
+            "nom": "Transparent",
+            "couleur": "#E8E0D5",
+            "pour": "Peaux claires à mates",
+            "desc": "Il se fond sur les teints clairs et olive."
+          }
+        },
+        "t2": {
+          "type": "teinte",
+          "settings": {
+            "nom": "Caramel",
+            "couleur": "#C68B59",
+            "pour": "Peaux métissées à cuivrées",
+            "desc": "Pour les teints dorés, caramel, miel."
+          }
+        },
+        "t3": {
+          "type": "teinte",
+          "settings": {
+            "nom": "Cacao",
+            "couleur": "#8D5524",
+            "pour": "Peaux brunes",
+            "desc": "Pour les teints chocolat au lait à brun profond."
+          }
+        },
+        "t4": {
+          "type": "teinte",
+          "settings": {
+            "nom": "Ébène",
+            "couleur": "#4A2C1D",
+            "pour": "Peaux très foncées",
+            "desc": "Notre teinte la plus profonde."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "settings": {
+        "astuces_titre": "3 astuces pour ne pas te tromper",
+        "astuces": "<p><strong>Regarde ton poignet.</strong> Compare les pastilles avec l'intérieur de ton poignet, à la lumière du jour.</p><p><strong>Entre deux teintes ?</strong> Prends la plus foncée : elle se voit moins.</p><p><strong>Le Duo pour comparer.</strong> 2 pochettes au choix à 26,90 € : prends 2 teintes et garde celle qui disparaît le mieux.</p>"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "quiz",
+    "teintes"
+  ]
+}

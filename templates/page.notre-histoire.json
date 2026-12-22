@@ -1,0 +1,56 @@
+{
+  "sections": {
+    "hero": {
+      "type": "patouche-page-hero",
+      "settings": {
+        "sub": "Ta peau n'a pas besoin d'être cachée. Juste qu'on la laisse tranquille."
+      }
+    },
+    "histoire": {
+      "type": "patouche-histoire",
+      "blocks": {
+        "v1": {
+          "type": "valeur",
+          "settings": {
+            "mascotte": "ti-bouton-queen.png",
+            "titre": "Inclusive",
+            "texte": "Chaque carnation mérite un patch à sa couleur."
+          }
+        },
+        "v2": {
+          "type": "valeur",
+          "settings": {
+            "mascotte": "ti-bouton-love.png",
+            "titre": "Fière",
+            "texte": "Nos racines créoles, sur ta peau."
+          }
+        },
+        "v3": {
+          "type": "valeur",
+          "settings": {
+            "mascotte": "ti-bouton-chill.png",
+            "titre": "Douce",
+            "texte": "Un petit geste tout simple, matin et soir."
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {
+        "titre": "Patouché est né d'une phrase.",
+        "texte": "<p>« Pa touché, pa pété bouton ! » En Martinique, c'est ce que nos manmans nous répètent depuis la jeunesse. Elles avaient raison : moins on touche, mieux c'est.</p><p>Mais les patchs qu'on trouvait étaient faits pour d'autres peaux. Sur une peau noire ou métissée, on les voyait de loin.</p><p>Alors Patouché est né : des patchs à notre couleur, pensés pour les peaux noires et métissées. Le jour, ils se font invisibles. La nuit, ils te parlent créole.</p><p>Kouté Manman : pa touché.</p>",
+        "signature": "Patouché, la beauté intouchable",
+        "cta_titre": "Prête à dire pa touché à tes boutons ?",
+        "cta_btn": "Trouve ta teinte",
+        "cta_lien": "/pages/trouve-ta-teinte"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "histoire"
+  ]
+}

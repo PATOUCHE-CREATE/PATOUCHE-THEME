@@ -223,3 +223,6 @@
 .ptc-faq__item[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .ptc-faq__item[open]{border-color:#FFB4C2}
 .ptc-faq__item p{margin:0;padding:0 1.6rem 1.4rem;color:#6E6780;font-size:1.35rem;line-height:1.5}
+/* ===== Contact ===== */
+.template-page .contact{max-width:64rem;background:#fff;border-radius:24px;padding:3rem 2.4rem;margin:4rem auto;box-shadow:0 4px 0 rgba(27,31,75,.06)}
+.contact .field__input,.contact .text-area{border-radius:14px}
