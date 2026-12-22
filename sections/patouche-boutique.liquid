@@ -1,0 +1,225 @@
+{%- comment -%} Patouché : la boutique. Cartes sur fond de couleur, pochettes détourées, 4 filtres, ajout rapide. {%- endcomment -%}
+{%- liquid
+  assign ordre = 'kit-3-mois,kit-6-mois,duo-au-choix,patchs-jour,patchs-nuit-mots-doux' | split: ','
+-%}
+<div class="ptc-bq page-width">
+  <div class="ptc-bq__top">
+    <div class="ptc-filtres" data-bq-filtres>
+      <button type="button" class="ptc-filtre is-on" data-f="all" aria-pressed="true">Tout</button>
+      <button type="button" class="ptc-filtre" data-f="jour" aria-pressed="false">Pour le jour</button>
+      <button type="button" class="ptc-filtre" data-f="nuit" aria-pressed="false">Pour la nuit</button>
+      <button type="button" class="ptc-filtre" data-f="kits" aria-pressed="false">Les kits</button>
+    </div>
+    <p class="ptc-bq__nb">{{ collection.products_count }} produits</p>
+  </div>
+  <ul class="ptc-bq__grid" role="list" data-bq-grid>
+    {%- for p in collection.products -%}
+      {%- liquid
+        assign pos = 9
+        for h in ordre
+          if h == p.handle
+            assign pos = forloop.index
+          endif
+        endfor
+        assign cat = 'jour'
+        assign tag = ''
+        assign bg = '#FFE0E6'
+        assign img = p.featured_image | image_url: width: 700
+        case p.handle
+          when 'kit-3-mois'
+            assign cat = 'kits'
+            assign tag = 'Le plus choisi'
+            assign bg = '#FFF1C9'
+            assign sub = '2 JOUR + 1 NUIT • 54 patchs'
+            assign img = 'patouche-hero-kit.png' | asset_url
+          when 'kit-6-mois'
+            assign cat = 'kits'
+            assign tag = '−36 %'
+            assign bg = '#E3F2EC'
+            assign sub = '4 JOUR + 2 NUIT • 108 patchs'
+            assign img = 'patouche-kit6.webp' | file_url
+          when 'duo-au-choix'
+            assign cat = 'kits'
+            assign tag = '−20 %'
+            assign bg = '#FFE0E6'
+            assign sub = '2 pochettes au choix • 36 patchs'
+            assign img = 'patouche-duo.webp' | file_url
+          when 'patchs-jour'
+            assign bg = '#F3E6D6'
+            assign sub = '4 teintes invisibles'
+            assign img = 'patouche-jour-hd.webp' | file_url
+          when 'patchs-nuit-mots-doux'
+            assign cat = 'nuit'
+            assign bg = '#E6E3F3'
+            assign sub = 'Mots doux en créole • 18 patchs'
+            assign img = 'patouche-nuit-hd.webp' | file_url
+          else
+            assign cat = 'autre'
+            assign sub = p.description | strip_html | truncatewords: 6
+        endcase
+        if p.handle contains 'cadeau'
+          assign sub = 'Le cadeau doudou'
+        endif
+      -%}
+      <li class="ptc-bq__item" data-cat="{{ cat }}" style="order:{{ pos }}">
+        <div class="ptc-bq__card">
+          <a class="ptc-bq__img" href="{{ p.url }}" style="background:{{ bg }}" tabindex="-1" aria-hidden="true">
+            {%- if tag != '' -%}<span class="ptc-bq__tag">{{ tag }}</span>{%- endif -%}
+            <img src="{{ img }}" alt="" loading="{% if forloop.index < 4 %}eager{% else %}lazy{% endif %}" width="700" height="700">
+          </a>
+          <div class="ptc-bq__body">
+            <a class="ptc-bq__t" href="{{ p.url }}">{{ p.title }}</a>
+            <p class="ptc-bq__l">{{ sub }}</p>
+            <div class="ptc-bq__row">
+              <span class="ptc-bq__p">{% if p.price_varies %}dès {% endif %}{{ p.price_min | money_without_currency }} €</span>
+              {%- if p.available -%}
+                <button type="button" class="ptc-bq__add" data-bq-add aria-label="Ajouter {{ p.title | escape }} au panier">
+                  <span class="ptc-bq__add-d">Ajouter</span><span class="ptc-bq__add-m" aria-hidden="true">+</span>
+                </button>
+              {%- else -%}
+                <a class="ptc-bq__add ptc-bq__add--off" href="{{ p.url }}">Épuisé</a>
+              {%- endif -%}
+            </div>
+          </div>
+          <script type="application/json" data-bq-product>{"title":{{ p.title | json }},"options":{{ p.options | json }},"variants":[{%- for v in p.variants -%}{"id":{{ v.id }},"o":{{ v.options | json }},"ok":{{ v.available }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}</script>
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+  <div class="ptc-bq__aide">
+    <div><p class="ptc-bq__aide-h">Pas sûre de ta teinte ?</p><p>Fais le quiz en 30 secondes.</p></div>
+    <a class="button" href="/pages/trouve-ta-teinte">Trouve ta teinte</a>
+  </div>
+</div>
+
+<div class="ptc-sheet" data-bq-sheet hidden>
+  <div class="ptc-sheet__fond" data-bq-close></div>
+  <div class="ptc-sheet__box" role="dialog" aria-modal="true" aria-labelledby="PtcSheetT">
+    <button type="button" class="ptc-sheet__x" data-bq-close aria-label="Fermer">×</button>
+    <p class="ptc-sheet__t" id="PtcSheetT" data-bq-t></p>
+    <div data-bq-opts></div>
+    <button type="button" class="button ptc-sheet__ok" data-bq-ok>Ajouter au panier</button>
+  </div>
+</div>
+
+<style>
+  .ptc-bq{padding-top:3.2rem;padding-bottom:5rem}
+  .ptc-bq__top{display:flex;justify-content:space-between;align-items:center;gap:1.6rem;margin-bottom:2.4rem}
+  .ptc-bq__top .ptc-filtres{padding:0}
+  .ptc-bq__nb{margin:0;color:#6E6780;font-size:1.4rem;white-space:nowrap}
+  .ptc-bq__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem}
+  .ptc-bq__item[hidden]{display:none}
+  .ptc-bq__card{background:#fff;border-radius:22px;overflow:hidden;height:100%;display:flex;flex-direction:column;box-shadow:0 4px 0 rgba(27,31,75,.06)}
+  .ptc-bq__img{position:relative;display:block;aspect-ratio:1}
+  .ptc-bq__img img{position:absolute;inset:9% 9% 7%;width:82%;height:84%;object-fit:contain;transition:transform .3s ease}
+  .ptc-bq__card:hover .ptc-bq__img img{transform:scale(1.04) rotate(-1deg)}
+  .ptc-bq__tag{position:absolute;top:1.4rem;left:1.4rem;z-index:1;background:#1B1F4B;color:#FFD166;font-weight:800;font-size:1.25rem;border-radius:999px;padding:.4rem 1.3rem}
+  .ptc-bq__body{padding:1.8rem 2rem 2rem;display:flex;flex-direction:column;flex:1}
+  .ptc-bq__t{font-weight:800;font-size:2rem;color:#1B1F4B;text-decoration:none}
+  .ptc-bq__l{margin:.3rem 0 0;color:#6E6780;font-size:1.35rem}
+  .ptc-bq__row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:1.4rem}
+  .ptc-bq__p{font-weight:800;font-size:2rem;color:#1B1F4B;white-space:nowrap}
+  .ptc-bq__add{font:inherit;font-weight:700;font-size:1.4rem;background:#1B1F4B;color:#fff;border:0;border-radius:999px;padding:1rem 2.6rem;cursor:pointer;text-decoration:none}
+  .ptc-bq__add:disabled{opacity:.6}
+  .ptc-bq__add--off{background:#E8DDCF;color:#1B1F4B}
+  .ptc-bq__add-m{display:none}
+  .ptc-bq__aide{display:flex;align-items:center;justify-content:space-between;gap:2rem;background:#FFB4C2;border-radius:28px;padding:3.2rem 4rem;margin-top:5rem}
+  .ptc-bq__aide p{margin:0;color:#1B1F4B}
+  .ptc-bq__aide-h{font-weight:800;font-size:2.4rem}
+  .ptc-bq__aide .button::after{display:none}
+  .ptc-sheet{position:fixed;inset:0;z-index:200}
+  .ptc-sheet[hidden]{display:none}
+  .ptc-sheet__fond{position:absolute;inset:0;background:rgba(27,31,75,.45)}
+  .ptc-sheet__box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(46rem,92vw);background:#fff;border-radius:24px;padding:2.4rem;animation:ptcIn .25s ease}
+  .ptc-sheet__x{position:absolute;right:1.4rem;top:1rem;background:none;border:0;font-size:3rem;line-height:1;color:#1B1F4B;cursor:pointer}
+  .ptc-sheet__t{font-weight:800;font-size:2rem;color:#1B1F4B;margin:0 3rem 1.6rem 0}
+  .ptc-sheet__lab{font-weight:700;color:#1B1F4B;margin:1.2rem 0 .6rem;font-size:1.4rem}
+  .ptc-sheet__chips{display:flex;flex-wrap:wrap;gap:.8rem}
+  .ptc-sheet__chip{display:inline-flex;align-items:center;gap:.6rem;font:inherit;font-weight:700;font-size:1.35rem;color:#1B1F4B;background:#fff;border:1.4px solid #E8DDCF;border-radius:999px;padding:.7rem 1.4rem;cursor:pointer}
+  .ptc-sheet__chip i{width:1.8rem;height:1.8rem;border-radius:50%;border:1px solid #E8DDCF}
+  .ptc-sheet__chip.is-on{border:2px solid #1B1F4B}
+  .ptc-sheet__ok{width:100%;margin-top:2rem}
+  .ptc-sheet__ok::after{display:none}
+  @keyframes ptcIn{from{opacity:0}to{opacity:1}}
+  @media (max-width:749px){
+    .ptc-bq{padding-top:2rem}
+    .ptc-bq__top{flex-direction:column;align-items:stretch;gap:.6rem}
+    .ptc-bq__nb{display:none}
+    .ptc-bq__grid{grid-template-columns:1fr 1fr;gap:1.2rem}
+    .ptc-bq__tag{top:.8rem;left:.8rem;font-size:1.05rem;padding:.3rem 1rem}
+    .ptc-bq__body{padding:1.2rem 1.2rem 1.4rem}
+    .ptc-bq__t{font-size:1.5rem}
+    .ptc-bq__l{font-size:1.15rem}
+    .ptc-bq__p{font-size:1.6rem}
+    .ptc-bq__add{width:3.6rem;height:3.6rem;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:2rem}
+    .ptc-bq__add-d{display:none}.ptc-bq__add-m{display:inline}
+    .ptc-bq__add--off{width:auto;padding:0 1rem;font-size:1.1rem}
+    .ptc-bq__aide{flex-direction:column;text-align:center;padding:2.8rem 2rem}
+    .ptc-bq__aide-h{font-size:2rem}
+    .ptc-sheet__box{top:auto;bottom:0;left:0;transform:none;width:100%;border-radius:24px 24px 0 0;padding-bottom:3rem}
+  }
+  @media (prefers-reduced-motion:reduce){.ptc-bq__img img{transition:none}}
+</style>
+<script>
+(function(){
+  var grid = document.querySelector('[data-bq-grid]'); if (!grid) return;
+  var items = [].slice.call(grid.querySelectorAll('.ptc-bq__item'));
+  var f = document.querySelector('[data-bq-filtres]');
+  f.addEventListener('click', function(e){
+    var b = e.target.closest('.ptc-filtre'); if (!b) return;
+    f.querySelectorAll('.ptc-filtre').forEach(function(x){ x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
+    items.forEach(function(li){ li.hidden = b.dataset.f !== 'all' && li.dataset.cat !== b.dataset.f; });
+  });
+  var COUL = {'Transparent':'#E8E0D5','Caramel':'#C68B59','Cacao':'#8D5524','Ébène':'#4A2C1D','NUIT':'#1B1F4B'};
+  var sheet = document.querySelector('[data-bq-sheet]'), opts = sheet.querySelector('[data-bq-opts]'), ok = sheet.querySelector('[data-bq-ok]');
+  var cur = null, pick = [], lastBtn = null;
+  function add(id, btn){
+    btn.disabled = true;
+    return fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:id,quantity:1}]})})
+      .then(function(){ if (window.ptcRefreshCart) return window.ptcRefreshCart(true); })
+      .finally(function(){ btn.disabled = false; });
+  }
+  function match(){ return cur.variants.filter(function(v){ return v.o.every(function(x,i){ return x === pick[i]; }); })[0]; }
+  function sync(){
+    var v = match();
+    ok.disabled = !v || !v.ok;
+    ok.textContent = !v ? 'Choisis tes options' : (v.ok ? 'Ajouter au panier' : 'Épuisé');
+  }
+  function close(){ sheet.hidden = true; document.body.style.overflow = ''; if (lastBtn) lastBtn.focus(); }
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-bq-add]'); if (!btn) return;
+    cur = JSON.parse(btn.closest('.ptc-bq__card').querySelector('[data-bq-product]').textContent);
+    lastBtn = btn;
+    if (cur.variants.length === 1) { add(cur.variants[0].id, btn); return; }
+    var first = cur.variants.filter(function(v){ return v.ok; })[0] || cur.variants[0];
+    pick = first.o.slice();
+    sheet.querySelector('[data-bq-t]').textContent = cur.title;
+    opts.innerHTML = '';
+    cur.options.forEach(function(name, i){
+      var vals = [];
+      cur.variants.forEach(function(v){ if (vals.indexOf(v.o[i]) < 0) vals.push(v.o[i]); });
+      var lab = document.createElement('p'); lab.className = 'ptc-sheet__lab'; lab.textContent = name; opts.appendChild(lab);
+      var row = document.createElement('div'); row.className = 'ptc-sheet__chips'; row.setAttribute('role','radiogroup'); row.setAttribute('aria-label', name);
+      vals.forEach(function(val){
+        var c = document.createElement('button'); c.type = 'button'; c.className = 'ptc-sheet__chip' + (pick[i] === val ? ' is-on' : '');
+        c.setAttribute('role','radio'); c.setAttribute('aria-checked', pick[i] === val);
+        var key = Object.keys(COUL).filter(function(k){ return val.indexOf(k) > -1; })[0];
+        if (key) { var dot = document.createElement('i'); dot.style.background = COUL[key]; c.appendChild(dot); }
+        c.appendChild(document.createTextNode(val));
+        c.addEventListener('click', function(){ pick[i] = val; row.querySelectorAll('.ptc-sheet__chip').forEach(function(x){ x.classList.toggle('is-on', x === c); x.setAttribute('aria-checked', x === c); }); sync(); });
+        row.appendChild(c);
+      });
+      opts.appendChild(row);
+    });
+    sync();
+    sheet.hidden = false; document.body.style.overflow = 'hidden';
+    sheet.querySelector('.ptc-sheet__x').focus();
+  });
+  sheet.addEventListener('click', function(e){ if (e.target.closest('[data-bq-close]')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sheet.hidden) close(); });
+  ok.addEventListener('click', function(){ var v = match(); if (!v || !v.ok) return; add(v.id, ok).then(close); });
+})();
+</script>
+{% schema %}
+{ "name": "Patouché : boutique", "settings": [], "presets": [{ "name": "Patouché : boutique" }] }
+{% endschema %}
