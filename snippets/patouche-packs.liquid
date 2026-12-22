@@ -8,15 +8,15 @@
   assign k3 = all_products['kit-3-mois']
   assign k6 = all_products['kit-6-mois']
 -%}
-<div class="ptc-packs" role="list" aria-label="Choisis ton format">
-  <p class="ptc-packs__label">Ton format</p>
+<div class="ptc-packs" role="list" aria-label="Choisis ta formule">
+  <p class="ptc-packs__label">Ta formule</p>
   {%- for p in (1..4) -%}
     {%- liquid
       case forloop.index
         when 1
           assign item = single
-          assign name = '1 pochette'
-          assign sub = '18 patchs'
+          assign name = 'À l’unité'
+          assign sub = '1 pochette • 18 patchs'
           assign tag = ''
         when 2
           assign item = duo

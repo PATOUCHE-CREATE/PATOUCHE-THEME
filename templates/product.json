@@ -78,8 +78,8 @@
       "block_order": [
         "title",
         "price",
-        "variant_picker",
         "packs",
+        "variant_picker",
         "livraison",
         "buy_buttons",
         "tailles",

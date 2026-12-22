@@ -11,7 +11,9 @@
     var bar = document.querySelector('[data-ptc-sticky]');
     var main = document.querySelector('.product-form__submit');
     if (!bar || !main || !('IntersectionObserver' in window)) return;
+    document.body.appendChild(bar);
     new IntersectionObserver(function(e){ bar.hidden = e[0].isIntersecting || e[0].boundingClientRect.top > 0; }).observe(main);
+    new MutationObserver(function(){ document.body.classList.toggle('ptc-has-sticky', !bar.hidden); }).observe(bar,{attributes:true,attributeFilter:['hidden']});
     bar.querySelector('button').addEventListener('click', function(){ main.click(); });
     document.addEventListener('change', function(){
       setTimeout(function(){
