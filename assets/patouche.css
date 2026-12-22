@@ -405,3 +405,5 @@ section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
   .ptc-valeur img{padding:1.5rem}
 }
 .ptc-hp__row img{width:5.4rem}
+/* Pochettes du haut : plus bas, ne touchent plus « Le plus choisi » même en flottant */
+.ptc-hh__vis img{top:11%;width:82%}
