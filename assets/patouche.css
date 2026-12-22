@@ -139,3 +139,7 @@
 .ptc-kitbox__title { font-weight: 800; font-size: 1.5rem; }
 .ptc-kitbox__items { font-size: 1.4rem; margin-top: .4rem !important; }
 .ptc-kitbox__save { font-size: 1.3rem; font-weight: 700; color: #D9577A; margin-top: .6rem !important; }
+.ptc-upgrade { position: relative; display: flex; align-items: center; gap: 1rem; margin: -.4rem 0 1.6rem; padding: 1.6rem 1.6rem 1.4rem; border: 1.5px dashed #D9577A; border-radius: 1.6rem; background: #fff; color: #1B1F4B; text-decoration: none; font-size: 1.35rem; line-height: 1.45; }
+.ptc-upgrade__tag { position: absolute; top: -1rem; left: 1.4rem; background: #FFD166; font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; padding: .3rem 1rem; border-radius: 2rem; }
+.ptc-upgrade__txt { flex: 1; }
+.ptc-upgrade__arrow { font-size: 2.4rem; font-weight: 700; color: #D9577A; }
