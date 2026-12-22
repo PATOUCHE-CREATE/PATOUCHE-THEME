@@ -440,3 +440,9 @@ section:has(.ptc-motsdoux) .ptc-restock{color:#1B1F4B}
 .product-form__input:has(input[value$="Cacao"]) .form__label{font-size:1.7rem;position:relative;z-index:3}
 .ptc-react__bulle{max-width:14.5rem;font-size:1.25rem!important;padding:1rem 1.2rem!important}
 .product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]) + label::before{position:static!important;inset:auto!important;z-index:auto!important;border:0!important}
+.product-form__input:has(input[value$="Cacao"]){display:flex;flex-wrap:wrap;column-gap:0;padding-right:7.4rem}
+.product-form__input:has(input[value$="Cacao"]) .form__label{flex:0 0 100%}
+.product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]) + label{width:6.6rem;min-width:0!important;margin:0 0 .6rem!important;font-size:1.15rem!important;letter-spacing:0!important;white-space:nowrap}
+@media (min-width:750px){.product-form__input input:is([value$="Transparent"],[value$="Caramel"],[value$="Cacao"],[value$="Ébène"]) + label{width:8rem;font-size:1.3rem!important}}
+.ptc-react__in,.ptc-react__in img{width:6.8rem}
+.ptc-react__in{bottom:.6rem}
