@@ -20,11 +20,14 @@
         <p class="ptc-pn__mh">Les mots doux</p>
         <p class="ptc-pn__ms">Touche un mot pour le traduire</p>
         <div class="ptc-pn__list">
-          {%- assign mots = "PA TOUCHÉ !|Ne touche pas !|Ta main reste loin, ta peau te dit merci.§DOUDOU|Chéri(e)|Pour ton bouton le plus aimé.§LAGÉ'Y|Laisse-le tranquille|Il respire sous son patch.§TJENBÉ RÈD|Tiens bon|Tu es plus forte que ce bouton.§BÈL FANM|Belle femme|Même avec un bouton.§I KÉ PASÉ|Ça va passer|Un mauvais jour, pas une mauvaise peau.§LAPO'W BÈL|Ta peau est belle|Telle qu'elle est.§PA PÉTÉ'Y !|Ne l'éclate pas !|Même si ça te démange." | split: '§' -%}
-          {%- for m in mots -%}
-            {%- assign x = m | split: '|' -%}
-            <button type="button" class="ptc-pn__mot{% if x[0] == 'DOUDOU' %} is-on{% endif %}" data-fr="{{ x[1] | escape }}" data-phrase="{{ x[2] | escape }}" aria-pressed="{% if x[0] == 'DOUDOU' %}true{% else %}false{% endif %}">{{ x[0] }}</button>
-          {%- endfor -%}
+          <button type="button" class="ptc-pn__mot" data-fr="Ne touche pas !" data-phrase="Ta main reste loin, ta peau te dit merci." aria-pressed="false">PA TOUCHÉ !</button>
+          <button type="button" class="ptc-pn__mot is-on" data-fr="Chéri(e)" data-phrase="Pour ton bouton le plus aimé." aria-pressed="true">DOUDOU</button>
+          <button type="button" class="ptc-pn__mot" data-fr="Laisse-le tranquille" data-phrase="Il respire sous son patch." aria-pressed="false">LAGÉ'Y</button>
+          <button type="button" class="ptc-pn__mot" data-fr="Tiens bon" data-phrase="Tu es plus forte que ce bouton." aria-pressed="false">TJENBÉ RÈD</button>
+          <button type="button" class="ptc-pn__mot" data-fr="Belle femme" data-phrase="Même avec un bouton." aria-pressed="false">BÈL FANM</button>
+          <button type="button" class="ptc-pn__mot" data-fr="Ça va passer" data-phrase="Un mauvais jour, pas une mauvaise peau." aria-pressed="false">I KÉ PASÉ</button>
+          <button type="button" class="ptc-pn__mot" data-fr="Ta peau est belle" data-phrase="Telle qu'elle est." aria-pressed="false">LAPO'W BÈL</button>
+          <button type="button" class="ptc-pn__mot" data-fr="Ne l'éclate pas !" data-phrase="Même si ça te démange." aria-pressed="false">PA PÉTÉ'Y !</button>
         </div>
         <div class="ptc-pn__bulle" aria-live="polite">
           <p><span data-mot>DOUDOU</span> = <span data-fr>chéri(e)</span><br><span data-phrase>Pour ton bouton le plus aimé.</span></p>
@@ -89,9 +92,9 @@
   box.addEventListener('click', function(e){
     var b = e.target.closest('.ptc-pn__mot'); if (!b) return;
     box.querySelectorAll('.ptc-pn__mot').forEach(function(x){ x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
-    box.querySelector('[data-mot]').textContent = b.textContent.trim();
-    box.querySelector('[data-fr]').textContent = b.dataset.fr.toLowerCase();
-    box.querySelector('[data-phrase]').textContent = b.dataset.phrase;
+    box.querySelector('.ptc-pn__bulle [data-mot]').textContent = b.textContent.trim();
+    box.querySelector('.ptc-pn__bulle [data-fr]').textContent = b.dataset.fr.toLowerCase();
+    box.querySelector('.ptc-pn__bulle [data-phrase]').textContent = b.dataset.phrase;
     var bu = box.querySelector('.ptc-pn__bulle'); bu.classList.remove('is-pop'); void bu.offsetWidth; bu.classList.add('is-pop');
   });
   var add = document.querySelector('[data-pn-add]');
