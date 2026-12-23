@@ -64,7 +64,42 @@
           "type": "q",
           "settings": {
             "q": "Les patchs conviennent-ils aux peaux sensibles ?",
-            "r": "<p>Fais d'abord un essai sur une petite zone. Si ta peau rougit ou gratte, retire-le. La composition complète arrive très bientôt.</p>"
+            "r": "<p>Garde ton premier patch 2 ou 3 heures seulement, sur une petite zone, et regarde comment ta peau réagit. Si ça rougit ou si ça gratte, retire-le et n'en remets pas. La liste complète des ingrédients est sur la pochette : montre-la à ton dermato si tu es suivie.</p>"
+          }
+        },
+        "q7": {
+          "type": "q",
+          "settings": {
+            "q": "Il est fabriqué où ?",
+            "r": "<p>Les patchs sont fabriqués en Chine, dans une usine spécialisée dans l'hydrocolloïde, certifiée pour les bonnes pratiques de fabrication cosmétique. Les teintes, les mots en créole, la marque et l'expédition, c'est nous, depuis la France.</p>"
+          }
+        },
+        "q8": {
+          "type": "q",
+          "settings": {
+            "q": "Il y a quoi dedans ?",
+            "r": "<p>Un film hydrocolloïde qui absorbe ce qui sort du bouton et le garde à l'abri, avec des petites touches de soin : acide salicylique (0,2 %), huile d'arbre à thé et madécassoside. Sans latex.</p><p>On n'écrit pas « clean » ni « naturel » : un patch hydrocolloïde, c'est de la technologie, pas une recette. La liste complète est sur la pochette, tu peux tout lire.</p>"
+          }
+        },
+        "q9": {
+          "type": "q",
+          "settings": {
+            "q": "Est-ce que ça soigne l'acné ?",
+            "r": "<p>Non, et on ne le dira jamais. Le patch protège ton bouton, absorbe ce qui en sort, et t'empêche d'y toucher, ce qui aide souvent à éviter la marque qui reste. Pour traiter une acné, va voir un dermatologue.</p>"
+          }
+        },
+        "q10": {
+          "type": "q",
+          "settings": {
+            "q": "Ça marche sur un bouton fermé ?",
+            "r": "<p>Pas vraiment, et on préfère te le dire. Le patch travaille sur les boutons qui ont une tête ou qui suintent. Sur un bouton sous la peau, il le cachera mais ne le fera pas partir.</p>"
+          }
+        },
+        "q11": {
+          "type": "q",
+          "settings": {
+            "q": "Et si ma peau réagit ?",
+            "r": "<p>Retire le patch tout de suite et n'en remets pas. Écris-nous : on te rembourse, sans condition et sans discuter. Si une marque reste, montre-la à un dermatologue.</p>"
           }
         }
       },
@@ -75,7 +110,12 @@
         "q3",
         "q4",
         "q5",
-        "q6"
+        "q6",
+        "q7",
+        "q8",
+        "q9",
+        "q10",
+        "q11"
       ],
       "settings": {}
     }
