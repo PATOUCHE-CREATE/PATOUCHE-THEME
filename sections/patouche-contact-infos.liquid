@@ -1,5 +1,5 @@
 {%- comment -%} Patouché : encadré navy sous le formulaire de contact (e-mail, réseaux, délai de réponse). {%- endcomment -%}
-<div class="ptc-ci-wrap page-width">
+<div class="ptc-ci-wrap page-width page-width--narrow">
   <div class="ptc-ci">
     {%- for block in section.blocks -%}
       <div class="ptc-ci__l" {{ block.shopify_attributes }}>
@@ -14,12 +14,13 @@
   </div>
 </div>
 <style>
-  .ptc-ci-wrap{max-width:64rem;padding:0 2rem 5rem}
+  .ptc-ci-wrap{padding-bottom:5rem}
   .ptc-ci{background:#1B1F4B;border-radius:22px;padding:2.8rem 2.6rem;display:grid;gap:2.2rem}
   .ptc-ci__t{margin:0 0 .4rem;color:#FFD166;font-weight:800;font-size:1.3rem}
-  .ptc-ci__v{display:block;margin:0;color:#FFF6E8;font-size:1.6rem;text-decoration:none;word-break:break-word}
+  .ptc-ci__v{display:block;margin:0;color:#FFF6E8;font-size:1.6rem;text-decoration:none;white-space:nowrap}
   a.ptc-ci__v:hover{text-decoration:underline;text-underline-offset:.3rem}
-  @media (min-width:750px){.ptc-ci{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:750px){.ptc-ci{grid-template-columns:auto auto 1fr;column-gap:4.8rem;padding:2.8rem 3.2rem}.ptc-ci__l:last-child .ptc-ci__v{white-space:normal}}
+  @media (max-width:749px){.ptc-ci__v{white-space:normal;overflow-wrap:anywhere}}
 </style>
 {% schema %}
 {
