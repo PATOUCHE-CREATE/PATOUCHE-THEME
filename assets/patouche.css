@@ -497,5 +497,5 @@ variant-selects .product-form__input:has(input[value$="Cacao"]):last-of-type{pad
 .ptc-hn__vis span{background:#2E3368}
 .ptc-hn__vis img{width:19rem;margin-top:1.2rem}
 @media (max-width:749px){.ptc-hn__vis img{width:15rem;margin-top:1rem}}
-/* Accueil : rond Framboise douce derrière les pochettes */
-.ptc-hh__rond{background:#E8799A!important;opacity:1!important}
+/* Accueil : rond Rose Patouché derrière les pochettes */
+.ptc-hh__rond{background:#FFB4C2!important;opacity:1!important}
