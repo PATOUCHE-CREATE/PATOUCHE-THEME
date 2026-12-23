@@ -11,15 +11,51 @@
   "sections": {
     "legal": {
       "type": "patouche-legal",
-      "settings": { "titre": "Mentions légales", "bientot": "Ce texte arrive très bientôt." },
-      "blocks": {
-        "b1": { "type": "bloc", "settings": { "titre": "Éditeur du site", "texte": "<p>Patouché – [forme juridique, ex. micro-entreprise]<br>[Nom et prénom] • SIRET : [numéro]<br>[Adresse] • contact@patouche.fr</p>" } },
-        "b2": { "type": "bloc", "settings": { "titre": "Hébergeur", "texte": "<p>Shopify International Limited<br>Victoria Buildings, 1-2 Haddington Road, Dublin 4, Irlande</p>" } },
-        "b3": { "type": "bloc", "settings": { "titre": "Propriété intellectuelle", "texte": "<p>La marque Patouché, le logo et Ti Bouton sont protégés.<br>Toute reproduction sans autorisation est interdite.</p>" } },
-        "b4": { "type": "bloc", "settings": { "titre": "Données personnelles", "texte": "<p>Tes données servent uniquement à traiter tes commandes.<br>Tu peux demander à les consulter ou les supprimer à contact@patouche.fr.</p>" } }
+      "settings": {
+        "titre": "Mentions légales",
+        "bientot": "Ce texte arrive très bientôt.",
+        "cgv_html": "<p><em>Dernière mise à jour : 22 décembre 2026</em></p><h2>1. Qui vend</h2><p>Le site est édité par Patouché, [forme juridique], [Nom et prénom], SIRET [numéro], [adresse]. Contact : contact@patouche.fr.</p><h2>2. À quoi servent ces conditions</h2><p>Elles s'appliquent à toute commande passée sur le site. En validant ta commande, tu les acceptes.</p><h2>3. Les produits</h2><p>Patouché vend des patchs à bouton (hydrocolloïdes) : la gamme JOUR en 4 teintes et la gamme NUIT « Mots doux ». Les patchs protègent le bouton et t'aident à ne pas y toucher. Ce ne sont pas des médicaments et ils ne soignent pas l'acné. En cas de doute sur ta peau, demande conseil à un professionnel de santé.</p><h2>4. Les prix</h2><p>Les prix sont en euros, toutes taxes comprises [ou : TVA non applicable, article 293 B du CGI]. Les frais de livraison sont indiqués avant le paiement. La livraison est offerte dès 30 € d'achat.</p><h2>5. La commande et le paiement</h2><p>Tu choisis tes produits, tu vérifies ton panier, puis tu paies en ligne. La commande est confirmée par e-mail. Le paiement est sécurisé par Shopify : nous n'avons jamais accès à tes données bancaires.</p><h2>6. La précommande</h2><p>Avant le lancement, les commandes sont des précommandes : la date d'expédition est indiquée sur la fiche produit et dans ton e-mail de confirmation.</p><h2>7. La livraison</h2><p>Les colis partent de France par La Poste, à l'adresse que tu indiques. Le délai annoncé est indicatif. Si ton colis arrive abîmé, écris-nous sous 48 h avec une photo.</p><h2>8. Ton droit de rétractation</h2><p>Tu as 14 jours après réception pour changer d'avis, sans te justifier. Pour des raisons d'hygiène, ce droit ne s'applique pas aux pochettes ouvertes (article L221-28 du Code de la consommation). Tout est expliqué dans l'onglet Retours.</p><h2>9. Les garanties</h2><p>Tu bénéficies de la garantie légale de conformité (2 ans) et de la garantie contre les vices cachés. Si un produit est défectueux ou ne correspond pas à ta commande, on le remplace ou on te rembourse.</p><h2>10. Tes données</h2><p>Tes données servent uniquement à traiter tes commandes. Tout est détaillé dans l'onglet Confidentialité.</p><h2>11. Un souci ?</h2><p>Écris-nous à contact@patouche.fr, on te répond sous 48 h. Si on ne trouve pas de solution ensemble, tu peux saisir gratuitement le médiateur de la consommation : [nom et site du médiateur]. Ces conditions sont soumises au droit français.</p>\n",
+        "retours_html": "<p><em>Dernière mise à jour : 22 décembre 2026</em></p><h2>Tu changes d'avis ?</h2><p>Tu as 14 jours après la réception de ton colis pour nous retourner une pochette, sans avoir à te justifier.</p><h2>Ce qu'on peut reprendre</h2><p>Pour des raisons d'hygiène, on ne reprend que les pochettes <strong>non ouvertes</strong>, dans leur emballage d'origine. Une pochette ouverte ou un patch utilisé ne peut pas être repris (article L221-28 du Code de la consommation).</p><h2>Comment faire</h2><p>1. Écris-nous à contact@patouche.fr avec ton numéro de commande.<br>2. On te répond sous 48 h avec l'adresse de retour.<br>3. Tu renvoies la pochette bien protégée. Les frais de retour sont à ta charge.</p><h2>Ton remboursement</h2><p>Dès réception et vérification, on te rembourse sous 14 jours maximum, avec le même moyen de paiement. Les frais de livraison de départ sont remboursés sur la base de la livraison standard.</p><h2>Un problème avec ta commande ?</h2><p>Produit abîmé, erreur de teinte ou pochette manquante : écris-nous sous 48 h avec une photo. On t'envoie le bon produit à nos frais, ou on te rembourse, comme tu préfères.</p><h2>Les garanties légales</h2><p>Tu bénéficies toujours de la garantie légale de conformité (2 ans) et de la garantie contre les vices cachés.</p>\n"
       },
-      "block_order": ["b1", "b2", "b3", "b4"]
+      "blocks": {
+        "b1": {
+          "type": "bloc",
+          "settings": {
+            "titre": "Éditeur du site",
+            "texte": "<p>Patouché – [forme juridique, ex. micro-entreprise]<br>[Nom et prénom] • SIRET : [numéro]<br>[Adresse] • contact@patouche.fr</p>"
+          }
+        },
+        "b2": {
+          "type": "bloc",
+          "settings": {
+            "titre": "Hébergeur",
+            "texte": "<p>Shopify International Limited<br>Victoria Buildings, 1-2 Haddington Road, Dublin 4, Irlande</p>"
+          }
+        },
+        "b3": {
+          "type": "bloc",
+          "settings": {
+            "titre": "Propriété intellectuelle",
+            "texte": "<p>La marque Patouché, le logo et Ti Bouton sont protégés.<br>Toute reproduction sans autorisation est interdite.</p>"
+          }
+        },
+        "b4": {
+          "type": "bloc",
+          "settings": {
+            "titre": "Données personnelles",
+            "texte": "<p>Tes données servent uniquement à traiter tes commandes.<br>Tu peux demander à les consulter ou les supprimer à contact@patouche.fr.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
     }
   },
-  "order": ["legal"]
+  "order": [
+    "legal"
+  ]
 }

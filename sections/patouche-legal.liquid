@@ -28,15 +28,20 @@
       case p
         when 'cgv'
           assign pol = shop.terms_of_service
+          assign alt = section.settings.cgv_html
         when 'retours'
           assign pol = shop.refund_policy
+          assign alt = section.settings.retours_html
         else
           assign pol = shop.privacy_policy
+          assign alt = ''
       endcase
     -%}
     <div class="ptc-lg__p" role="tabpanel" data-panel="{{ p }}" hidden>
       {%- if pol.body != blank -%}
         <div class="rte ptc-lg__pol">{{ pol.body }}</div>
+      {%- elsif alt != blank -%}
+        <div class="rte ptc-lg__pol">{{ alt }}</div>
       {%- else -%}
         <p>{{ section.settings.bientot }}</p>
         {%- if request.design_mode -%}<p class="ptc-lg__note">[ Ce texte se génère dans Shopify : Paramètres → Politiques ]</p>{%- endif -%}
@@ -93,7 +98,9 @@
   "name": "Patouché : légal",
   "settings": [
     { "type": "text", "id": "titre", "label": "Titre", "default": "Mentions légales" },
-    { "type": "text", "id": "bientot", "label": "Texte si une politique est vide", "default": "Ce texte arrive très bientôt." }
+    { "type": "text", "id": "bientot", "label": "Texte si une politique est vide", "default": "Ce texte arrive très bientôt." },
+    { "type": "html", "id": "cgv_html", "label": "CGV (si la politique Shopify est vide)" },
+    { "type": "html", "id": "retours_html", "label": "Retours (si la politique Shopify est vide)" }
   ],
   "blocks": [
     { "type": "bloc", "name": "Bloc de texte", "settings": [
