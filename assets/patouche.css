@@ -499,3 +499,5 @@ variant-selects .product-form__input:has(input[value$="Cacao"]):last-of-type{pad
 @media (max-width:749px){.ptc-hn__vis img{width:15rem;margin-top:1rem}}
 /* Accueil : rond Rose Patouché derrière les pochettes */
 .ptc-hh__rond{background:#FFB4C2!important;opacity:1!important}
+/* Accueil : pochettes un peu plus haut, mieux centrées dans le rond */
+.ptc-hh__vis img{top:7%}
