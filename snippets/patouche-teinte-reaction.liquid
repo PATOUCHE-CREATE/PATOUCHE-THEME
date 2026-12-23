@@ -3,7 +3,8 @@
   data-img-transparent="{{ 'ti-bouton-cute.png' | asset_url }}"
   data-img-caramel="{{ 'ti-bouton-queen.png' | asset_url }}"
   data-img-cacao="{{ 'ti-bouton-love.png' | asset_url }}"
-  data-img-ebene="{{ 'ti-bouton-chill.png' | asset_url }}">
+  data-img-ebene="{{ 'ti-bouton-chill.png' | asset_url }}"
+  data-img-nuit="{{ 'ti-bouton-sleep.png' | asset_url }}">
   <div class="ptc-react__in">
     <p class="ptc-react__bulle" data-txt aria-live="polite">Touche une teinte !</p>
     <img data-img src="{{ 'ti-bouton-cute.png' | asset_url }}" alt="" width="160" height="160">
@@ -18,10 +19,11 @@
     'Transparent':['transparent','Transparent ? Discret comme tout !'],
     'Caramel':['caramel','Caramel ? Doux comme toi !'],
     'Cacao':['cacao','Cacao ? Bèl ! Elle va disparaître.'],
-    'Ébène':['ebene','Ébène ? Elle va se fondre sur ta peau.']
+    'Ébène':['ebene','Ébène ? Elle va se fondre sur ta peau.'],
+    'Mots doux':['nuit','La NUIT ? Un mot doux pour bien dormir.']
   };
   function nameOf(v){ for (var k in T) if (v && v.indexOf(k) > -1) return k; }
-  [].forEach.call(['transparent','caramel','cacao','ebene'], function(k){ var i = new Image(); i.src = box.dataset['img' + k.charAt(0).toUpperCase() + k.slice(1)]; });
+  [].forEach.call(['transparent','caramel','cacao','ebene','nuit'], function(k){ var i = new Image(); i.src = box.dataset['img' + k.charAt(0).toUpperCase() + k.slice(1)]; });
   function say(v, pop){
     var k = nameOf(v); if (!k) return;
     var key = T[k][0];
