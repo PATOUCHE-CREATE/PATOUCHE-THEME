@@ -35,7 +35,8 @@
       </div>
 
       {%- if v.available -%}
-        <button type="button" class="ptc-pn__add product-form__submit" data-pn-add="{{ v.id }}">Ajouter au panier</button>
+        {%- render 'patouche-abonnement', product: product, section_id: section.id -%}
+        <button type="button" class="ptc-pn__add product-form__submit" data-pn-add="{{ v.id }}"{% if settings.patouche_precommande %} data-pre="Expédition à partir du {{ settings.patouche_date_expedition }}"{% endif %}>{% if settings.patouche_precommande %}Précommander{% else %}Ajouter au panier{% endif %}</button>
       {%- else -%}
         {% render 'patouche-restock', product: product %}
       {%- endif -%}
@@ -100,7 +101,7 @@
   var add = document.querySelector('[data-pn-add]');
   if (add) add.addEventListener('click', function(){
     add.disabled = true;
-    fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:+add.dataset.pnAdd,quantity:1}]})})
+    fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[(function(){var it={id:+add.dataset.pnAdd,quantity:1};var sp=document.querySelector("[data-ptc-plan]");if(sp&&!sp.disabled&&sp.value)it.selling_plan=+sp.value;if(add.dataset.pre)it.properties={"Précommande":add.dataset.pre};return it})()]})})
       .then(function(){ if (window.ptcRefreshCart) return window.ptcRefreshCart(true); })
       .finally(function(){ add.disabled = false; });
   });

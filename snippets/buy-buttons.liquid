@@ -58,6 +58,8 @@
           {% endif %}
           class="product-variant-id"
         >
+        {%- if settings.patouche_precommande -%}<input type="hidden" name="properties[Précommande]" value="Expédition à partir du {{ settings.patouche_date_expedition }}">{%- endif -%}
+        {%- render 'patouche-abonnement', product: product, section_id: section_id -%}
 
         {%- if gift_card_recipient_feature_active -%}
           {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
@@ -91,7 +93,7 @@
               {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
               {%- else -%}
-                {{ 'products.product.add_to_cart' | t }}
+                {% if settings.patouche_precommande %}Précommander{% else %}{{ 'products.product.add_to_cart' | t }}{% endif %}
               {%- endif -%}
             </span>
             {%- render 'loading-spinner' -%}

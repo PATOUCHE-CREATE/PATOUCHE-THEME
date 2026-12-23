@@ -17,11 +17,18 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Livraison offerte dès 30 €",
+            "text": "Précommandes ouvertes • Expédition dès le 8 mars",
             "link": ""
           }
         },
         "announcement-bar-1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Livraison offerte dès 30 €",
+            "link": ""
+          }
+        },
+        "announcement-bar-2": {
           "type": "announcement",
           "settings": {
             "text": "Des patchs à la couleur de ta peau • Pa touché !",
@@ -31,7 +38,8 @@
       },
       "block_order": [
         "announcement-bar-0",
-        "announcement-bar-1"
+        "announcement-bar-1",
+        "announcement-bar-2"
       ],
       "settings": {
         "auto_rotate": true,

@@ -1490,7 +1490,7 @@
         "id": "patouche_prelaunch_text",
         "label": "Message avant le lancement",
         "info": "Tant que ce texte est rempli, il remplace la date de livraison. Vide-le au lancement.",
-        "default": "Précommande : expédition à partir du 8 mars."
+        "default": "Précommande : expédition à partir du 8 mars 2027. Tu es débitée à la commande."
       },
       {
         "type": "number",
@@ -1509,6 +1509,30 @@
         "id": "patouche_cutoff",
         "label": "Heure limite d'expédition le jour même (heure de la cliente)",
         "default": 13
+      },
+      {
+        "type": "header",
+        "content": "Précommande et abonnement"
+      },
+      {
+        "type": "checkbox",
+        "id": "patouche_precommande",
+        "label": "Mode précommande",
+        "info": "Bouton « Précommander » et mention sur la commande. Décoche-le le jour du lancement.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "patouche_date_expedition",
+        "label": "Date d'expédition des précommandes",
+        "default": "8 mars 2027"
+      },
+      {
+        "type": "checkbox",
+        "id": "patouche_abo_precommande",
+        "label": "Proposer l'abonnement pendant la précommande",
+        "info": "Laisse décoché : sinon le 2e prélèvement peut tomber avant la 1re livraison.",
+        "default": false
       }
     ]
   }

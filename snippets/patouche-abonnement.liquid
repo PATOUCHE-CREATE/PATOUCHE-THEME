@@ -1,0 +1,56 @@
+{%- comment -%}
+  Patouché : choix « Une fois » / « Abonnement ».
+  Les formules viennent de l'appli Shopify Subscriptions (achats > plans d'abonnement).
+{%- endcomment -%}
+{%- if product.selling_plan_groups.size > 0 -%}
+  {%- assign ptc_best = 0 -%}
+  {%- for group in product.selling_plan_groups -%}
+    {%- for plan in group.selling_plans -%}
+      {%- assign adj = plan.price_adjustments.first -%}
+      {%- if adj.value_type == 'percentage' and adj.value > ptc_best -%}{%- assign ptc_best = adj.value -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- if settings.patouche_precommande and settings.patouche_abo_precommande == false -%}
+    <p class="ptc-abo-teaser">
+      <span class="ptc-abo-teaser__ico" aria-hidden="true">↻</span>
+      <span>Dès le {{ settings.patouche_date_expedition }} : abonne-toi{% if ptc_best > 0 %} et économise {{ ptc_best }} %{% endif %} sur chaque recharge. Résiliable quand tu veux.</span>
+    </p>
+  {%- else -%}
+    <fieldset class="ptc-abo" data-ptc-abo>
+      <legend class="ptc-abo__titre">Comment tu veux le recevoir ?</legend>
+      <label class="ptc-abo__opt">
+        <input type="radio" name="ptc_mode_{{ section_id }}" value="" checked>
+        <span class="ptc-abo__txt"><strong>Une fois</strong><em>Tu commandes quand tu veux.</em></span>
+      </label>
+      {%- for group in product.selling_plan_groups -%}
+        {%- for plan in group.selling_plans -%}
+          {%- assign adj = plan.price_adjustments.first -%}
+          <label class="ptc-abo__opt">
+            <input type="radio" name="ptc_mode_{{ section_id }}" value="{{ plan.id }}">
+            <span class="ptc-abo__txt">
+              <strong>{{ plan.name | escape }}</strong>
+              <em>{% if adj.value_type == 'percentage' and adj.value > 0 %}−{{ adj.value }} % sur chaque envoi · {% endif %}résiliable quand tu veux</em>
+            </span>
+            {%- if adj.value_type == 'percentage' and adj.value > 0 -%}<span class="ptc-abo__badge">−{{ adj.value }} %</span>{%- endif -%}
+          </label>
+        {%- endfor -%}
+      {%- endfor -%}
+      <input type="hidden" name="selling_plan" value="" disabled data-ptc-plan>
+    </fieldset>
+    <script>
+      (function () {
+        var box = document.currentScript.previousElementSibling;
+        var plan = box.querySelector('[data-ptc-plan]');
+        box.addEventListener('change', function (e) {
+          if (!e.target.matches('input[type=radio]')) return;
+          plan.value = e.target.value;
+          plan.disabled = !e.target.value;
+          box.querySelectorAll('.ptc-abo__opt').forEach(function (o) {
+            o.classList.toggle('is-on', o.contains(e.target));
+          });
+        });
+        box.querySelector('.ptc-abo__opt').classList.add('is-on');
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}

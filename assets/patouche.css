@@ -501,3 +501,16 @@ variant-selects .product-form__input:has(input[value$="Cacao"]):last-of-type{pad
 .ptc-hh__rond{background:#FFB4C2!important;opacity:1!important}
 /* Accueil : pochettes un peu plus haut, mieux centrées dans le rond */
 .ptc-hh__vis img{top:7%}
+/* Patouché : abonnement + précommande */
+.ptc-abo{border:0;margin:0 0 1.4rem;padding:0;display:grid;gap:.8rem}
+.ptc-abo__titre{font-weight:700;font-size:1.5rem;margin-bottom:.8rem;padding:0;color:#1B1F4B}
+.ptc-abo__opt{position:relative;display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.4rem;border:2px solid #EBDDE0;border-radius:1.6rem;background:#fff;cursor:pointer;transition:border-color .2s,background .2s}
+.ptc-abo__opt.is-on{border-color:#1B1F4B;background:#FFF6E8}
+.ptc-abo__opt input{accent-color:#1B1F4B;width:1.8rem;height:1.8rem;margin:0;flex:none}
+.ptc-abo__txt{display:flex;flex-direction:column;line-height:1.35}
+.ptc-abo__txt strong{font-size:1.5rem;color:#1B1F4B}
+.ptc-abo__txt em{font-style:normal;font-size:1.25rem;opacity:.75}
+.ptc-abo__badge{margin-left:auto;background:#FFB4C2;color:#1B1F4B;font-weight:700;font-size:1.25rem;padding:.3rem .9rem;border-radius:99rem;white-space:nowrap}
+.ptc-abo-teaser{display:flex;gap:1rem;align-items:flex-start;background:#FFF6E8;border-radius:1.4rem;padding:1.1rem 1.4rem;margin:0 0 1.4rem;font-size:1.35rem;line-height:1.45;color:#1B1F4B}
+.ptc-abo-teaser__ico{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:#FFB4C2;display:grid;place-items:center;font-weight:700}
+.ptc-precommande{margin:.9rem 0 0;font-size:1.3rem;line-height:1.45;text-align:center;color:#1B1F4B;opacity:.85}
