@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -20,7 +29,7 @@
           "type": "q",
           "settings": {
             "q": "Combien de temps je garde le patch ?",
-            "r": "<p>Garde-le tant qu'il colle bien. Quand il blanchit ou se décolle, change-le pour un neuf.</p>"
+            "r": "<p>Garde-le 6 à 8 heures, ou toute la nuit. Quand il se décolle sur les bords, change-le pour un neuf.</p>"
           }
         },
         "q2": {
@@ -67,7 +76,8 @@
         "q4",
         "q5",
         "q6"
-      ]
+      ],
+      "settings": {}
     }
   },
   "order": [
