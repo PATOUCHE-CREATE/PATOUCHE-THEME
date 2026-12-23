@@ -493,3 +493,7 @@ variant-selects .product-form__input:has(input[value$="Cacao"]):last-of-type{pad
 /* Notre histoire : Ti Bouton jamais coupé (le rond est dessiné derrière, l'image n'est plus rognée) */
 .ptc-valeur img{border-radius:0!important;box-shadow:none!important;background:radial-gradient(circle closest-side,#FFE0E6 0 92%,#fff 92.5% 95%,#FFB4C2 95.5% 98.5%,transparent 99%)!important;padding:2.6rem!important;overflow:visible}
 @media (max-width:749px){.ptc-valeur img{padding:1.8rem!important}}
+/* Accueil NUIT : Ti Bouton et son bonnet entiers dans le rond */
+.ptc-hn__vis span{background:#2A3290}
+.ptc-hn__vis img{width:19rem;margin-top:1.2rem}
+@media (max-width:749px){.ptc-hn__vis img{width:15rem;margin-top:1rem}}
