@@ -477,3 +477,4 @@ variant-selects .product-form__input:has(input[value$="Cacao"]):last-of-type{pad
 .ptc-fond{display:flex;align-items:center;gap:1.2rem;background:#FFF1C9;border-radius:16px;padding:1.2rem 1.4rem;margin:0 0 1.6rem}
 .ptc-fond img{width:4.4rem;height:auto;flex:none}
 .ptc-fond p{margin:0;font-size:1.3rem;line-height:1.45;color:#1B1F4B}
+.ptc-fond--on{background:#FFE0E6}

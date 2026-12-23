@@ -224,7 +224,13 @@
       "type": "patouche-video",
       "settings": {
         "titre": "Posé, et il disparaît.",
-        "texte": "6 secondes pour voir le patch JOUR se fondre sur la peau. Ta peau reste à l'air, ta main reste loin."
+        "texte": "6 secondes pour voir le patch JOUR se fondre sur la peau. Ta peau reste à l'air, ta main reste loin.",
+        "titre_duo": "Un dans ton sac, un à la maison.",
+        "texte_duo": "Deux pochettes au choix : une qui te suit partout, une qui t'attend. Tu n'es jamais à court, et tu économises 6,90 €.",
+        "titre_k3": "Du matin au soir, pa touché.",
+        "texte_k3": "Le matin, le JOUR se fait invisible. Le soir, la NUIT te dit un mot doux. 3 mois de routine, livraison offerte.",
+        "titre_k6": "Ouvre, range, et oublie.",
+        "texte_k6": "4 JOUR et 2 NUIT, rangées pour 6 mois. Tu n'y penses plus, ta peau non plus. Tu économises 36,50 €."
       }
     },
     "avant": {

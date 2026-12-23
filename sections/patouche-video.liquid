@@ -1,17 +1,36 @@
-{%- comment -%} Patouché : vidéo de 6 secondes, sans son, en boucle. Sans vidéo, la photo du produit s'affiche à la place. {%- endcomment -%}
+{%- comment -%} Patouché : vidéo de 6 secondes, sans son, en boucle. Un concept et une légende par produit. Sans vidéo, la photo du produit s'affiche à la place. {%- endcomment -%}
+{%- liquid
+  assign v_video = section.settings.video
+  assign v_titre = section.settings.titre
+  assign v_texte = section.settings.texte
+  case product.handle
+    when 'duo-au-choix'
+      assign v_video = section.settings.video_duo
+      assign v_titre = section.settings.titre_duo
+      assign v_texte = section.settings.texte_duo
+    when 'kit-3-mois'
+      assign v_video = section.settings.video_k3
+      assign v_titre = section.settings.titre_k3
+      assign v_texte = section.settings.texte_k3
+    when 'kit-6-mois'
+      assign v_video = section.settings.video_k6
+      assign v_titre = section.settings.titre_k6
+      assign v_texte = section.settings.texte_k6
+  endcase
+-%}
 <div class="ptc-vid page-width">
   <div class="ptc-vid__in">
     <div class="ptc-vid__media">
-      {%- if section.settings.video != blank -%}
-        {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '900x' }}
+      {%- if v_video != blank -%}
+        {{ v_video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '900x' }}
       {%- else -%}
         <img class="ptc-vid__ph" src="{{ product.featured_image | image_url: width: 900 }}" alt="" loading="lazy" width="900" height="900">
       {%- endif -%}
       <span class="ptc-vid__badge">▶ 6 s</span>
     </div>
     <div class="ptc-vid__txt">
-      <h2>{{ section.settings.titre }}</h2>
-      <p>{{ section.settings.texte }}</p>
+      <h2>{{ v_titre }}</h2>
+      <p>{{ v_texte }}</p>
     </div>
   </div>
 </div>
@@ -32,9 +51,22 @@
 {
   "name": "Patouché : vidéo 6 s",
   "settings": [
+    { "type": "header", "content": "Patchs JOUR : le patch disparaît" },
     { "type": "video", "id": "video", "label": "Vidéo (6 s, moins de 2 Mo)" },
     { "type": "text", "id": "titre", "label": "Titre", "default": "Posé, et il disparaît." },
-    { "type": "textarea", "id": "texte", "label": "Texte", "default": "6 secondes pour voir le patch JOUR se fondre sur la peau. Ta peau reste à l'air, ta main reste loin." }
+    { "type": "textarea", "id": "texte", "label": "Texte", "default": "6 secondes pour voir le patch JOUR se fondre sur la peau. Ta peau reste à l'air, ta main reste loin." },
+    { "type": "header", "content": "Duo : un dans le sac, un à la maison" },
+    { "type": "video", "id": "video_duo", "label": "Vidéo" },
+    { "type": "text", "id": "titre_duo", "label": "Titre", "default": "Un dans ton sac, un à la maison." },
+    { "type": "textarea", "id": "texte_duo", "label": "Texte", "default": "Deux pochettes au choix : une qui te suit partout, une qui t'attend. Tu n'es jamais à court, et tu économises 6,90 €." },
+    { "type": "header", "content": "Kit 3 mois : 24 h de routine" },
+    { "type": "video", "id": "video_k3", "label": "Vidéo" },
+    { "type": "text", "id": "titre_k3", "label": "Titre", "default": "Du matin au soir, pa touché." },
+    { "type": "textarea", "id": "texte_k3", "label": "Texte", "default": "Le matin, le JOUR se fait invisible. Le soir, la NUIT te dit un mot doux. 3 mois de routine, livraison offerte." },
+    { "type": "header", "content": "Kit 6 mois : on ouvre le kit" },
+    { "type": "video", "id": "video_k6", "label": "Vidéo" },
+    { "type": "text", "id": "titre_k6", "label": "Titre", "default": "Ouvre, range, et oublie." },
+    { "type": "textarea", "id": "texte_k6", "label": "Texte", "default": "4 JOUR et 2 NUIT, rangées pour 6 mois. Tu n'y penses plus, ta peau non plus. Tu économises 36,50 €." }
   ],
   "presets": [{ "name": "Patouché : vidéo 6 s" }]
 }
