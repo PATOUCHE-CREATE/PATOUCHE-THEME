@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": "Dawn",
   "presets": {
@@ -9,55 +18,55 @@
           "settings": {
             "background": "#FFF6E8",
             "background_gradient": "",
-            "text": "#1B1F4B",
-            "button": "#1B1F4B",
+            "text": "#1A2070",
+            "button": "#1A2070",
             "button_label": "#FFF6E8",
-            "secondary_button_label": "#1B1F4B",
-            "shadow": "#1B1F4B"
+            "secondary_button_label": "#1A2070",
+            "shadow": "#1A2070"
           }
         },
         "scheme-2": {
           "settings": {
             "background": "#FFFFFF",
             "background_gradient": "",
-            "text": "#1B1F4B",
-            "button": "#1B1F4B",
+            "text": "#1A2070",
+            "button": "#1A2070",
             "button_label": "#FFFFFF",
-            "secondary_button_label": "#1B1F4B",
-            "shadow": "#1B1F4B"
+            "secondary_button_label": "#1A2070",
+            "shadow": "#1A2070"
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#1B1F4B",
+            "background": "#1A2070",
             "background_gradient": "",
             "text": "#FFF6E8",
             "button": "#FFB4C2",
-            "button_label": "#1B1F4B",
+            "button_label": "#1A2070",
             "secondary_button_label": "#FFF6E8",
-            "shadow": "#1B1F4B"
+            "shadow": "#1A2070"
           }
         },
         "scheme-4": {
           "settings": {
             "background": "#FFB4C2",
             "background_gradient": "",
-            "text": "#1B1F4B",
-            "button": "#1B1F4B",
+            "text": "#1A2070",
+            "button": "#1A2070",
             "button_label": "#FFF6E8",
-            "secondary_button_label": "#1B1F4B",
-            "shadow": "#1B1F4B"
+            "secondary_button_label": "#1A2070",
+            "shadow": "#1A2070"
           }
         },
         "scheme-5": {
           "settings": {
             "background": "#FFD166",
             "background_gradient": "",
-            "text": "#1B1F4B",
-            "button": "#1B1F4B",
+            "text": "#1A2070",
+            "button": "#1A2070",
             "button_label": "#FFD166",
-            "secondary_button_label": "#1B1F4B",
-            "shadow": "#1B1F4B"
+            "secondary_button_label": "#1A2070",
+            "shadow": "#1A2070"
           }
         }
       },
