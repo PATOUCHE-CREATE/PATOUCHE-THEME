@@ -478,3 +478,7 @@ variant-selects .product-form__input:has(input[value$="Cacao"]):last-of-type{pad
 .ptc-fond img{width:4.4rem;height:auto;flex:none}
 .ptc-fond p{margin:0;font-size:1.3rem;line-height:1.45;color:#1B1F4B}
 .ptc-fond--on{background:#FFE0E6}
+/* Notre histoire : Ti Bouton entier, bien centré, et les 3 bulles à la même hauteur */
+.ptc-valeurs__row{align-items:start!important}
+.ptc-valeur img{animation:none!important;transform:none!important;background:#FFE0E6!important;padding:22%!important;box-shadow:0 0 0 .3rem #fff,0 0 0 .45rem #FFB4C2}
+@media (max-width:749px){.ptc-valeur img{padding:20%!important}}
