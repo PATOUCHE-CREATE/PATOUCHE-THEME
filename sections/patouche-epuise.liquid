@@ -1,0 +1,89 @@
+{%- comment -%}
+  Patouché : page « épuisé ».
+  La cliente est créée dans Clients avec l'étiquette « retour-stock », plus
+  « liste-<ce qu'elle attend> ». Au retour du stock : Clients > filtre par
+  étiquette > Shopify Email.
+{%- endcomment -%}
+<section class="ptc-ep">
+  <div class="ptc-ep__in">
+    {%- if section.settings.image != blank -%}
+      <img class="ptc-ep__img" src="{{ section.settings.image | image_url: width: 420 }}" alt="" width="210" height="210" loading="lazy">
+    {%- else -%}
+      <img class="ptc-ep__img" src="{{ 'ti-bouton-love.png' | asset_url }}" alt="" width="210" height="210" loading="lazy">
+    {%- endif -%}
+
+    {%- form 'customer', class: 'ptc-ep__form' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="ptc-ep__ok">
+          <strong>{{ section.settings.merci_titre }}</strong>
+          <p>{{ section.settings.merci_texte }}</p>
+        </div>
+      {%- else -%}
+        <h1 class="ptc-ep__h">{{ section.settings.titre }}</h1>
+        <p class="ptc-ep__p">{{ section.settings.texte }}</p>
+        <div class="ptc-ep__card">
+          {%- if form.errors -%}
+            <p class="ptc-ep__err">Vérifie ton e-mail, doudou.</p>
+          {%- endif -%}
+          <input type="hidden" name="contact[tags]" value="retour-stock" data-ptc-ep-tags>
+          {%- if section.settings.choix != blank -%}
+            <label class="ptc-ep__lab" for="PtcEpChoix">{{ section.settings.choix_label }}</label>
+            <select id="PtcEpChoix" class="ptc-ep__sel" data-ptc-ep-choix>
+              {%- assign choix = section.settings.choix | split: ',' -%}
+              {%- for c in choix -%}
+                {%- assign ct = c | strip -%}
+                <option value="{{ ct | handleize }}">{{ ct }}</option>
+              {%- endfor -%}
+            </select>
+          {%- endif -%}
+          <label class="ptc-ep__lab" for="PtcEpMail">{{ section.settings.mail_label }}</label>
+          <input id="PtcEpMail" class="ptc-ep__input" type="email" name="contact[email]" required autocomplete="email" placeholder="ton@email.fr">
+          <button type="submit" class="ptc-ep__btn">{{ section.settings.bouton }}</button>
+          <p class="ptc-ep__legal">{{ section.settings.legal }}</p>
+        </div>
+      {%- endif -%}
+    {%- endform -%}
+
+    <div class="ptc-ep__liens">
+      {%- if section.settings.lien1_texte != blank -%}
+        <a class="ptc-ep__lien" href="{{ section.settings.lien1_url }}">{{ section.settings.lien1_texte }}</a>
+      {%- endif -%}
+      {%- if section.settings.lien2_texte != blank -%}
+        <a class="ptc-ep__lien" href="{{ section.settings.lien2_url }}">{{ section.settings.lien2_texte }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var box = document.currentScript.previousElementSibling;
+  var tags = box.querySelector('[data-ptc-ep-tags]');
+  var sel = box.querySelector('[data-ptc-ep-choix]');
+  if (!tags || !sel) return;
+  function sync(){ tags.value = 'retour-stock, liste-' + sel.value; }
+  sel.addEventListener('change', sync);
+  sync();
+})();
+</script>
+{% schema %}
+{
+  "name": "Patouché : épuisé",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image (vide = Ti Bouton)" },
+    { "type": "text", "id": "titre", "label": "Titre", "default": "Tout est parti, doudou." },
+    { "type": "textarea", "id": "texte", "label": "Texte", "default": "On fabrique en petites quantités, alors ça part vite. Laisse ton e-mail : tu seras prévenue avant tout le monde du prochain retour, et tu pourras commander en première." },
+    { "type": "text", "id": "choix_label", "label": "Titre de la liste de choix", "default": "Tu attends quoi ?" },
+    { "type": "text", "id": "choix", "label": "Choix, séparés par des virgules", "default": "Les patchs JOUR, Les patchs NUIT Mots doux, Le duo JOUR + NUIT, Tout, je prends tout" },
+    { "type": "text", "id": "mail_label", "label": "Titre du champ e-mail", "default": "Ton e-mail" },
+    { "type": "text", "id": "bouton", "label": "Bouton", "default": "Préviens-moi dès son retour" },
+    { "type": "textarea", "id": "legal", "label": "Mention sous le bouton", "default": "Tu recevras aussi nos nouvelles. Tu peux te désinscrire à tout moment." },
+    { "type": "text", "id": "merci_titre", "label": "Titre après l'envoi", "default": "C'est noté, doudou !" },
+    { "type": "textarea", "id": "merci_texte", "label": "Texte après l'envoi", "default": "Tu es sur la liste. Tu recevras un e-mail dès que c'est de retour, avant que ce soit visible sur le site." },
+    { "type": "text", "id": "lien1_texte", "label": "Bouton 1", "default": "Voir la boutique" },
+    { "type": "url", "id": "lien1_url", "label": "Lien du bouton 1" },
+    { "type": "text", "id": "lien2_texte", "label": "Bouton 2", "default": "Trouve ta teinte" },
+    { "type": "url", "id": "lien2_url", "label": "Lien du bouton 2" }
+  ],
+  "presets": [{ "name": "Patouché : épuisé" }]
+}
+{% endschema %}

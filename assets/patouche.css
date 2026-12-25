@@ -514,3 +514,25 @@ variant-selects .product-form__input:has(input[value$="Cacao"]):last-of-type{pad
 .ptc-abo-teaser{display:flex;gap:1rem;align-items:flex-start;background:#FFF6E8;border-radius:1.4rem;padding:1.1rem 1.4rem;margin:0 0 1.4rem;font-size:1.35rem;line-height:1.45;color:#1B1F4B}
 .ptc-abo-teaser__ico{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:#FFB4C2;display:grid;place-items:center;font-weight:700}
 .ptc-precommande{margin:.9rem 0 0;font-size:1.3rem;line-height:1.45;text-align:center;color:#1B1F4B;opacity:.85}
+/* Patouché : page « épuisé » / liste d'attente */
+.ptc-ep{padding:0 0 6rem}
+.ptc-ep__in{max-width:62rem;margin:0 auto;padding:0 2rem;text-align:center}
+.ptc-ep__img{width:14rem;height:auto;margin:0 auto 2rem;display:block}
+.ptc-ep__h{font-size:2.8rem;line-height:1.2;color:#1B1F4B;margin:0 0 1.2rem}
+.ptc-ep__p{font-size:1.6rem;line-height:1.55;color:#1B1F4B;opacity:.85;margin:0 0 2.6rem}
+.ptc-ep__card{background:#FFF6E8;border-radius:2.4rem;padding:2.8rem 2.2rem;text-align:left}
+.ptc-ep__lab{display:block;font-weight:700;font-size:1.45rem;color:#1B1F4B;margin:0 0 .6rem}
+.ptc-ep__sel,.ptc-ep__input{width:100%;box-sizing:border-box;border:2px solid #EBDDE0;border-radius:1.4rem;background:#fff;padding:1.3rem 1.4rem;font-size:1.6rem;color:#1B1F4B;margin:0 0 1.8rem}
+.ptc-ep__sel:focus,.ptc-ep__input:focus{outline:none;border-color:#1B1F4B}
+.ptc-ep__btn{width:100%;border:0;border-radius:99rem;background:#1B1F4B;color:#fff;font-weight:700;font-size:1.6rem;padding:1.5rem 2rem;cursor:pointer}
+.ptc-ep__btn:hover{background:#2E3368}
+.ptc-ep__legal{font-size:1.2rem;line-height:1.5;color:#1B1F4B;opacity:.7;margin:1.4rem 0 0;text-align:center}
+.ptc-ep__err{color:#B4264B;font-size:1.35rem;margin:0 0 1.2rem}
+.ptc-ep__ok{text-align:center}
+.ptc-ep__ok img{width:9rem;height:auto;margin:0 auto 1.6rem;display:block}
+.ptc-ep__ok strong{display:block;font-size:2rem;color:#1B1F4B;margin-bottom:.8rem}
+.ptc-ep__ok p{font-size:1.6rem;line-height:1.55;color:#1B1F4B;opacity:.85;margin:0}
+.ptc-ep__liens{margin:3rem 0 0;display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center}
+.ptc-ep__lien{display:inline-block;border:2px solid #1B1F4B;border-radius:99rem;padding:1.1rem 2.2rem;font-size:1.45rem;font-weight:700;color:#1B1F4B;text-decoration:none}
+.ptc-ep__lien:hover{background:#1B1F4B;color:#fff}
+@media (max-width:749px){.ptc-ep__h{font-size:2.3rem}.ptc-ep__card{padding:2.2rem 1.6rem;border-radius:2rem}.ptc-ep__img{width:11rem}}
