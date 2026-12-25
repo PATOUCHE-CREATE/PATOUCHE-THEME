@@ -515,12 +515,12 @@ variant-selects .product-form__input:has(input[value$="Cacao"]):last-of-type{pad
 .ptc-abo-teaser__ico{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:#FFB4C2;display:grid;place-items:center;font-weight:700}
 .ptc-precommande{margin:.9rem 0 0;font-size:1.3rem;line-height:1.45;text-align:center;color:#1B1F4B;opacity:.85}
 /* Patouché : page « épuisé » / liste d'attente */
-.ptc-ep{padding:0 0 6rem}
+.ptc-ep{padding:4rem 0 6rem}
 .ptc-ep__in{max-width:62rem;margin:0 auto;padding:0 2rem;text-align:center}
 .ptc-ep__img{width:14rem;height:auto;margin:0 auto 2rem;display:block}
 .ptc-ep__h{font-size:2.8rem;line-height:1.2;color:#1B1F4B;margin:0 0 1.2rem}
 .ptc-ep__p{font-size:1.6rem;line-height:1.55;color:#1B1F4B;opacity:.85;margin:0 0 2.6rem}
-.ptc-ep__card{background:#FFF6E8;border-radius:2.4rem;padding:2.8rem 2.2rem;text-align:left}
+.ptc-ep__card{background:#fff;border:2px solid #EBDDE0;border-radius:2.4rem;padding:2.8rem 2.2rem;text-align:left}
 .ptc-ep__lab{display:block;font-weight:700;font-size:1.45rem;color:#1B1F4B;margin:0 0 .6rem}
 .ptc-ep__sel,.ptc-ep__input{width:100%;box-sizing:border-box;border:2px solid #EBDDE0;border-radius:1.4rem;background:#fff;padding:1.3rem 1.4rem;font-size:1.6rem;color:#1B1F4B;margin:0 0 1.8rem}
 .ptc-ep__sel:focus,.ptc-ep__input:focus{outline:none;border-color:#1B1F4B}
